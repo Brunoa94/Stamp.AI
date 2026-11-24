@@ -492,7 +492,6 @@
     },
     "title": "The",
     "accent": "catalog",
-    "intro": "Every product in our collection, ready for your design. Browse by category, explore the photos and details, and take any of them into the studio.",
     "emptyState": "The catalog is temporarily unavailable — please check back soon",
     "categoryNavAria": "Product categories",
     "allCategory": "All products",

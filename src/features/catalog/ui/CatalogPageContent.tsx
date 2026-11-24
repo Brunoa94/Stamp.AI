@@ -5,7 +5,6 @@ import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/features/ui/button";
 import { Heading } from "@/features/ui/heading";
-import { Paragraph } from "@/features/ui/paragraph";
 import { Span } from "@/features/ui/span";
 import { groupCatalogSections } from "../lib/helpers/groupCatalogSections";
 import { useCatalogFilters } from "../lib/hooks/useCatalogFilters";
@@ -88,13 +87,6 @@ export function CatalogPageContent({ sections }: PropsI) {
 
       <div className="px-4 pt-12 pb-20 sm:px-6 lg:px-12">
         <div className="mx-auto max-w-screen-2xl">
-          <Paragraph
-            variant="sm"
-            className="mb-10 max-w-3xl text-(--color-stamp-taupe)"
-          >
-            {t("intro")}
-          </Paragraph>
-
           {groupSections.length === 0 ? (
             <Span
               role="status"
