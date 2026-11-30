@@ -15,7 +15,5 @@ export const CATALOG_PRODUCT_TYPES = {
   kids: { category: "tshirt", isKids: true },
 } as const satisfies Record<string, { category: ProductCategory; isKids?: boolean }>;
 
-export type CatalogProductTypeT = keyof typeof CATALOG_PRODUCT_TYPES;
-
 /** Query parameter holding the product type to open */
 export const CATALOG_TYPE_PARAM = "type";
