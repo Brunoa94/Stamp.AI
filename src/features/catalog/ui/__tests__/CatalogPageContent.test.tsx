@@ -39,13 +39,15 @@ const SECTIONS: CatalogCategorySectionType[] = [
 ];
 
 describe("CatalogPageContent", () => {
-  it("renders the page heading and intro", () => {
+  it("renders the page heading without an intro paragraph", () => {
     renderWithIntl(<CatalogPageContent sections={SECTIONS} />);
 
     expect(
       screen.getByRole("heading", { level: 1 })
     ).toHaveTextContent(messages.catalog.title);
-    expect(screen.getByText(messages.catalog.intro)).toBeInTheDocument();
+    expect(
+      screen.queryByText(/Every product in our collection/)
+    ).not.toBeInTheDocument();
   });
 
   it("renders the showcase groups when browsing all products", () => {
