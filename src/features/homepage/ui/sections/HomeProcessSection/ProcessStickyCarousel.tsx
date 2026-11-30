@@ -5,6 +5,8 @@
  *
  * Brevo-style scroll-driven sticky carousel that cycles through process steps.
  * The matching flow-demo screen on the left slides up/down, text on the right crossfades.
+ * Below lg each step is one card (screen and text): on tablets the cards slide
+ * up, on phones they slide in sideways.
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -13,10 +15,12 @@ import { HOME_PROCESS_STEPS } from "../../../lib/constants/homepageContent";
 import { HomeSectionHeader } from "../../components/HomeSectionHeader";
 import { ProcessDesktopPreview } from "./ProcessDesktopPreview";
 import { ProcessMobileCard } from "./ProcessMobileCard";
+import { ProcessSlideCard } from "./ProcessSlideCard";
 import { ProcessDesktopText } from "./ProcessDesktopText";
 import {
   computeDesktopImageAnimation,
   computeMobileCardAnimation,
+  computeMobileSlideAnimation,
   computeDesktopTextAnimation,
 } from "../../../lib/helpers/processAnimationHelpers";
 
@@ -117,8 +121,33 @@ export function ProcessStickyCarousel() {
 
             {/* Right side - Text content with crossfade */}
             <div className="w-full flex-[0.5] max-w-2xl">
-              {/* Mobile: Combined flow-demo screen and text with slide animations */}
-              <div className="lg:hidden relative h-124 sm:h-136 overflow-visible">
+              {/* Phones: combined flow-demo screen and text, sliding in from the right */}
+              <div className="relative h-124 sm:h-136 md:hidden">
+                {HOME_PROCESS_STEPS.map((step, index) => {
+                  const animation = computeMobileSlideAnimation(
+                    index,
+                    activeStepIndex,
+                    stepProgress,
+                  );
+                  if (!animation.isVisible) return null;
+
+                  return (
+                    <ProcessSlideCard
+                      key={step.id}
+                      step={step}
+                      title={t(`steps.${step.id}.title`)}
+                      description={t(`steps.${step.id}.description`)}
+                      translateXPercent={animation.translateXPercent}
+                      opacity={animation.opacity}
+                      scale={animation.scale}
+                      isActive={animation.isActive}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Tablets: combined flow-demo screen and text, sliding up */}
+              <div className="relative hidden h-136 overflow-visible md:block lg:hidden">
                 {HOME_PROCESS_STEPS.map((step, index) => {
                   const animation = computeMobileCardAnimation(
                     index,

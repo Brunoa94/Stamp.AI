@@ -120,3 +120,50 @@ export function computeDesktopTextAnimation(
 
   return { translateY, opacity, isActive, isVisible };
 }
+
+// Mobile Slide Animation Data (phones: cards slide sideways as the page scrolls)
+export interface MobileSlideAnimationData {
+  /** Horizontal offset as a percentage of the card's width */
+  translateXPercent: number;
+  opacity: number;
+  scale: number;
+  isActive: boolean;
+  isVisible: boolean;
+}
+
+/** Distance between neighbouring cards, under 100% so their edges peek in */
+const MOBILE_SLIDE_STEP_PERCENT = 88;
+
+/** Share of each step the active card rests centred before sliding out */
+const MOBILE_SLIDE_HOLD = 0.6;
+
+export function computeMobileSlideAnimation(
+  index: number,
+  activeStepIndex: number,
+  stepProgress: number
+): MobileSlideAnimationData {
+  const isActive = index === activeStepIndex;
+  const slideProgress = Math.max(
+    0,
+    (stepProgress - MOBILE_SLIDE_HOLD) / (1 - MOBILE_SLIDE_HOLD),
+  );
+  const translateXPercent =
+    (index - activeStepIndex - slideProgress) * MOBILE_SLIDE_STEP_PERCENT;
+
+  // The active card hands its full size and opacity over to the next one
+  let opacity = 0;
+  let scale = 0.92;
+  if (isActive) {
+    opacity = 1 - slideProgress * 0.7;
+    scale = 1 - slideProgress * 0.08;
+  } else if (index === activeStepIndex + 1) {
+    opacity = 0.3 + slideProgress * 0.7;
+    scale = 0.92 + slideProgress * 0.08;
+  } else if (index === activeStepIndex - 1) {
+    opacity = 0.3;
+  }
+
+  const isVisible = Math.abs(index - activeStepIndex) <= 1;
+
+  return { translateXPercent, opacity, scale, isActive, isVisible };
+}
