@@ -31,11 +31,24 @@ const localDatabaseSources = isLocalAcceptance
   ? `${LOCAL_ACCEPTANCE_DATABASE} ws://127.0.0.1:54321`
   : "";
 
+// staticAssetUrl() serves the site's images from NEXT_PUBLIC_STATIC_ASSETS_URL when
+// set (else the Supabase bucket, already covered by *.supabase.co), so its origin
+// must be allowed too.
+function originOf(url: string | undefined): URL | null {
+  try {
+    return url ? new URL(url) : null;
+  } catch {
+    return null;
+  }
+}
+const staticAssetsOrigin = originOf(process.env.NEXT_PUBLIC_STATIC_ASSETS_URL);
+const staticAssetsSource = staticAssetsOrigin?.origin ?? "";
+
 const ContentSecurityPolicy = `
   default-src 'self';
   script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === "development" ? "'unsafe-eval'" : ""} https://js.stripe.com https://www.paypal.com https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://googletagmanager.com;
   style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob: https://images.printify.com https://images-api.printify.com https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com https://oaidalleapiprodscus.blob.core.windows.net https://placehold.co https://images.unsplash.com https://picsum.photos https://*.supabase.co https://www.googletagmanager.com https://api.dicebear.com ${localDatabaseSources};
+  img-src 'self' data: blob: https://images.printify.com https://images-api.printify.com https://pfy-prod-image-storage.s3.us-east-2.amazonaws.com https://oaidalleapiprodscus.blob.core.windows.net https://placehold.co https://images.unsplash.com https://picsum.photos https://*.supabase.co https://www.googletagmanager.com https://api.dicebear.com ${staticAssetsSource} ${localDatabaseSources};
   font-src 'self' data:;
   worker-src 'self' blob:;
   connect-src 'self' https://*.supabase.co wss://*.supabase.co ${localDatabaseSources} https://api.stripe.com https://api.paypal.com https://api.sandbox.paypal.com https://api.mollie.com https://www.google.com https://www.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.google-analytics.com;
@@ -139,6 +152,9 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     minimumCacheTTL: 2592000,
     remotePatterns: [
+      ...(staticAssetsOrigin
+        ? [{ protocol: staticAssetsOrigin.protocol.replace(":", "") as "http" | "https", hostname: staticAssetsOrigin.hostname, port: staticAssetsOrigin.port }]
+        : []),
       {
         protocol: "https",
         hostname: "images.printify.com",
