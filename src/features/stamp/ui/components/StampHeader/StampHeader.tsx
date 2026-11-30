@@ -27,8 +27,10 @@ import { StampHeaderSignInIcon } from "./StampHeaderSignInIcon";
  * Top row: the logo, whose square is the "S" of the "tamp.ai" wordmark, the "describe your idea" bar centre stage
  * (where a marketplace has its search), then icon buttons with tooltips:
  * catalog, account, language and the bag. Second row: the category links,
- * centred, from `md`, or the prompt bar full width on phones. Below `lg` the
- * catalog, account and language move into a drawer.
+ * centred, from `md`, or the prompt bar full width on phones. The second row
+ * sits at the bottom, so the space the header gains per breakpoint opens up
+ * between the rows. Below `lg` the catalog, account and language move into
+ * a drawer.
  */
 
 export function StampHeader() {
@@ -141,7 +143,7 @@ export function StampHeader() {
           </Button>
         </div>
 
-        <div className="mx-auto flex h-9 w-full max-w-screen-2xl items-center justify-center pb-1">
+        <div className="mx-auto mt-auto flex h-9 w-full max-w-screen-2xl items-center justify-center pb-1">
           <StampHeaderPromptBar className="md:hidden" />
           <div className="hidden min-w-0 md:block">
             <StampHeaderCategoryNav />
