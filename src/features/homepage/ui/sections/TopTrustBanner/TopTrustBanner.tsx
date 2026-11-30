@@ -14,9 +14,10 @@ import { TopTrustBannerItems } from "./TopTrustBannerItems";
 
 /**
  * Ignore the strip behind the fixed header when checking visibility. Uses the
- * tallest --header-height (lg), since rootMargin can't read CSS variables.
+ * tallest --header-height (7rem at lg, on the 15px root of globals.css), since
+ * rootMargin can't read CSS variables.
  */
-const HEADER_ROOT_MARGIN = "-112px 0px 0px 0px";
+const HEADER_ROOT_MARGIN = "-105px 0px 0px 0px";
 
 export function TopTrustBanner() {
   const { ref, isVisible } = useIntersectionObserver<HTMLDivElement>({
