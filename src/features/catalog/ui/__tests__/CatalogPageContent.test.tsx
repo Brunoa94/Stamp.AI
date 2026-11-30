@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithIntl } from "@/tests/utils/renderWithIntl";
@@ -8,6 +8,12 @@ import type {
   CatalogCategorySectionType,
   CatalogDisplayProductT,
 } from "../../lib/types/catalogPageTypes";
+
+// The page reads ?type= (CatalogTypeDialog); these tests load it without one
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => "/catalog",
+}));
 
 function buildProduct(
   overrides: Partial<CatalogDisplayProductT> = {}

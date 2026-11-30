@@ -10,14 +10,18 @@ import { staticAssetUrl } from "@/shared/helpers/staticAssetUrl";
 
 const WALL = staticAssetUrl("/home/stamp-wall");
 
-/** "Shop by category" tiles. Labels: `home.categories.items.<id>`. */
+/**
+ * "Shop by category" tiles and the hero's product-type banners. Labels:
+ * `home.categories.items.<id>`. Each opens its product in the catalog's
+ * quick view (`CATALOG_PRODUCT_TYPES` in the catalog slice).
+ */
 export const HOME_CATEGORY_TILES = [
-  { id: "tees", tone: "peach", src: `${WALL}/kid-tshirt-drawing.webp`, href: "/catalog" },
-  { id: "hoodies", tone: "sage", src: `${WALL}/hoodie-couple.webp`, href: "/catalog" },
-  { id: "mugs", tone: "sand", src: `${WALL}/mug-couple-cartoon.webp`, href: "/catalog" },
-  { id: "totes", tone: "cream", src: `${WALL}/tote-pet-line-art.webp`, href: "/catalog" },
-  { id: "canvas", tone: "peach", src: `${WALL}/canvas-pet-renaissance.webp`, href: "/catalog" },
-  { id: "kids", tone: "sage", src: `${WALL}/kid-tshirt-space.webp`, href: "/catalog" },
+  { id: "tees", tone: "peach", src: `${WALL}/kid-tshirt-drawing.webp`, href: "/catalog?type=tees" },
+  { id: "hoodies", tone: "sage", src: `${WALL}/hoodie-couple.webp`, href: "/catalog?type=hoodies" },
+  { id: "mugs", tone: "sand", src: `${WALL}/mug-couple-cartoon.webp`, href: "/catalog?type=mugs" },
+  { id: "totes", tone: "cream", src: `${WALL}/tote-pet-line-art.webp`, href: "/catalog?type=totes" },
+  { id: "canvas", tone: "peach", src: `${WALL}/canvas-pet-renaissance.webp`, href: "/catalog?type=canvas" },
+  { id: "kids", tone: "sage", src: `${WALL}/kid-tshirt-space.webp`, href: "/catalog?type=kids" },
 ] as const;
 
 /**

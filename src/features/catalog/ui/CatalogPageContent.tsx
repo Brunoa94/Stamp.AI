@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { Suspense, useRef, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/features/ui/button";
@@ -14,6 +14,7 @@ import type {
 } from "../lib/types/catalogPageTypes";
 import { CatalogEmptyResults } from "./components/CatalogEmptyResults";
 import { CatalogToolbar } from "./components/CatalogToolbar";
+import { CatalogTypeDialog } from "./components/CatalogTypeDialog";
 import { CatalogGroupSection } from "./sections/CatalogGroupSection";
 import { CatalogShowcaseSection } from "./sections/CatalogShowcaseSection";
 import { PageHeaderBand } from "@/shared/ui/PageHeaderBand";
@@ -27,7 +28,8 @@ import { staticAssetUrl } from "@/shared/helpers/staticAssetUrl";
  * showcase, and one product section per group (clothing, accessories).
  * While browsing the full catalog each section previews its first row
  * with a "See all" action; filtering runs client-side over the cached
- * sections.
+ * sections. A `?type=` link (the homepage's product-type banners) opens
+ * that type's product in the quick-view dialog on arrival.
  */
 
 interface PropsI {
@@ -61,6 +63,11 @@ export function CatalogPageContent({ sections }: PropsI) {
 
   return (
     <article className="pt-header">
+      {/* Only the dialog reads the query string, so the rest of the page stays static */}
+      <Suspense fallback={null}>
+        <CatalogTypeDialog products={sections.flatMap((section) => section.products)} />
+      </Suspense>
+
       {/* Header band: diagonal photo on the right, as on the Shopping bag page */}
       <PageHeaderBand
         src={staticAssetUrl("/backdrops/tee-skatepark.jpg")}
