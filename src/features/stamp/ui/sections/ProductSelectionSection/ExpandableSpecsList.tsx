@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/features/ui/button";
 import { Span } from "@/features/ui/span";
 import { List } from "@/features/ui/list";
-import { SPECS_LIST_COLLAPSED_HEIGHT, SPECS_LIST_ROW_HEIGHT } from "../../../lib/constants/specsList";
+import { SPECS_LIST_COLLAPSED_HEIGHT } from "../../../lib/constants/specsList";
 
 /**
  * ExpandableSpecsList
@@ -20,12 +20,21 @@ interface PropsI {
 export function ExpandableSpecsList({ specs }: PropsI) {
   const t = useTranslations("stamp.productSelection");
   const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedHeight, setExpandedHeight] = useState(0);
+  const clipRef = useRef<HTMLDivElement>(null);
+
+  // Spec lines wrap, so the expanded height is measured from the content.
+  const toggleExpanded = () => {
+    setExpandedHeight(clipRef.current?.scrollHeight ?? 0);
+    setIsExpanded(!isExpanded);
+  };
 
   return (
     <div className="w-full mt-5 pt-5 border-t border-(--color-stamp-divider)">
       <div
+        ref={clipRef}
         className="relative overflow-hidden transition-all duration-300 ease-in-out"
-        style={{ maxHeight: isExpanded ? `${specs.length * SPECS_LIST_ROW_HEIGHT}px` : `${SPECS_LIST_COLLAPSED_HEIGHT}px` }}
+        style={{ maxHeight: isExpanded ? `${expandedHeight}px` : `${SPECS_LIST_COLLAPSED_HEIGHT}px` }}
       >
         <List className="text-left w-full space-y-1.5">
           {specs.map((spec, index) => (
@@ -46,7 +55,7 @@ export function ExpandableSpecsList({ specs }: PropsI) {
       {specs.length > 3 && (
         <Button
           variant="stamp-expand"
-          onClick={() => setIsExpanded(!isExpanded)}
+          onClick={toggleExpanded}
           className="mt-2"
         >
           {isExpanded ? (
