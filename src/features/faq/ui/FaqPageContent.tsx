@@ -19,7 +19,7 @@ export function FaqPageContent() {
   const t = useTranslations("faq");
 
   return (
-    <article className="px-4 pt-28 pb-20 sm:px-6 lg:px-12">
+    <article className="px-4 pt-header-offset pb-20 sm:px-6 lg:px-12">
       <div className="mx-auto max-w-screen-2xl">
         <PageHeader title={t("title")} highlightedWord={t("accent")} subtitle={t("intro")} />
 
@@ -34,7 +34,7 @@ export function FaqPageContent() {
                 as="h2"
                 id={`faq-${category.id}-title`}
                 variant="sectionSlab"
-                className="text-(--color-stamp-chocolate) lg:sticky lg:top-28 lg:self-start"
+                className="text-(--color-stamp-chocolate) lg:sticky lg:top-header-offset lg:self-start"
               >
                 {t(`categories.${category.id}.heading`)}
               </Heading>

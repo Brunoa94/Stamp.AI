@@ -20,7 +20,7 @@ function ShimmerBlock({ className }: { className?: string }) {
 export function CheckoutLoadingSection() {
   const t = useTranslations("checkout.loading");
   return (
-    <div className="min-h-screen bg-(--color-stamp-off-white) px-4 pb-16 pt-28 sm:px-6 lg:px-12">
+    <div className="min-h-screen bg-(--color-stamp-off-white) px-4 pb-16 pt-header-offset sm:px-6 lg:px-12">
       <div
         role="status"
         aria-busy="true"

@@ -4,7 +4,7 @@
  * Cart page shell:
  * - Header band: the shared diagonal photo backdrop, mirrored (photo on the
  *   right) compared with the Orders and Profile pages; the checkout reuses it
- * - Off-white page with chocolate text, below the fixed h-24 header
+ * - Off-white page with chocolate text, below the fixed header
  * - Content in the page gutter (px-4 sm:px-6 lg:px-12, max-w-screen-2xl)
  * - 12-column responsive grid (8-col items / 4-col summary)
  */
@@ -21,7 +21,7 @@ interface CartLayoutPropsI {
 
 export function CartLayout({ header, children }: CartLayoutPropsI) {
   return (
-    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-24">
+    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-header">
       <PageHeaderBand
         src={staticAssetUrl("/backdrops/mug-kitchen.jpg")}
         imageClassName="object-[center_40%]"

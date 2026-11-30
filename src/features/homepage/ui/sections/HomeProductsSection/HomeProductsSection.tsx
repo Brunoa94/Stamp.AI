@@ -29,7 +29,7 @@ export function HomeProductsSection({ products }: PropsI) {
     <section
       id="products"
       aria-labelledby="home-products-title"
-      className="scroll-mt-28 bg-(--color-stamp-cream) px-4 py-20 sm:px-6 lg:px-12"
+      className="scroll-mt-header-offset bg-(--color-stamp-cream) px-4 py-20 sm:px-6 lg:px-12"
     >
       <div className="mx-auto max-w-screen-2xl">
         <HomeSectionHeader

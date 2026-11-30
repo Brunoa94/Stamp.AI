@@ -34,7 +34,7 @@ interface PropsI {
 
 export function HomepageContent({ products }: PropsI) {
   return (
-    <div className="overflow-x-clip">
+    <div className="overflow-x-clip pt-header">
       <TopTrustBanner />
       <HomeHeroSection />
       <PaymentMethodsBanner />

@@ -31,7 +31,7 @@ export function PaymentResultCard({
   return (
     <div
       className={cn(
-        "flex min-h-screen items-center justify-center bg-(--color-stamp-off-white) px-4 pb-16 pt-28 sm:px-6 lg:px-12",
+        "flex min-h-screen items-center justify-center bg-(--color-stamp-off-white) px-4 pb-16 pt-header-offset sm:px-6 lg:px-12",
         className,
       )}
     >

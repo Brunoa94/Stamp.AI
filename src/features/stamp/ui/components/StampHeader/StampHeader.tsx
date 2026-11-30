@@ -22,7 +22,8 @@ import { StampHeaderSignInIcon } from "./StampHeaderSignInIcon";
 /**
  * StampHeader
  *
- * Fixed, marketplace-style header, h-24 in total so pages keep their offset.
+ * Fixed, marketplace-style header, h-header tall (--header-height in
+ * globals.css); pages clear it with the header spacing tokens.
  * Top row: the logo, whose square is the "S" of the "tamp.ai" wordmark, the "describe your idea" bar centre stage
  * (where a marketplace has its search), then icon buttons with tooltips:
  * catalog, account, language and the bag. Second row: the category links,
@@ -74,7 +75,7 @@ export function StampHeader() {
     <>
       {/* The gutter sits on the header and the rows are max-w-screen-2xl
           inside it, exactly like page sections, so edges line up */}
-      <header className="fixed top-0 right-0 left-0 z-50 flex h-24 flex-col border-b border-(--color-stamp-divider) bg-(--color-stamp-off-white) px-4 sm:px-6 lg:px-12">
+      <header className="fixed top-0 right-0 left-0 z-50 flex h-header flex-col border-b border-(--color-stamp-divider) bg-(--color-stamp-off-white) px-4 sm:px-6 lg:px-12">
         <div className="mx-auto flex h-15 w-full max-w-screen-2xl items-center gap-3 pt-1.5 lg:gap-6">
           <Link
             href="/"

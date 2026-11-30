@@ -20,7 +20,7 @@ export function HomeGiftIdeasSection() {
     <section
       id="gift-ideas"
       aria-labelledby="home-gift-ideas-title"
-      className="scroll-mt-28 px-4 py-20 sm:px-6 lg:px-12"
+      className="scroll-mt-header-offset px-4 py-20 sm:px-6 lg:px-12"
     >
       <div className="mx-auto max-w-screen-2xl">
         <HomeSectionHeader

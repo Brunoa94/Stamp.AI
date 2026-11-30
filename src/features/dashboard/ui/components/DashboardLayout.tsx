@@ -15,7 +15,7 @@ interface DashboardLayoutPropsI extends PropsWithChildren {
 
 export function DashboardLayout({ header, children }: DashboardLayoutPropsI) {
   return (
-    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-24">
+    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-header">
       <div className="px-4 pb-16 pt-12 sm:px-6 lg:px-12">
         <PageContainer className="mx-auto max-w-screen-2xl">
           {header}

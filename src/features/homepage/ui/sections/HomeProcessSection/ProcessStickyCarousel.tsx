@@ -80,7 +80,7 @@ export function ProcessStickyCarousel() {
       {/* Sticky container */}
       <div className="sticky top-0 h-screen flex flex-col">
         {/* Section header - stays at top */}
-        <div className="px-4 pt-28 pb-4 sm:px-6 lg:px-12 lg:pb-6">
+        <div className="px-4 pt-header-offset pb-4 sm:px-6 lg:px-12 lg:pb-6">
           <div className="mx-auto max-w-screen-2xl">
             <HomeSectionHeader
               title={t("title")}

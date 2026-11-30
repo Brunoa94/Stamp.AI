@@ -60,7 +60,7 @@ export function CatalogPageContent({ sections }: PropsI) {
   }, [filters]);
 
   return (
-    <article className="pt-24">
+    <article className="pt-header">
       {/* Header band: diagonal photo on the right, as on the Shopping bag page */}
       <PageHeaderBand
         src={staticAssetUrl("/backdrops/tee-skatepark.jpg")}
@@ -125,7 +125,7 @@ export function CatalogPageContent({ sections }: PropsI) {
 
               <div
                 ref={resultsRef}
-                className={`scroll-mt-32 transition-all duration-500 ease-out ${
+                className={`scroll-mt-header-anchor transition-all duration-500 ease-out ${
                   !isBrowsingAll
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4 absolute pointer-events-none"

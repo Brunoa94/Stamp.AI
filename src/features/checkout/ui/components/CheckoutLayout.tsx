@@ -4,7 +4,7 @@
  * Checkout page shell, the same as the cart's so the two read as one flow:
  * - Header band: the shared diagonal photo backdrop, mirrored, with the
  *   cart's photo
- * - Off-white page with chocolate text, below the fixed h-24 header
+ * - Off-white page with chocolate text, below the fixed header
  * - Content in the page gutter (px-4 sm:px-6 lg:px-12, max-w-screen-2xl)
  * - Two columns: forms (left) and the sticky order summary (right)
  */
@@ -26,7 +26,7 @@ export function CheckoutLayout({
   summary,
 }: CheckoutLayoutPropsI) {
   return (
-    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-24">
+    <div className="min-h-screen bg-(--color-stamp-off-white) text-(--color-stamp-chocolate) pt-header">
       <PageHeaderBand
         src={staticAssetUrl("/backdrops/mug-kitchen.jpg")}
         imageClassName="object-[center_40%]"

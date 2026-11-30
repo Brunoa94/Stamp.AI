@@ -23,7 +23,7 @@ export const STAMP_BACKDROP_PHOTOS: StampBackdropPhotoT[] = [
 
 /**
  * Where the canvas backdrop's diagonal edge sits from md up, at the top and
- * bottom of the canvas (below the 96px header). From md it runs from 70% to
+ * bottom of the canvas (below the fixed header). From md it runs from 70% to
  * 60% of the viewport width; from lg it starts on the steps sidebar's left
  * border and slants `slant` of the viewport width to the left by the bottom.
  * Keep in sync with `.stamp-backdrop__photo` in globals.css.

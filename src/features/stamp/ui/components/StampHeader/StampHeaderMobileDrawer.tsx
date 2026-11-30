@@ -44,7 +44,7 @@ export function StampHeaderMobileDrawer({
       // Closed, it stays mounted for the transition but leaves the tab order
       inert={!open}
       className={cn(
-        "fixed top-24 right-0 left-0 z-40 overflow-y-auto overscroll-contain bg-(--color-stamp-off-white) transition-opacity duration-300 lg:hidden",
+        "fixed top-header right-0 left-0 z-40 overflow-y-auto overscroll-contain bg-(--color-stamp-off-white) transition-opacity duration-300 lg:hidden",
         open ? "bottom-0 opacity-100" : "max-h-0 overflow-hidden opacity-0",
       )}
     >
