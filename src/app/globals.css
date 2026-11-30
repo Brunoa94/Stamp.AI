@@ -81,7 +81,8 @@
 }
 
 :root {
-  --header-height: 6rem;
+  /* Phones: room between the logo row and the full-width prompt bar */
+  --header-height: 6.75rem;
   --radius: 0.625rem;
   --background: #fdfbf8;
   --foreground: oklch(0.141 0.005 285.823);
