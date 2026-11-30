@@ -15,6 +15,8 @@ interface StepAction {
   label: string;
   disabled: boolean;
   loading: boolean;
+  /** Optional second button shown below the primary one */
+  secondary?: { action: () => void; label: string; disabled?: boolean };
 }
 
 interface MobileStepActionState {

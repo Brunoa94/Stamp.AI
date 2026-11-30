@@ -7,6 +7,7 @@ import { CustomizationControls } from "./CustomizationControls";
 import { useCustomizationData } from "../../../lib/hooks/useCustomizationData";
 import { useCustomizationEffects } from "../../../lib/hooks/useCustomizationEffects";
 import { useCustomizationHandlers } from "../../../lib/hooks/useCustomizationHandlers";
+import { useDesignAdjustment } from "../../../lib/hooks/useDesignAdjustment";
 import { AnalyticsService } from "@/shared/services/analyticsService";
 import {
   mapColorSelectEvent,
@@ -22,7 +23,8 @@ import {
  * On desktop (md+): Shows both panels side by side
  * On mobile (<md): Two-step flow:
  *   - Step 6a: "Customize Your Product" (color/size selection)
- *   - Step 6b: "Preview & Placement" (design adjustment)
+ *   - Step 6b: "Preview & Placement" (design adjustment), skipped for products
+ *     whose placement can't be adjusted (mugs, socks): it would be empty
  *
  * Sizes are fetched dynamically from the variants API.
  * Products like tote bags and mugs have different sizes than apparel.
@@ -52,6 +54,9 @@ function CustomizationSectionComponent() {
     isFinalizing,
     canCreateProduct,
   } = useCustomizationData();
+
+  const { productConfig } = useDesignAdjustment();
+  const hasPreviewStep = !productConfig?.disablePlacementAdjustment;
 
   useCustomizationEffects({
     availableColors,
@@ -147,7 +152,7 @@ function CustomizationSectionComponent() {
           onCreateProduct={handleCreateProduct}
           // Mobile-specific props
           isMobileFlow
-          onContinueToPreview={handleContinueToPreview}
+          onContinueToPreview={hasPreviewStep ? handleContinueToPreview : undefined}
         />
       ) : (
         <CustomizationPreview

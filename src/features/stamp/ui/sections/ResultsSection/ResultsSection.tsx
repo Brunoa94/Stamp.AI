@@ -65,10 +65,11 @@ function ResultsSectionComponent() {
   return (
     <section
       id="step-4"
-      className="h-full overflow-y-auto flex flex-col items-center p-6 pt-16 md:p-10 md:pt-16 lg:p-16 lg:pt-16 xl:p-24 xl:pt-24 bg-(--color-stamp-off-white) md:bg-transparent border-b border-(--color-stamp-divider)"
+      className="h-full overflow-y-auto flex flex-col items-center p-6 md:p-10 md:pt-16 lg:p-16 lg:pt-16 xl:p-24 xl:pt-24 bg-(--color-stamp-off-white) md:bg-transparent border-b border-(--color-stamp-divider)"
     >
-      {/* my-auto (not justify-center) so tall content scrolls instead of clipping at the top */}
-      <div className="max-w-3xl w-full my-auto">
+      {/* my-auto (not justify-center) so tall content scrolls instead of clipping at the top;
+          pb-56 keeps the result clear of the mobile footer's two actions and back button */}
+      <div className="max-w-3xl w-full my-auto pb-56 md:pb-0">
         <StampStepTitle>
           {t.rich("title", {
             accent: (chunks) => <StampTitleAccent>{chunks}</StampTitleAccent>,

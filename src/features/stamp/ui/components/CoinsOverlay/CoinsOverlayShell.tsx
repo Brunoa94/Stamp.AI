@@ -11,7 +11,7 @@ import { stampCardVariants } from "../../../lib/variants/stampStudioVariants";
  *
  * Shared layout for the coins overlays: a frosted cream backdrop over the
  * form and a white rounded card with the icon badge, heading, description
- * and the variant's actions as children.
+ * and the variant's actions as children, stacked full width.
  */
 
 interface PropsI {
@@ -40,18 +40,18 @@ export function CoinsOverlayShell({
       <div
         className={cn(
           stampCardVariants(),
-          "relative z-10 mx-6 flex max-w-lg flex-col items-center gap-6 p-8 text-center",
+          "relative z-10 flex w-full max-w-lg flex-col items-center gap-5 p-6 text-center sm:p-8",
         )}
       >
         <div
           className={cn(
-            "flex h-16 w-16 items-center justify-center rounded-full",
+            "flex size-14 items-center justify-center rounded-2xl",
             iconClassName,
           )}
         >
           {icon}
         </div>
-        <div className="space-y-2">
+        <div className="space-y-1.5">
           <Heading
             as="h3"
             variant="cardCompact"
@@ -63,7 +63,7 @@ export function CoinsOverlayShell({
             {description}
           </Paragraph>
         </div>
-        {children}
+        <div className="flex w-full flex-col gap-4">{children}</div>
       </div>
     </div>
   );
