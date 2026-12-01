@@ -51,7 +51,7 @@ test('CUSTOM-06 automatic mug placement does not send generic client placements'
 test('BAG-03 fast double-click adds the created product once', async ({ page, account, env }) => {
   test.setTimeout(240000);
   await customize(page, env); await createProduct(page);
-  await page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true }).dblclick();
+  await page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true }).dblclick();
   await expect(page).toHaveURL(/\/cart/);
   const cart = unwrap(await account.db.from('carts').select('cart_items(*)').eq('user_id', account.id).single(), 'Read cart after duplicate action');
   expect(cart.cart_items).toHaveLength(1);
@@ -61,10 +61,10 @@ test('BAG-04 failed cart write leaves review recoverable without false success',
   test.setTimeout(240000);
   await customize(page, env); await createProduct(page);
   await page.route(/\/rest\/v1\/(cart_items|rpc\/upsert_cart_item)/, route => ['POST', 'PATCH'].includes(route.request().method()) ? route.abort('failed') : route.fallback());
-  await page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true }).click();
   await expect(page.getByText(/failed|error|couldn.t/i).filter({ visible: true }).first()).toBeVisible();
   expect(new URL(page.url()).pathname).toBe('/stamp');
-  await expect(page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true })).toBeEnabled();
 });
 test('CREATE-03 duplicate create request resolves to one product', async ({ page, account, env }) => {
   test.setTimeout(240000);
@@ -75,7 +75,7 @@ test('CREATE-03 duplicate create request resolves to one product', async ({ page
   page.on('request', request => { if (request.url().includes('/create-custom-product') && request.method() === 'POST') requests.push(request); });
   await page.getByRole('button', { name: /^create product$/i }).filter({ visible: true }).dblclick();
   await expect(page.locator('[aria-current="step"]')).toContainText(/final/i, { timeout: 90000 });
-  await expect(page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true })).toBeEnabled({ timeout: 90000 });
+  await expect(page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true })).toBeEnabled({ timeout: 90000 });
   expect(requests).toHaveLength(1);
   const products = unwrap(await account.db.from('products').select('id').eq('user_id', account.id), 'Verify created product count');
   expect(products).toHaveLength(1);
