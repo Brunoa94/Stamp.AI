@@ -6,7 +6,6 @@ import "./globals-stamp.css";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
 import { toLanguageTag } from "@/i18n/locales";
-import { Toaster } from "sonner";
 import { SupabaseAuthProvider } from "@/providers/SupabaseAuthProvider";
 import { GuestCartMerger } from "@/features/auth/ui/components/GuestCartMerger";
 import { QueryProvider } from "@/providers/QueryProvider";
@@ -23,6 +22,7 @@ import { AnalyticsPageViewTracker } from "@/features/analytics/AnalyticsPageView
 import { CookieConsentBanner } from "@/features/analytics/ui/CookieConsentBanner";
 import { GlobalErrorBoundary } from "@/shared/ui/ErrorBoundary/GlobalErrorBoundary";
 import { WebVitalsReporter } from "@/shared/ui/WebVitalsReporter";
+import { AppToaster } from "@/shared/ui/AppToaster";
 
 // Sanchez (headings), Inter (body) and Indie Flower (handwritten accent words)
 // are preloaded: they render above the fold. Poppins is only a fallback behind
@@ -113,15 +113,7 @@ export default async function RootLayout({
                   <ScrollToTop />
                   <AppLayoutChrome>{children}</AppLayoutChrome>
                   <CookieConsentBanner />
-                  <Toaster
-                    position="bottom-right"
-                    offset={24}
-                    gap={12}
-                    toastOptions={{
-                      unstyled: true,
-                      classNames: { success: "!pointer-events-none" },
-                    }}
-                  />
+                  <AppToaster />
                 </QueryProvider>
               </SupabaseAuthProvider>
             </GlobalErrorBoundary>

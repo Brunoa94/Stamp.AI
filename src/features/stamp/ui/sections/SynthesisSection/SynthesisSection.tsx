@@ -6,8 +6,13 @@ import { useStampImageGeneration } from "../../../lib/hooks/useStampImageGenerat
 import { useUser } from "@/shared/queries/authQueries";
 import { isRegisteredUser } from "@/shared/helpers/authIdentity";
 import { useUserCoins } from "@/shared/queries/coinsQueries";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { SynthesisVisual } from "./SynthesisVisual";
 import { SynthesisForm } from "./SynthesisForm";
+import { SynthesisIntro } from "./SynthesisIntro";
+import { SynthesisCoinsOverlays } from "./SynthesisCoinsOverlays";
+import { getCoinsOverlayState } from "../../../lib/helpers/coinsOverlayState";
+import { cn } from "@/lib/utils";
 import { AnalyticsService } from "@/shared/services/analyticsService";
 import { mapGenerateStartEvent } from "@/features/analytics/lib/mappers/stampFlowMappers";
 import { NO_FILTER_ID } from "./NoFilterCard";
@@ -30,10 +35,16 @@ function SynthesisSectionComponent() {
   const { handleGenerate: generateImage, isGenerating } =
     useStampImageGeneration();
   const tSuggestions = useTranslations("stamp.suggestions");
+  const isMdUp = useMediaQuery("(min-width: 768px)", true);
 
   // Auth and coins state
   const { data: user, isLoading: isAuthLoading } = useUser();
-  const { data: coinsData, isLoading: isCoinsLoading, isError: isCoinsError, refetch: refetchCoins } = useUserCoins();
+  const {
+    data: coinsData,
+    isLoading: isCoinsLoading,
+    isError: isCoinsError,
+    refetch: refetchCoins,
+  } = useUserCoins();
 
   const isAuthenticated = isRegisteredUser(user);
   const coins = coinsData?.coins ?? 0;
@@ -80,30 +91,72 @@ function SynthesisSectionComponent() {
       preservation,
       removeBackground,
     });
-  }, [generateImage, prompt, preservation, removeBackground, selectedSuggestionId, tSuggestions]);
+  }, [
+    generateImage,
+    prompt,
+    preservation,
+    removeBackground,
+    selectedSuggestionId,
+    tSuggestions,
+  ]);
+
+  // Coins, title and prompt: top of the filter picker on mobile, top of the form on md+
+  const intro = (
+    <SynthesisIntro
+      showCoins={isAuthenticated && !isCoinsError}
+      prompt={prompt}
+      maxPromptLength={MAX_PROMPT_LENGTH}
+      onPromptChange={handlePromptChange}
+    />
+  );
+
+  const coinsState = {
+    isAuthenticated,
+    isAuthLoading,
+    hasCoins,
+    isCoinsLoading,
+    isCoinsError,
+  };
+  const overlays = (
+    <SynthesisCoinsOverlays
+      {...coinsState}
+      onRetryCoins={() => {
+        void refetchCoins();
+      }}
+    />
+  );
+  const { hasOverlay } = getCoinsOverlayState(coinsState);
 
   return (
     <section
       id="step-2"
-      className="h-full overflow-y-auto grid grid-cols-1 md:grid-cols-2 border-b border-(--color-stamp-divider)"
+      className="h-full overflow-y-auto grid grid-cols-1 md:grid-cols-2 border-b border-(--color-stamp-divider) pb-24 md:pb-0"
     >
       <SynthesisVisual
         selectedId={selectedSuggestionId}
+        header={
+          isMdUp ? null : (
+            // The overlays cover the title and prompt; min-h-96 fits the overlay card
+            <div className={cn("relative", hasOverlay && "min-h-96")}>
+              {intro}
+              {overlays}
+            </div>
+          )
+        }
         onSelectSuggestion={handleSelectSuggestion}
       />
       <SynthesisForm
+        intro={isMdUp ? intro : null}
+        overlays={isMdUp ? overlays : null}
         prompt={prompt}
         preservation={preservation}
         removeBackground={removeBackground}
-        maxPromptLength={MAX_PROMPT_LENGTH}
         isGenerating={isGenerating}
         isAuthenticated={isAuthenticated}
         isAuthLoading={isAuthLoading}
         hasCoins={hasCoins}
         isCoinsLoading={isCoinsLoading}
         isCoinsError={isCoinsError}
-        onRetryCoins={() => { void refetchCoins(); }}
-        onPromptChange={handlePromptChange}
         onPreservationChange={setPreservation}
         onRemoveBackgroundChange={setRemoveBackground}
         onGenerate={handleGenerate}

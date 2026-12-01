@@ -25,12 +25,14 @@ function SpecItem({ label, value }: SpecItemPropsI) {
   return (
     <div className="space-y-0.5 md:space-y-1">
       <dt>
-        <Span variant="label" className="text-(--color-stamp-taupe)">
+        <Span variant="label" className="text-sm text-(--color-stamp-taupe)">
           {label}
         </Span>
       </dt>
       <dd>
-        <Span variant="value">{value}</Span>
+        <Span variant="value" className="text-base md:text-lg">
+          {value}
+        </Span>
       </dd>
     </div>
   );

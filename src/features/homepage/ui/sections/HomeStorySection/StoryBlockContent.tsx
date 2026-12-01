@@ -37,7 +37,7 @@ export function StoryBlockContent({
       <Span
         as="p"
         variant="label"
-        className={inverted ? "text-(--color-stamp-gold-light)" : "text-(--color-stamp-gold-text)"}
+        className={cn("text-sm", inverted ? "text-(--color-stamp-gold-light)" : "text-(--color-stamp-gold-text)")}
       >
         {eyebrow}
       </Span>
@@ -54,9 +54,9 @@ export function StoryBlockContent({
       </Heading>
 
       <Paragraph
-        variant="xs"
+        variant="sm"
         className={cn(
-          "mt-2 max-w-xl md:text-lg",
+          "mt-2 max-w-xl",
           inverted ? "text-(--color-stamp-taupe-light)" : "text-(--color-stamp-taupe)"
         )}
       >
@@ -66,7 +66,7 @@ export function StoryBlockContent({
       <Link
         href={href}
         className={cn(
-          "group mt-5 inline-flex items-center gap-2 rounded-lg text-sm font-bold uppercase tracking-wide transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
+          "group mt-5 inline-flex items-center gap-2 rounded-lg text-base font-bold uppercase tracking-wide transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4",
           inverted
             ? "text-(--color-stamp-gold-light) hover:text-(--color-stamp-off-white) focus-visible:outline-(--color-stamp-off-white)"
             : "text-(--color-stamp-chocolate) hover:text-(--color-stamp-gold-text) focus-visible:outline-(--color-stamp-chocolate)"

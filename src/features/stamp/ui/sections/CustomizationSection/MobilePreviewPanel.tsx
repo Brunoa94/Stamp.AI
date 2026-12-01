@@ -39,7 +39,7 @@ export function MobilePreviewPanel({
   });
 
   return (
-    <div className="p-6 pt-24 pb-40 flex flex-col bg-(--color-stamp-white) min-h-full">
+    <div className="p-6 pb-40 flex flex-col bg-(--color-stamp-white) min-h-full">
       {/* Title */}
       <StampStepTitle className="mb-6 md:mb-6">
         {t.rich("previewTitle", {

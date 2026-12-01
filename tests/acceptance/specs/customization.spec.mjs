@@ -7,7 +7,7 @@ test('CUSTOM-02 CREATE-01 BAG-01 created product/variant reaches persisted cart'
   test.setTimeout(240000);
   await customize(page, env);
   await createProduct(page);
-  await page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/cart/);
   const cart = unwrap(await account.db.from('carts').select('*,cart_items(*)').eq('user_id', account.id).single(), 'Read created cart');
   expect(cart.cart_items).toHaveLength(1);

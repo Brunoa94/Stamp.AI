@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Span } from "@/features/ui/span";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
@@ -12,7 +12,8 @@ import { NoFilterCard, NO_FILTER_ID } from "./NoFilterCard";
  *
  * Left panel — filter picker for suggested edits.
  *
- * On mobile (<md): shows first 4 filters with "Show more" button that expands
+ * On mobile (<md): opens with `header` (the title and prompt), then
+ *                  shows first 4 filters with "Show more" button that expands
  *                  as an overlay. Auto-collapses when scrolled past 40% threshold.
  * On tablet and desktop (md+): all 16 filters in a 4 x 4 grid that fills the
  *                  panel below the back button at any screen size, with a
@@ -24,10 +25,16 @@ const MOBILE_INITIAL_COUNT = 4;
 
 interface PropsI {
   selectedId: string | null;
+  /** Shown above the picker on mobile only */
+  header?: ReactNode;
   onSelectSuggestion?: (id: string) => void;
 }
 
-function SynthesisVisualComponent({ selectedId, onSelectSuggestion }: PropsI) {
+function SynthesisVisualComponent({
+  selectedId,
+  header,
+  onSelectSuggestion,
+}: PropsI) {
   const t = useTranslations("stamp.synthesis");
   const ts = useTranslations("stamp.suggestions");
   const isMdUp = useMediaQuery("(min-width: 768px)", true);
@@ -57,16 +64,22 @@ function SynthesisVisualComponent({ selectedId, onSelectSuggestion }: PropsI) {
             onSelect={onSelectSuggestion}
           />
         </div>
-        <Span as="p" variant="script" className="pt-4 text-center text-2xl text-(--color-stamp-taupe)">
+        <Span
+          as="p"
+          variant="script"
+          className="pt-4 text-center text-2xl text-(--color-stamp-taupe)"
+        >
           {t("selectFilter")}
         </Span>
       </div>
     );
   }
 
-  // Mobile (<md): use ExpandablePicker component
+  // Mobile (<md): the header, then the ExpandablePicker component; pb-12
+  // keeps "Show more" clear of the login / no-coins overlay on the form below
   return (
-    <div className="p-6 pt-20 bg-(--color-stamp-white) flex flex-col border-r border-(--color-stamp-divider)">
+    <div className="p-6 pb-12 bg-(--color-stamp-white) flex flex-col border-r border-(--color-stamp-divider)">
+      {header}
       <div className="my-auto w-full">
         <ExpandablePicker
           initialCount={MOBILE_INITIAL_COUNT}

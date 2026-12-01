@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useEffect } from "react";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { useMobileStepActionStore } from "../stores/mobileStepActionStore";
 import { useStampNavigation } from "./useStampNavigation";
@@ -20,6 +20,7 @@ export function useMobileStepAction() {
     label: currentAction?.label ?? null,
     disabled: currentAction?.disabled ?? false,
     loading: currentAction?.loading ?? false,
+    secondary: currentAction?.secondary ?? null,
   };
 }
 
@@ -49,6 +50,7 @@ export function useRegisterMobileAction(
     label: string;
     disabled?: boolean;
     loading?: boolean;
+    secondary?: { action: () => void; label: string; disabled?: boolean };
   },
 ) {
   // Only register on mobile (below md breakpoint)
@@ -62,18 +64,16 @@ export function useRegisterMobileAction(
     (state) => state.unregisterAction,
   );
 
-  // Memoize the action to prevent unnecessary re-registrations
-  const memoizedAction = useCallback(config.action, [config.action]);
-
   // Register action on mount, unregister on unmount (mobile only)
   useEffect(() => {
     if (!isMobile) return;
 
     registerAction(stepIndex, {
-      action: memoizedAction,
+      action: config.action,
       label: config.label,
       disabled: config.disabled ?? false,
       loading: config.loading ?? false,
+      secondary: config.secondary,
     });
 
     return () => {
@@ -85,7 +85,10 @@ export function useRegisterMobileAction(
     isMobile,
     stepIndex,
     config.label,
-    memoizedAction,
+    config.secondary?.label,
+    config.secondary?.action,
+    config.secondary?.disabled,
+    config.action,
     registerAction,
     unregisterAction,
   ]);

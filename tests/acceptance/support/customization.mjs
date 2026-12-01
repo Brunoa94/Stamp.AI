@@ -27,6 +27,6 @@ export async function createProduct(page) {
   const response = await result;
   expect(response.ok(), `create-custom-product ${response.status()}: ${response.ok() ? '' : `${await response.text()} for ${response.request().postData()}`}`).toBe(true);
   await expect(page.locator('[aria-current="step"]')).toContainText(/final/i, { timeout: 90000 });
-  await expect(page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true })).toBeEnabled({ timeout: 90000 });
+  await expect(page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true })).toBeEnabled({ timeout: 90000 });
   return { request: response.request().postDataJSON(), body: await response.json() };
 }

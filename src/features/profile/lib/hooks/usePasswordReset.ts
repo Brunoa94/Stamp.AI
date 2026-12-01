@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { useUpdatePassword, useUser } from "@/shared/queries/authQueries";
 import { UpdatePasswordSchema } from "@/shared/schemas/auth";
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler";
+import { UserFacingError } from "@/shared/errors/UserFacingError";
 import { userHasPasswordIdentity } from "@/lib/account/deletionConfirmation";
 
 interface PasswordResetState {
@@ -71,7 +72,7 @@ export function usePasswordReset() {
       const firstError = result.error.issues[0];
 
       if (firstError) {
-        handleError({ message: tv(firstError.message) });
+        handleError(new UserFacingError(tv(firstError.message)));
       }
 
       return false;

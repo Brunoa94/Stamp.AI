@@ -122,7 +122,7 @@ export async function createGuestProduct(page, env, options) {
   await page.getByRole('button', { name: /continue to customization/i }).filter({ visible: true }).click();
   await expect(page.getByRole('heading', { name: /customize your product/i })).toBeVisible();
   const created = await createProduct(page);
-  await page.getByRole('button', { name: /^bag it$/i }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/cart$/, { timeout: 30000 });
   return created;
 }

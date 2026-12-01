@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/features/ui/button";
+import type { ComponentProps } from "react";
 
 /**
  * OverlaySkipButton
@@ -17,12 +18,15 @@ import { Button } from "@/features/ui/button";
  */
 
 interface PropsI {
+  /** primary-compact when skipping is the only way on, ghost-stamp next to other actions */
+  variant?: Extract<ComponentProps<typeof Button>["variant"], "primary-compact" | "ghost-stamp">;
   onSkip?: () => void;
   hasCachedImages?: boolean;
   hasUploadedImage?: boolean;
 }
 
 export function OverlaySkipButton({
+  variant = "primary-compact",
   onSkip,
   hasCachedImages,
   hasUploadedImage,
@@ -43,9 +47,9 @@ export function OverlaySkipButton({
   if (!onSkip || !buttonText) return null;
 
   return (
-    <Button variant="primary-compact" onClick={onSkip} className="gap-2 whitespace-normal sm:whitespace-nowrap">
+    <Button variant={variant} onClick={onSkip} className="w-full gap-2 whitespace-normal">
       {buttonText}
-      <ArrowRight className="h-4 w-4" />
+      <ArrowRight className="h-4 w-4 shrink-0" />
     </Button>
   );
 }
