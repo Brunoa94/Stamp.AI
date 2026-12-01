@@ -4,7 +4,7 @@ import { registerAccount, completeAccount } from './account-ledger.mjs';
 import { test as base, expect } from '@playwright/test';
 import { createClient } from '@supabase/supabase-js';
 import { createServerClient } from '@supabase/ssr';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { loadEnvironment, required, TEST_PROJECT, LOCAL } from './environment.mjs';
 import { PrintifyOrders } from './printify.mjs';
 
@@ -20,6 +20,12 @@ export function unwrap(result, operation) {
     throw new Error(`${operation} failed (${cause}): ${JSON.stringify(result.data ?? null)}`);
   }
   return result.data;
+}
+// Local servers see no client IP, so every CI runner shares the "unknown" password-change
+// IP bucket in the test project. Specs that change passwords start from an empty bucket.
+export async function resetPasswordIpLimit(account) {
+  const identifier = createHash('sha256').update('unknown').digest('hex');
+  unwrap(await account.admin.from('auth_email_rate_limits').delete().eq('scope', 'account-password:ip').eq('identifier_hash', identifier), 'Reset password-change IP limit');
 }
 export async function setBrowserSession(context, env, session) {
   const jar = new Map();

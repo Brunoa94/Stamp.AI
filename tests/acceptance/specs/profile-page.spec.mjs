@@ -1,6 +1,5 @@
-import { test, expect, client, unwrap } from '../support/fixtures.mjs';
+import { test, expect, client, unwrap, resetPasswordIpLimit } from '../support/fixtures.mjs';
 import { assertNoHorizontalOverflow } from '../support/browser.mjs';
-import { createHash } from 'node:crypto';
 
 const toast = (page, type) => page.locator(`[data-sonner-toast][data-type="${type}"]`);
 const card = (page, title) => page.locator('section').filter({ has: page.getByRole('heading', { name: title }) });
@@ -112,10 +111,6 @@ test('shipping address is validated, saved to the account and shown after reload
 // Without a trusted proxy every local request shares the client IP "unknown",
 // so all runs against the test project draw on one hourly password-change
 // budget. Empty it so earlier runs cannot turn this test's requests into 429s.
-async function resetPasswordIpLimit(account) {
-  const identifier = createHash('sha256').update('unknown').digest('hex');
-  unwrap(await account.admin.from('auth_email_rate_limits').delete().eq('scope', 'account-password:ip').eq('identifier_hash', identifier), 'Reset password-change IP limit');
-}
 async function openPasswordForm(page, account) {
   await gotoProfile(page, account);
   const panel = security(page);
