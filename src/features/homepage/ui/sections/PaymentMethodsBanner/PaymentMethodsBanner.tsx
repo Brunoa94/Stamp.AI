@@ -37,13 +37,14 @@ export function PaymentMethodsBanner() {
 
   return (
     <div className="w-full border-y border-(--color-stamp-divider) bg-(--color-stamp-white)">
-      {/* Trust indicators: a 2x2 grid on phones, four columns up to md (icon
-          over label in both), one row of icon-and-label pairs from md */}
-      <div className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-(--color-stamp-divider) px-4 py-4 sm:grid-cols-4 sm:px-6 md:flex md:items-center md:justify-center md:gap-16 md:py-3 lg:gap-24 lg:px-12">
+      {/* Trust indicators: a 2x2 grid on phones, four columns on tablets (icon
+          over label in both), one row of icon-and-label pairs from lg, where
+          the labels fit without wrapping */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-(--color-stamp-divider) px-4 py-4 sm:grid-cols-4 sm:px-6 lg:flex lg:items-center lg:justify-center lg:gap-16 lg:px-12 lg:py-3 xl:gap-24">
         {trustItems.map((item, index) => (
           <div
             key={index}
-            className="flex flex-col items-center gap-1.5 text-center md:flex-row md:gap-2 md:text-left"
+            className="flex flex-col items-center gap-1.5 text-center lg:flex-row lg:gap-2 lg:text-left"
           >
             <item.icon aria-hidden className="h-5 w-5 shrink-0 text-(--color-stamp-gold-text)" strokeWidth={1.5} />
             <Span
