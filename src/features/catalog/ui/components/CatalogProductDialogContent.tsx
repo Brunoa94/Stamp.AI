@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
@@ -28,13 +29,18 @@ import { CatalogProductReviews } from "./CatalogProductReviews";
 
 interface PropsI {
   product: CatalogDisplayProductT;
+  /** Where focus goes on close when there is no trigger to return to */
+  onCloseAutoFocus?: ComponentProps<typeof DialogContent>["onCloseAutoFocus"];
 }
 
-export function CatalogProductDialogContent({ product }: PropsI) {
+export function CatalogProductDialogContent({ product, onCloseAutoFocus }: PropsI) {
   const t = useTranslations("catalog.dialog");
 
   return (
-    <DialogContent className="max-h-[85vh] overflow-y-auto rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-6 shadow-(--shadow-stamp-modal) sm:max-w-3xl md:p-8">
+    <DialogContent
+      onCloseAutoFocus={onCloseAutoFocus}
+      className="max-h-[85vh] overflow-y-auto rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-6 shadow-(--shadow-stamp-modal) sm:max-w-3xl md:p-8"
+    >
       <DialogHeader>
         <DialogTitle className="pr-8 font-heading text-2xl leading-tight font-normal tracking-tight text-(--color-stamp-chocolate) md:text-3xl">
           {product.displayName}

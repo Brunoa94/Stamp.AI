@@ -41,6 +41,7 @@ export function CatalogPageContent({ sections }: PropsI) {
   const groupSections = groupCatalogSections(sections);
   const filters = useCatalogFilters(groupSections);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const isBrowsingAll = filters.group === "all" && filters.query.trim() === "";
 
@@ -63,9 +64,13 @@ export function CatalogPageContent({ sections }: PropsI) {
 
   return (
     <article className="pt-header">
-      {/* Only the dialog reads the query string, so the rest of the page stays static */}
+      {/* useSearchParams needs a Suspense boundary; keeping it around the dialog
+          alone lets the rest of the page render without waiting on it */}
       <Suspense fallback={null}>
-        <CatalogTypeDialog products={sections.flatMap((section) => section.products)} />
+        <CatalogTypeDialog
+          products={sections.flatMap((section) => section.products)}
+          returnFocusRef={titleRef}
+        />
       </Suspense>
 
       {/* Header band: diagonal photo on the right, as on the Shopping bag page */}
@@ -78,6 +83,8 @@ export function CatalogPageContent({ sections }: PropsI) {
           <div aria-hidden className="h-1.5 w-16 rounded-full bg-(--color-stamp-gold)" />
           <Heading
             as="h1"
+            ref={titleRef}
+            tabIndex={-1}
             variant="title"
             className="text-(--color-stamp-off-white) xl:text-(--color-stamp-chocolate)"
           >
