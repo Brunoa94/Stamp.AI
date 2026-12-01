@@ -213,6 +213,7 @@
       "label": "Como funciona",
       "footer": "Simples, da ideia até à sua porta.",
       "stepCounter": "Passo {current} de {total}",
+      "stepBadge": "Passo {number}",
       "steps": {
         "step-upload": {
           "title": "Carregar",

@@ -3,8 +3,8 @@
  *
  * What a process step shows below lg: the flow-demo screen, scaled down,
  * over the step badge, title and description. Positioned and animated by
- * ProcessMobileCard (tablets, vertical) or ProcessSlideCard (phones,
- * horizontal).
+ * ProcessStepCard (sideways on phones, vertical on tablets). Short
+ * viewports get a smaller screen so the card fits under the section header.
  */
 
 import { Heading } from "@/features/ui/heading";
@@ -15,19 +15,20 @@ import { ProcessFlowSnapshot } from "./ProcessFlowSnapshot";
 
 interface PropsI {
   step: HomeProcessStepType;
+  badge: string;
   title: string;
   description: string;
 }
 
-export function ProcessMobileCardContent({ step, title, description }: PropsI) {
+export function ProcessMobileCardContent({ step, badge, title, description }: PropsI) {
   return (
     <>
       {/* Mobile flow-demo screen, scaled down from its native size; the box height matches the scaled window */}
-      <div className="mb-3 flex h-74 w-full justify-center sm:h-89">
+      <div className="mb-3 flex h-74 w-full justify-center sm:h-89 short:mb-2 short:h-40">
         <ProcessFlowSnapshot
           step={step}
           label={description}
-          className="origin-top scale-50 sm:scale-60"
+          className="origin-top scale-50 sm:scale-60 short:scale-27"
         />
       </div>
 
@@ -37,7 +38,7 @@ export function ProcessMobileCardContent({ step, title, description }: PropsI) {
           variant="badge"
           className="mb-2 inline-block rounded-md bg-(--color-stamp-gold) px-3 py-1 text-(--color-stamp-chocolate)"
         >
-          Step {step.number}
+          {badge}
         </Span>
 
         <Heading

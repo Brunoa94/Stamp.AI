@@ -11,11 +11,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { HOME_PROCESS_STEPS } from "../../../lib/constants/homepageContent";
 import { HomeSectionHeader } from "../../components/HomeSectionHeader";
 import { ProcessDesktopPreview } from "./ProcessDesktopPreview";
-import { ProcessMobileCard } from "./ProcessMobileCard";
-import { ProcessSlideCard } from "./ProcessSlideCard";
+import { ProcessStepCard } from "./ProcessStepCard";
 import { ProcessDesktopText } from "./ProcessDesktopText";
 import {
   computeDesktopImageAnimation,
@@ -29,6 +29,7 @@ const STEP_HEIGHT_VH = 100;
 
 export function ProcessStickyCarousel() {
   const t = useTranslations("home.process");
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [stepProgress, setStepProgress] = useState(0);
@@ -121,51 +122,49 @@ export function ProcessStickyCarousel() {
 
             {/* Right side - Text content with crossfade */}
             <div className="w-full flex-[0.5] max-w-2xl">
-              {/* Phones: combined flow-demo screen and text, sliding in from the right */}
-              <div className="relative h-124 sm:h-136 md:hidden">
+              {/* Below lg: combined flow-demo screen and text, sliding in from
+                  the right on phones and up on tablets. With reduced motion the
+                  active card simply replaces the previous one. */}
+              <div className="relative h-124 sm:h-136 short:h-88 lg:hidden">
                 {HOME_PROCESS_STEPS.map((step, index) => {
-                  const animation = computeMobileSlideAnimation(
+                  const slide = computeMobileSlideAnimation(
                     index,
                     activeStepIndex,
                     stepProgress,
                   );
-                  if (!animation.isVisible) return null;
-
-                  return (
-                    <ProcessSlideCard
-                      key={step.id}
-                      step={step}
-                      title={t(`steps.${step.id}.title`)}
-                      description={t(`steps.${step.id}.description`)}
-                      translateXPercent={animation.translateXPercent}
-                      opacity={animation.opacity}
-                      scale={animation.scale}
-                      isActive={animation.isActive}
-                    />
-                  );
-                })}
-              </div>
-
-              {/* Tablets: combined flow-demo screen and text, sliding up */}
-              <div className="relative hidden h-136 overflow-visible md:block lg:hidden">
-                {HOME_PROCESS_STEPS.map((step, index) => {
-                  const animation = computeMobileCardAnimation(
+                  const card = computeMobileCardAnimation(
                     index,
                     activeStepIndex,
                     stepProgress,
                   );
-                  if (!animation.isVisible) return null;
+                  if (!slide.isVisible) return null;
+
+                  const still = { transform: "none", opacity: slide.isActive ? 1 : 0 };
 
                   return (
-                    <ProcessMobileCard
+                    <ProcessStepCard
                       key={step.id}
                       step={step}
+                      badge={t("stepBadge", { number: step.number })}
                       title={t(`steps.${step.id}.title`)}
                       description={t(`steps.${step.id}.description`)}
-                      translateY={animation.translateY}
-                      opacity={animation.opacity}
-                      scale={animation.scale}
-                      isActive={animation.isActive}
+                      phone={
+                        prefersReducedMotion
+                          ? still
+                          : {
+                              transform: `translateX(${slide.translateXPercent}%) scale(${slide.scale})`,
+                              opacity: slide.opacity,
+                            }
+                      }
+                      tablet={
+                        prefersReducedMotion
+                          ? still
+                          : {
+                              transform: `translateY(${card.translateY}px) scale(${card.scale})`,
+                              opacity: card.opacity,
+                            }
+                      }
+                      isActive={slide.isActive}
                     />
                   );
                 })}
@@ -184,7 +183,7 @@ export function ProcessStickyCarousel() {
                   return (
                     <ProcessDesktopText
                       key={step.id}
-                      step={step}
+                      badge={t("stepBadge", { number: step.number })}
                       title={t(`steps.${step.id}.title`)}
                       description={t(`steps.${step.id}.description`)}
                       translateY={animation.translateY}

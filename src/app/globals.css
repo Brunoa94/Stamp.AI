@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
+/* Short viewports (small phones, phones with the browser bars showing), where
+   a full-height sticky section has little room under its header */
+@custom-variant short {
+  @media (max-height: 43.75rem) {
+    @slot;
+  }
+}
 
 @theme inline {
   --breakpoint-3xl: 1200px;
