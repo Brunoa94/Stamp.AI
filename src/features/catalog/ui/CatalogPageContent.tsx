@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useRef, useCallback } from "react";
+import { useRef, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/features/ui/button";
@@ -64,14 +64,10 @@ export function CatalogPageContent({ sections }: PropsI) {
 
   return (
     <article className="pt-header">
-      {/* useSearchParams needs a Suspense boundary; keeping it around the dialog
-          alone lets the rest of the page render without waiting on it */}
-      <Suspense fallback={null}>
-        <CatalogTypeDialog
-          products={sections.flatMap((section) => section.products)}
-          returnFocusRef={titleRef}
-        />
-      </Suspense>
+      <CatalogTypeDialog
+        products={sections.flatMap((section) => section.products)}
+        returnFocusRef={titleRef}
+      />
 
       {/* Header band: diagonal photo on the right, as on the Shopping bag page */}
       <PageHeaderBand

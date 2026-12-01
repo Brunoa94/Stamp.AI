@@ -13,7 +13,6 @@ import { CatalogProductDialogContent } from "./CatalogProductDialogContent";
  * points at (the homepage's product-type banners) as soon as the catalog
  * loads. Closing it drops the parameter and leaves the full catalog. With no
  * trigger to return to, focus goes to `returnFocusRef` (the page heading).
- * Reads the query string, so the page renders it inside a Suspense boundary.
  */
 
 interface PropsI {
