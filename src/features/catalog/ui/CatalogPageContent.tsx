@@ -86,7 +86,7 @@ export function CatalogPageContent({ sections }: PropsI) {
             ref={titleRef}
             tabIndex={-1}
             variant="title"
-            className="text-(--color-stamp-off-white) xl:text-(--color-stamp-chocolate)"
+            className="text-(--color-stamp-off-white) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-stamp-off-white) xl:text-(--color-stamp-chocolate) xl:focus-visible:outline-(--color-stamp-chocolate)"
           >
             {t("title")}{" "}
             <Span
