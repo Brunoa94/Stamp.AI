@@ -57,7 +57,7 @@ export function TopTrustBannerItems({ isDropped }: PropsI) {
           />
           <Span
             variant="label"
-            className="text-(--color-stamp-off-white)"
+            className="text-2xs text-(--color-stamp-off-white) sm:text-xs"
           >
             {item.text}
           </Span>

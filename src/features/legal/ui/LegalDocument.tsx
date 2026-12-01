@@ -20,8 +20,8 @@ import type { LegalSectionMessagesType, LegalSectionType } from "../types/legal"
  * `legal.<pageKey>` message namespace; entity details ({legalName},
  * {supportEmail}, …) are interpolated from LEGAL_ENTITY.
  *
- * Rendered inside AppLayoutChrome's <main>, so it accounts for the fixed
- * h-24 header with top padding but renders no chrome of its own. Uses the
+ * Rendered inside AppLayoutChrome's <main>, so it accounts for the
+ * fixed header with top padding but renders no chrome of its own. Uses the
  * shared cream PageHeader, a readable max-w-4xl text column inside the
  * page gutter, and a cream contact panel at the end.
  */
@@ -55,7 +55,7 @@ export function LegalDocument({ pageKey }: PropsI) {
   );
 
   return (
-    <article className="px-4 pt-28 pb-20 sm:px-6 lg:px-12">
+    <article className="px-4 pt-header-offset pb-20 sm:px-6 lg:px-12">
       <div className="mx-auto max-w-screen-2xl">
         <PageHeader
           title={t("title")}

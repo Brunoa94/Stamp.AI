@@ -31,7 +31,7 @@ export function ProtectedRoute({
   if (isLoading) {
     return (
       fallback || (
-        <div className="flex min-h-screen items-center justify-center px-4 pt-24 sm:px-6 lg:px-12">
+        <div className="flex min-h-screen items-center justify-center px-4 pt-header sm:px-6 lg:px-12">
           <div
             className="w-full max-w-md rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-10 text-center shadow-(--shadow-stamp-card) animate-in fade-in duration-500"
             role="status"
@@ -59,7 +59,7 @@ export function ProtectedRoute({
   if (!isAuthenticated) {
     return (
       fallback || (
-        <div className="flex min-h-screen items-center justify-center px-4 pt-24">
+        <div className="flex min-h-screen items-center justify-center px-4 pt-header">
           <Paragraph variant="sm" className="text-(--color-stamp-taupe)">
             {t("redirecting")}
           </Paragraph>

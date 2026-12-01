@@ -1,7 +1,10 @@
 /**
- * ProcessMobileCard
+ * ProcessMobileCardContent
  *
- * Mobile card showing both the flow-demo screen and text content for a process step.
+ * What a process step shows below lg: the flow-demo screen, scaled down,
+ * over the step badge, title and description. Positioned and animated by
+ * ProcessStepCard (sideways on phones, vertical on tablets). Short
+ * viewports get a smaller screen so the card fits under the section header.
  */
 
 import { Heading } from "@/features/ui/heading";
@@ -10,41 +13,22 @@ import { Span } from "@/features/ui/span";
 import type { HomeProcessStepType } from "../../../lib/constants/homepageContent";
 import { ProcessFlowSnapshot } from "./ProcessFlowSnapshot";
 
-interface ProcessMobileCardPropsI {
+interface PropsI {
   step: HomeProcessStepType;
+  badge: string;
   title: string;
   description: string;
-  translateY: number;
-  opacity: number;
-  scale: number;
-  isActive: boolean;
 }
 
-export function ProcessMobileCard({
-  step,
-  title,
-  description,
-  translateY,
-  opacity,
-  scale,
-  isActive,
-}: ProcessMobileCardPropsI) {
+export function ProcessMobileCardContent({ step, badge, title, description }: PropsI) {
   return (
-    <div
-      className="absolute inset-x-0 flex flex-col items-center"
-      style={{
-        transform: `translateY(${translateY}px) scale(${scale})`,
-        opacity,
-        pointerEvents: isActive ? "auto" : "none",
-        transition: "transform 0.15s ease-out, opacity 0.15s ease-out",
-      }}
-    >
+    <>
       {/* Mobile flow-demo screen, scaled down from its native size; the box height matches the scaled window */}
-      <div className="mb-3 flex h-74 w-full justify-center sm:h-89">
+      <div className="mb-3 flex h-74 w-full justify-center sm:h-89 short:mb-2 short:h-40">
         <ProcessFlowSnapshot
           step={step}
           label={description}
-          className="origin-top scale-50 sm:scale-60"
+          className="origin-top scale-50 sm:scale-60 short:scale-27"
         />
       </div>
 
@@ -54,7 +38,7 @@ export function ProcessMobileCard({
           variant="badge"
           className="mb-2 inline-block rounded-md bg-(--color-stamp-gold) px-3 py-1 text-(--color-stamp-chocolate)"
         >
-          Step {step.number}
+          {badge}
         </Span>
 
         <Heading
@@ -72,6 +56,6 @@ export function ProcessMobileCard({
           {description}
         </Paragraph>
       </div>
-    </div>
+    </>
   );
 }

@@ -14,6 +14,7 @@ import type {
 } from "../lib/types/catalogPageTypes";
 import { CatalogEmptyResults } from "./components/CatalogEmptyResults";
 import { CatalogToolbar } from "./components/CatalogToolbar";
+import { CatalogTypeDialog } from "./components/CatalogTypeDialog";
 import { CatalogGroupSection } from "./sections/CatalogGroupSection";
 import { CatalogShowcaseSection } from "./sections/CatalogShowcaseSection";
 import { PageHeaderBand } from "@/shared/ui/PageHeaderBand";
@@ -27,7 +28,8 @@ import { staticAssetUrl } from "@/shared/helpers/staticAssetUrl";
  * showcase, and one product section per group (clothing, accessories).
  * While browsing the full catalog each section previews its first row
  * with a "See all" action; filtering runs client-side over the cached
- * sections.
+ * sections. A `?type=` link (the homepage's product-type banners) opens
+ * that type's product in the quick-view dialog on arrival.
  */
 
 interface PropsI {
@@ -39,6 +41,7 @@ export function CatalogPageContent({ sections }: PropsI) {
   const groupSections = groupCatalogSections(sections);
   const filters = useCatalogFilters(groupSections);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
 
   const isBrowsingAll = filters.group === "all" && filters.query.trim() === "";
 
@@ -60,7 +63,12 @@ export function CatalogPageContent({ sections }: PropsI) {
   }, [filters]);
 
   return (
-    <article className="pt-24">
+    <article className="pt-header">
+      <CatalogTypeDialog
+        products={sections.flatMap((section) => section.products)}
+        returnFocusRef={titleRef}
+      />
+
       {/* Header band: diagonal photo on the right, as on the Shopping bag page */}
       <PageHeaderBand
         src={staticAssetUrl("/backdrops/tee-skatepark.jpg")}
@@ -71,8 +79,10 @@ export function CatalogPageContent({ sections }: PropsI) {
           <div aria-hidden className="h-1.5 w-16 rounded-full bg-(--color-stamp-gold)" />
           <Heading
             as="h1"
+            ref={titleRef}
+            tabIndex={-1}
             variant="title"
-            className="text-(--color-stamp-off-white) xl:text-(--color-stamp-chocolate)"
+            className="text-(--color-stamp-off-white) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-stamp-off-white) xl:text-(--color-stamp-chocolate) xl:focus-visible:outline-(--color-stamp-chocolate)"
           >
             {t("title")}{" "}
             <Span
@@ -125,7 +135,7 @@ export function CatalogPageContent({ sections }: PropsI) {
 
               <div
                 ref={resultsRef}
-                className={`scroll-mt-32 transition-all duration-500 ease-out ${
+                className={`scroll-mt-header-anchor transition-all duration-500 ease-out ${
                   !isBrowsingAll
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-4 absolute pointer-events-none"

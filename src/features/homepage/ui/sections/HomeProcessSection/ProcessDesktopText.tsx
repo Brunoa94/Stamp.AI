@@ -1,16 +1,16 @@
 /**
  * ProcessDesktopText
  *
- * Desktop text content for a process step with slide animation.
+ * Desktop text content for a process step with slide animation. Steps other
+ * than the active one are inert, which also hides them from assistive technology.
  */
 
 import { Heading } from "@/features/ui/heading";
 import { Paragraph } from "@/features/ui/paragraph";
 import { Span } from "@/features/ui/span";
-import type { HomeProcessStepType } from "../../../lib/constants/homepageContent";
 
 interface ProcessDesktopTextPropsI {
-  step: HomeProcessStepType;
+  badge: string;
   title: string;
   description: string;
   translateY: number;
@@ -19,7 +19,7 @@ interface ProcessDesktopTextPropsI {
 }
 
 export function ProcessDesktopText({
-  step,
+  badge,
   title,
   description,
   translateY,
@@ -28,18 +28,18 @@ export function ProcessDesktopText({
 }: ProcessDesktopTextPropsI) {
   return (
     <div
+      inert={!isActive}
       className="absolute inset-x-0"
       style={{
         transform: `translateY(${translateY}px)`,
         opacity,
-        pointerEvents: isActive ? "auto" : "none",
       }}
     >
       <Span
         variant="badge"
         className="mb-4 inline-block rounded-md bg-(--color-stamp-gold) px-3 py-1 text-(--color-stamp-chocolate)"
       >
-        Step {step.number}
+        {badge}
       </Span>
 
       <Heading

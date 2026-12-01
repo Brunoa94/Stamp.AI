@@ -70,6 +70,10 @@ interface HeadingProps {
   className?: string;
   /** Lets a section point `aria-labelledby` at its heading */
   id?: string;
+  /** For moving focus to the heading, e.g. when a dialog without a trigger closes */
+  ref?: React.Ref<HTMLHeadingElement>;
+  /** -1 makes the heading focusable from script only */
+  tabIndex?: number;
   children: React.ReactNode;
 }
 
@@ -79,10 +83,17 @@ export function Heading({
   unstyled = false,
   className,
   id,
+  ref,
+  tabIndex,
   children,
 }: HeadingProps) {
   return (
-    <Tag id={id} className={cn(!unstyled && headingVariants[variant], className)}>
+    <Tag
+      id={id}
+      ref={ref}
+      tabIndex={tabIndex}
+      className={cn(!unstyled && headingVariants[variant], className)}
+    >
       {children}
     </Tag>
   );

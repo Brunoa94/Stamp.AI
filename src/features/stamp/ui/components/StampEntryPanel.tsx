@@ -22,7 +22,7 @@ export function StampEntryPanel({ isActive }: PropsI) {
     <div
       aria-hidden="true"
       className={cn(
-        "stamp-entry-panel pointer-events-none absolute inset-x-0 top-24 bottom-0 hidden bg-(--color-stamp-chocolate) lg:block",
+        "stamp-entry-panel pointer-events-none absolute inset-x-0 top-header bottom-0 hidden bg-(--color-stamp-chocolate) lg:block",
         isActive && "stamp-entry-panel--active",
       )}
     >

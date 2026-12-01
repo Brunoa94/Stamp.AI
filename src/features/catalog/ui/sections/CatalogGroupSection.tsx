@@ -11,7 +11,7 @@ import { CatalogProductCard } from "../components/CatalogProductCard";
  * One product group of the catalog (clothing or accessories): the shared
  * section header (accent bar, title, one-line subtitle) over the product
  * card grid. Keeps a deep-linkable anchor id, with a scroll margin
- * clearing the fixed h-24 header.
+ * clearing the fixed header.
  */
 
 interface PropsI {
@@ -26,7 +26,7 @@ export function CatalogGroupSection({ section }: PropsI) {
     <section
       id={`group-${section.group}`}
       aria-label={groupLabel}
-      className="scroll-mt-32"
+      className="scroll-mt-header-anchor"
     >
       <HomeSectionHeader
         title={groupLabel}

@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
+/* Short viewports (small phones, phones with the browser bars showing), where
+   a full-height sticky section has little room under its header */
+@custom-variant short {
+  @media (max-height: 43.75rem) {
+    @slot;
+  }
+}
 
 @theme inline {
   --breakpoint-3xl: 1200px;
@@ -70,9 +77,19 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  /* The fixed StampHeader's height and the offsets that clear it
+     (pt-header, top-header-offset, scroll-mt-header-anchor, …).
+     --header-height is set per breakpoint in :root. */
+  --spacing-header: var(--header-height);
+  --spacing-header-offset: calc(var(--header-height) + 1rem);
+  --spacing-header-anchor: calc(var(--header-height) + 2rem);
+  /* Below the header and the stamp flow's h-32 backdrop strip */
+  --spacing-header-backdrop: calc(var(--header-height) + 8rem);
 }
 
 :root {
+  /* Phones: room between the logo row and the full-width prompt bar */
+  --header-height: 6.75rem;
   --radius: 0.625rem;
   --background: #fdfbf8;
   --foreground: oklch(0.141 0.005 285.823);
@@ -105,6 +122,20 @@
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.705 0.015 286.067);
+}
+
+/* Taller header from md and lg: the extra height opens the gap between the
+   logo row and the category links (StampHeader) */
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 6.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-height: 7rem;
+  }
 }
 
 .dark {

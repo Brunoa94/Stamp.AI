@@ -22,7 +22,8 @@ export function HeroProductTypes() {
     <List aria-label={t("label")} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-6">
       {HOME_CATEGORY_TILES.map((type) => (
         <li key={type.id}>
-          <Link href={type.href} className={heroProductTypeVariants({ tone: type.tone })}>
+          {/* No prefetch: each ?type= URL is its own server render of /catalog */}
+          <Link href={type.href} prefetch={false} className={heroProductTypeVariants({ tone: type.tone })}>
             <Span unstyled className="relative block size-14 shrink-0 overflow-hidden rounded-md bg-(--color-stamp-white) sm:size-16">
               <Image
                 src={type.src}

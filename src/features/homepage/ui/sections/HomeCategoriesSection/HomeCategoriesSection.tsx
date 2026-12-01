@@ -1,8 +1,8 @@
 /**
  * HomeCategoriesSection
  *
- * "Shop by category": a row of framed product tiles, scrolling sideways on
- * narrow screens.
+ * "Shop by category": framed product tiles, a grid of three columns on
+ * phones and tablets and a single row of six from lg.
  */
 
 import { useTranslations } from "next-intl";
@@ -18,9 +18,9 @@ export function HomeCategoriesSection() {
     <section aria-labelledby="home-categories-title" className="px-4 py-20 sm:px-6 lg:px-12">
       <div className="mx-auto max-w-screen-2xl">
         <HomeSectionHeader id="home-categories-title" title={t("title")} className="mb-10" />
-        <List className="scrollbar-hide -mx-4 flex snap-x scroll-px-4 gap-4 overflow-x-auto px-4 pt-1 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-6">
+        <List className="grid grid-cols-3 gap-3 sm:gap-6 lg:grid-cols-6">
           {HOME_CATEGORY_TILES.map((category) => (
-            <li key={category.id} className="w-32 shrink-0 snap-start sm:w-auto">
+            <li key={category.id}>
               <CategoryTile href={category.href} src={category.src} label={t(`items.${category.id}`)} />
             </li>
           ))}

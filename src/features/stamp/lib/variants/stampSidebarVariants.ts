@@ -9,7 +9,7 @@ import { cva } from "class-variance-authority";
 const SURFACE_TRANSITION = "transition-colors duration-1000 ease-in-out";
 
 export const stampSidebarVariants = cva(
-  `hidden lg:flex flex-col py-24 px-10 w-68 h-full fixed right-0 top-24 border-l z-40 ${SURFACE_TRANSITION}`,
+  `hidden lg:flex flex-col py-24 px-10 w-68 h-full fixed right-0 top-header border-l z-40 ${SURFACE_TRANSITION}`,
   {
     variants: {
       onPhoto: {

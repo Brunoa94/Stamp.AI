@@ -213,6 +213,7 @@
       "label": "Hoe het werkt",
       "footer": "Eenvoudig, van idee tot voor je deur.",
       "stepCounter": "Stap {current} van {total}",
+      "stepBadge": "Stap {number}",
       "steps": {
         "step-upload": {
           "title": "Uploaden",
