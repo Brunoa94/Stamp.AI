@@ -164,6 +164,17 @@
   box-shadow: var(--shadow-stamp-card);
 }
 
+/* Sonner stretches toasts across phones; keep them in the top-right corner. */
+@media (max-width: 600px) {
+  [data-sonner-toaster] [data-sonner-toast] {
+    left: auto;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100% - var(--mobile-offset-left) * 2);
+  }
+}
+
 [data-sonner-toast][data-type="success"] {
   border-left: 4px solid var(--color-stamp-success);
 }

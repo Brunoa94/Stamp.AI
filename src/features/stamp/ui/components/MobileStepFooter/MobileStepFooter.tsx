@@ -13,7 +13,8 @@ import { useMobileStepAction } from "../../../lib/hooks/useMobileStepAction";
  *
  * Sticky footer for mobile that contains:
  * 1. Primary action button (varies per step)
- * 2. Back button below it
+ * 2. Optional secondary action below it
+ * 3. Back button at the bottom
  *
  * Only visible on mobile (<md). On desktop, buttons remain in their sections.
  */
@@ -22,7 +23,7 @@ export function MobileStepFooter() {
   const t = useTranslations("stamp");
   const isMdUp = useMediaQuery("(min-width: 768px)", true);
   const { currentStep, prevStepSkipLoading } = useStampNavigation();
-  const { action, label, disabled, loading } = useMobileStepAction();
+  const { action, label, disabled, loading, secondary } = useMobileStepAction();
 
   // Hide on desktop or hero step
   if (isMdUp || currentStep === 0) {
@@ -52,6 +53,18 @@ export function MobileStepFooter() {
           className="w-full"
         >
           {loading ? t("common.loading") : label}
+        </Button>
+      )}
+
+      {/* Secondary Action Button */}
+      {secondary && (
+        <Button
+          variant="secondary"
+          onClick={secondary.action}
+          disabled={secondary.disabled}
+          className="w-full bg-(--color-stamp-white)"
+        >
+          {secondary.label}
         </Button>
       )}
 

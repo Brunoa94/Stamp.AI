@@ -22,7 +22,8 @@ import { StampTitleAccent } from "../../components/StampTitleAccent";
  * Right panel with customization controls (color/size selection)
  *
  * On desktop: Shows "Create Product" button
- * On mobile flow: Shows color/size + print position selector + "Continue to Preview" button in sticky footer
+ * On mobile flow: Shows color/size + print position selector + "Continue to Preview" button in sticky footer,
+ * or "Create Product" when there is no preview step (onContinueToPreview omitted)
  */
 
 interface PropsI {
@@ -40,6 +41,7 @@ interface PropsI {
   onCreateProduct: () => void;
   // Mobile flow props
   isMobileFlow?: boolean;
+  /** Omitted when the product has no placement to preview */
   onContinueToPreview?: () => void;
 }
 
@@ -73,13 +75,14 @@ export function CustomizationControls({
   const hasColorSelected = colors.length === 0 || Boolean(selectedColor);
   const hasSizeSelected = sizes.length <= 1 || Boolean(selectedSize);
   const canContinue = hasColorSelected && hasSizeSelected;
+  const goesToPreview = isMobileFlow && Boolean(onContinueToPreview);
 
   // Register action for mobile sticky footer (Step 6)
   useRegisterMobileAction(6, {
-    action: isMobileFlow && onContinueToPreview ? onContinueToPreview : onCreateProduct,
-    label: isMobileFlow ? t("continueToPreview") : (isFinalizing ? t("creating") : t("createProduct")),
-    disabled: isMobileFlow ? !canContinue : !canCreate,
-    loading: !isMobileFlow && isFinalizing,
+    action: goesToPreview && onContinueToPreview ? onContinueToPreview : onCreateProduct,
+    label: goesToPreview ? t("continueToPreview") : (isFinalizing ? t("creating") : t("createProduct")),
+    disabled: goesToPreview ? !canContinue : !canCreate,
+    loading: !goesToPreview && isFinalizing,
   });
 
   return (

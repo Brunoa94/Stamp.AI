@@ -96,7 +96,9 @@ export function ProductGrid({
           // Safe centring: a card taller than the panel starts at the top
           // instead of overflowing upwards, where its Remove button would
           // sit out of reach under the step's intro text on short phones.
-          <div className="w-full h-full p-4 lg:p-6 flex flex-col justify-center-safe">
+          // min-h-full (not h-full) so a tall card grows and scrolls instead
+          // of shrinking into its overflow-hidden and cutting off the specs.
+          <div className="w-full min-h-full p-4 lg:p-6 flex flex-col justify-center-safe">
             <SelectedProductCard
               product={selectedProduct}
               onClearSelection={onClearSelection}

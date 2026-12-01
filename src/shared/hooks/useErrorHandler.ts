@@ -101,7 +101,6 @@ export const useErrorHandler = (options: UseErrorHandlerOptionsI = {}) => {
 
       toast.error(toastMessage, {
         duration: 5000,
-        position: "bottom-right",
       });
     }
 
@@ -116,7 +115,6 @@ export const useErrorHandler = (options: UseErrorHandlerOptionsI = {}) => {
     if (showToast) {
       toast.success(message, {
         duration: 3000,
-        position: "bottom-right",
       });
     }
   }, [showToast]);

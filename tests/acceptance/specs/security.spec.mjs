@@ -1,6 +1,6 @@
 /* Playwright fixtures establish sessions even when their value is unused. */
 /* eslint @typescript-eslint/no-unused-vars: ["warn", {"argsIgnorePattern": "^(suppliedUser|account)$"}] */
-import { test, expect, client, unwrap } from '../support/fixtures.mjs';
+import { test, expect, client, unwrap, resetPasswordIpLimit } from '../support/fixtures.mjs';
 import { seedCart } from '../support/cart.mjs';
 import { ANONYMOUS_GUARDED_FUNCTIONS } from '../support/edge-functions.mjs';
 
@@ -105,6 +105,7 @@ test('GEN-12 purchased credits pay for generation after daily allowance is exhau
 test('SEC-07 a signed-in session cannot change the password without the current one', async ({ page, account, env }) => {
   const newPassword = `Changed!${Date.now()}`;
   const change = body => page.request.post('/api/account/password', { data: body });
+  await resetPasswordIpLimit(account);
 
   const missing = await change({ newPassword });
   expect(missing.status()).toBe(400);

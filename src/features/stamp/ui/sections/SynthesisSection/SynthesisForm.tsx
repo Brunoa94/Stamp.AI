@@ -1,22 +1,16 @@
 "use client";
 
-import { ChangeEvent } from "react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { AlertCircle } from "lucide-react";
 import { Button } from "@/features/ui/button";
 import { Checkbox } from "@/features/ui/checkbox";
 import { Label } from "@/features/ui/label";
 import { InfoTooltip } from "@/features/ui/info-tooltip";
-import { PromptInput } from "./PromptInput";
 import { PreservationSlider } from "./PreservationSlider";
-import { CoinsOverlay } from "../../components/CoinsOverlay/CoinsOverlay";
-import { CoinsOverlayShell } from "../../components/CoinsOverlay/CoinsOverlayShell";
-import { CoinsDisplay } from "../../components/CoinsDisplay";
 import { useSkipGeneration } from "../../../lib/hooks/useSkipGeneration";
 import { useRegisterMobileAction } from "../../../lib/hooks/useMobileStepAction";
+import { getCoinsOverlayState } from "../../../lib/helpers/coinsOverlayState";
 import { SplitToneText } from "../../components/SplitToneText";
-import { StampStepTitle } from "../../components/StampStepTitle";
-import { StampTitleAccent } from "../../components/StampTitleAccent";
 
 /**
  * SynthesisForm
@@ -26,84 +20,80 @@ import { StampTitleAccent } from "../../components/StampTitleAccent";
  * Coins Integration:
  * - Shows login overlay if not authenticated (with skip option)
  * - Shows no coins overlay if coins depleted (with skip option)
- * - Displays coins count above the title
  * - Disables Generate button if no coins or not authenticated
  */
 
 interface PropsI {
+  /** The title and prompt; SynthesisSection passes it here on tablet and desktop only */
+  intro?: ReactNode;
+  /** The coins overlays; SynthesisSection passes them here on tablet and desktop only */
+  overlays?: ReactNode;
   prompt: string;
   preservation: number;
   removeBackground: boolean;
-  maxPromptLength: number;
   isGenerating: boolean;
   isAuthenticated: boolean;
   isAuthLoading: boolean;
   hasCoins: boolean;
   isCoinsLoading: boolean;
   isCoinsError: boolean;
-  onRetryCoins: () => void;
-  onPromptChange: (e: ChangeEvent<HTMLTextAreaElement>) => void;
   onPreservationChange: (value: number) => void;
   onRemoveBackgroundChange: (value: boolean) => void;
   onGenerate: () => void;
 }
 
 export function SynthesisForm({
+  intro,
+  overlays,
   prompt,
   preservation,
   removeBackground,
-  maxPromptLength,
   isGenerating,
   isAuthenticated,
   isAuthLoading,
   hasCoins,
   isCoinsLoading,
   isCoinsError,
-  onRetryCoins,
-  onPromptChange,
   onPreservationChange,
   onRemoveBackgroundChange,
   onGenerate,
 }: PropsI) {
   const t = useTranslations("stamp.synthesis");
-  const tCoins = useTranslations("stamp.errors.coins");
-  const { handleSkipGeneration, canSkip, hasCachedImages, hasUploadedImage } =
+  const { handleSkipGeneration, canSkip, hasUploadedImage } =
     useSkipGeneration();
 
-  // Determine overlay state (only show after loading is complete)
-  const showLoginOverlay = !isAuthLoading && !isAuthenticated;
-  const showNoCoinsOverlay =
-    !isAuthLoading && isAuthenticated && !isCoinsLoading && !isCoinsError && !hasCoins;
-  const canGenerate = isAuthenticated && !isCoinsError && hasCoins;
-  // Both overlays cover the form and carry their own skip button.
+  const { showLoginOverlay, showNoCoinsOverlay, canGenerate } =
+    getCoinsOverlayState({
+      isAuthLoading,
+      isAuthenticated,
+      isCoinsLoading,
+      isCoinsError,
+      hasCoins,
+    });
+  // Both overlays carry their own skip button.
   const showInlineSkip = canSkip && !showLoginOverlay && !showNoCoinsOverlay;
 
-  // Register action for mobile sticky footer (Step 2)
+  const skipLabel = hasUploadedImage
+    ? t("skipWithUploadedImage")
+    : t("skipWithCachedImages");
+
+  // Register actions for mobile sticky footer (Step 2): Stamp It, then the skip below it
   useRegisterMobileAction(2, {
     action: onGenerate,
     label: isGenerating ? t("generating") : t("generate"),
     disabled: isGenerating || !prompt.trim() || !canGenerate,
     loading: isGenerating,
+    secondary: showInlineSkip
+      ? { action: handleSkipGeneration, label: skipLabel }
+      : undefined,
   });
 
   return (
-    <div className="relative p-6 pb-36 md:pb-6 md:p-10 lg:p-16 xl:p-24 flex flex-col justify-center bg-(--color-stamp-white) md:bg-transparent">
-      {isAuthenticated && !isCoinsError && (
-        <CoinsDisplay className="mb-4 w-fit rounded-md border border-(--color-stamp-divider) bg-(--color-stamp-white) px-3 py-1.5 md:mb-6" />
-      )}
-      <StampStepTitle>
-        {t.rich("title", {
-          accent: (chunks) => <StampTitleAccent>{chunks}</StampTitleAccent>,
-        })}
-      </StampStepTitle>
+    <div className="relative p-6 pb-28 md:pb-6 md:p-10 lg:p-16 xl:p-24 flex flex-col justify-center bg-(--color-stamp-white) md:bg-transparent">
+      {intro}
 
       {/* Form Fields */}
       <div className="space-y-4 md:space-y-8 mb-6 md:mb-12">
-        <PromptInput
-          value={prompt}
-          onChange={onPromptChange}
-          maxLength={maxPromptLength}
-        />
         <PreservationSlider
           value={preservation}
           onChange={onPreservationChange}
@@ -123,7 +113,9 @@ export function SynthesisForm({
             variant="section"
             className="cursor-pointer"
           >
-            <SplitToneText tone="muted">{t("removeBackgroundLabel")}</SplitToneText>
+            <SplitToneText tone="muted">
+              {t("removeBackgroundLabel")}
+            </SplitToneText>
           </Label>
           <InfoTooltip
             content={t("removeBackgroundTooltip")}
@@ -150,53 +142,12 @@ export function SynthesisForm({
             onClick={handleSkipGeneration}
             className="w-full whitespace-normal"
           >
-            <SplitToneText tone="muted">
-              {hasUploadedImage
-                ? t("skipWithUploadedImage")
-                : t("skipWithCachedImages")}
-            </SplitToneText>
+            <SplitToneText tone="muted">{skipLabel}</SplitToneText>
           </Button>
         )}
       </div>
 
-      {showInlineSkip && (
-        <Button
-          variant="ghost-stamp"
-          onClick={handleSkipGeneration}
-          className="md:hidden mb-4 w-full whitespace-normal"
-        >
-          {hasUploadedImage ? t("skipWithUploadedImage") : t("skipWithCachedImages")}
-        </Button>
-      )}
-
-      {/* Overlays */}
-      {showLoginOverlay && (
-        <CoinsOverlay
-          variant="not-logged-in"
-          onSkip={canSkip ? handleSkipGeneration : undefined}
-          hasCachedImages={hasCachedImages}
-          hasUploadedImage={hasUploadedImage}
-        />
-      )}
-      {!isAuthLoading && isAuthenticated && isCoinsError && (
-        <CoinsOverlayShell
-          testId="coins-overlay-load-error"
-          icon={<AlertCircle className="h-8 w-8 text-(--color-stamp-error)" />}
-          iconClassName="bg-(--color-stamp-error)/10"
-          title={tCoins("loadFailed")}
-          description={tCoins("loadFailedDescription")}
-        >
-          <Button variant="primary-compact" onClick={onRetryCoins}>{tCoins("retry")}</Button>
-        </CoinsOverlayShell>
-      )}
-      {showNoCoinsOverlay && (
-        <CoinsOverlay
-          variant="no-coins"
-          onSkip={canSkip ? handleSkipGeneration : undefined}
-          hasCachedImages={hasCachedImages}
-          hasUploadedImage={hasUploadedImage}
-        />
-      )}
+      {overlays}
     </div>
   );
 }

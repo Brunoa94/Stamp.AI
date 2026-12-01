@@ -86,7 +86,7 @@ export function UploadContent({
         })}
       </StampStepTitle>
 
-      <Paragraph variant="card" className="mb-6 md:mb-10 max-w-sm">
+      <Paragraph variant="card" className="hidden md:block md:mb-10 max-w-sm">
         <SplitToneText tone="muted" className="block">
           {t("description")}
         </SplitToneText>

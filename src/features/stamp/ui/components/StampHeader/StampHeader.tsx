@@ -78,7 +78,7 @@ export function StampHeader() {
       {/* The gutter sits on the header and the rows are max-w-screen-2xl
           inside it, exactly like page sections, so edges line up */}
       <header className="fixed top-0 right-0 left-0 z-50 flex h-header flex-col border-b border-(--color-stamp-divider) bg-(--color-stamp-off-white) px-4 sm:px-6 lg:px-12">
-        <div className="mx-auto flex h-15 w-full max-w-screen-2xl items-center gap-3 pt-1.5 lg:gap-6">
+        <div className="mx-auto flex h-13 w-full max-w-screen-2xl items-center gap-3 lg:gap-6">
           <Link
             href="/"
             className="flex shrink-0 items-center gap-0.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-(--color-stamp-chocolate)"
@@ -93,10 +93,16 @@ export function StampHeader() {
               priority
             />
             <Span unstyled aria-hidden className="flex items-baseline">
-              <Span unstyled className="font-heading text-4xl leading-none text-(--color-stamp-chocolate)">
+              <Span
+                unstyled
+                className="font-heading text-4xl leading-none text-(--color-stamp-chocolate)"
+              >
                 {t("wordmarkTail")}
               </Span>
-              <Span unstyled className="font-serif text-3xl leading-none text-(--color-stamp-gold-text)">
+              <Span
+                unstyled
+                className="font-serif text-3xl leading-none text-(--color-stamp-gold-text)"
+              >
                 .ai
               </Span>
             </Span>
@@ -108,7 +114,12 @@ export function StampHeader() {
             className="hidden shrink-0 items-center gap-1 lg:flex"
             aria-label={t("mainNavAria")}
           >
-            <StampNavIconLink href="/catalog" icon={LayoutGrid} label={t("catalog")} iconOnly />
+            <StampNavIconLink
+              href="/catalog"
+              icon={LayoutGrid}
+              label={t("catalog")}
+              iconOnly
+            />
 
             {isRegistered ? (
               <StampHeaderAccountIcons
@@ -139,11 +150,15 @@ export function StampHeader() {
             aria-label={mobileMenuOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
+            {mobileMenuOpen ? (
+              <X className="size-6" />
+            ) : (
+              <Menu className="size-6" />
+            )}
           </Button>
         </div>
 
-        <div className="mx-auto mt-auto flex h-9 w-full max-w-screen-2xl items-center justify-center pb-1">
+        <div className="mx-auto mt-auto flex h-11 w-full max-w-screen-2xl items-center justify-center">
           <StampHeaderPromptBar className="md:hidden" />
           <div className="hidden min-w-0 md:block">
             <StampHeaderCategoryNav />

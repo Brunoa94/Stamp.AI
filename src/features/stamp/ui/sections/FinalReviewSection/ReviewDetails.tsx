@@ -42,8 +42,15 @@ export function ReviewDetails({
 }: PropsI) {
   const t = useTranslations("stamp.finalReview");
 
+  // pb-56 keeps the summary clear of the mobile footer's two actions and back button
   return (
-    <div className="p-6 pt-24 md:pt-10 md:p-10 lg:p-16 xl:p-24 flex flex-col justify-center bg-(--color-stamp-white) md:bg-transparent">
+    <div className="p-6 pb-56 md:pt-10 md:p-10 lg:p-16 xl:p-24 flex flex-col justify-center bg-(--color-stamp-white) md:bg-transparent">
+      <StampStepTitle>
+        {t.rich(`title.${productType}`, {
+          accent: (chunks) => <StampTitleAccent>{chunks}</StampTitleAccent>,
+        })}
+      </StampStepTitle>
+
       {/* Mobile-only polaroid mockup preview (carousel is md+ only) */}
       {mockupUrl && (
         <div className="md:hidden flex justify-center mb-6">
@@ -59,12 +66,6 @@ export function ReviewDetails({
         </div>
       )}
 
-      <StampStepTitle>
-        {t.rich(`title.${productType}`, {
-          accent: (chunks) => <StampTitleAccent>{chunks}</StampTitleAccent>,
-        })}
-      </StampStepTitle>
-
       <div className="space-y-6 mb-6 md:mb-12">
         <ProductSummary
           productName={productName}
@@ -76,6 +77,7 @@ export function ReviewDetails({
       </div>
 
       <ReviewActions
+        price={price}
         isAddingToCart={isAddingToCart}
         onBagIt={onBagIt}
         onBagItAndCreateAnother={onBagItAndCreateAnother}

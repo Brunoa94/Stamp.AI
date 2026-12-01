@@ -41,7 +41,7 @@ export function ProductSelectionContent({ canProceed, onContinue }: PropsI) {
 
         <Paragraph
           variant="card"
-          className="text-(--color-stamp-taupe) mb-4 md:mb-12"
+          className="hidden md:block text-(--color-stamp-taupe) md:mb-12"
         >
           {t("description")}
         </Paragraph>

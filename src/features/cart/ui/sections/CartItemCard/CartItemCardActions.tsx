@@ -77,11 +77,11 @@ export function CartItemCardActions({
           aria-label={t("decreaseQuantity")}
           className="h-8 w-8 rounded-none text-(--color-stamp-chocolate) hover:bg-(--color-stamp-chocolate) hover:text-(--color-stamp-white) disabled:opacity-30 md:h-10 md:w-10"
         >
-          <Minus className="h-3 w-3 md:h-4 md:w-4" />
+          <Minus className="h-4 w-4" />
         </Button>
         <Span
           unstyled
-          className="w-10 text-center text-xs font-button font-bold tabular-nums md:w-12 md:text-sm"
+          className="w-10 text-center text-sm font-button font-bold tabular-nums md:w-12 md:text-base"
           aria-live="polite"
         >
           {quantity}
@@ -94,7 +94,7 @@ export function CartItemCardActions({
           aria-label={t("increaseQuantity")}
           className="h-8 w-8 rounded-none text-(--color-stamp-chocolate) hover:bg-(--color-stamp-chocolate) hover:text-(--color-stamp-white) disabled:opacity-30 md:h-10 md:w-10"
         >
-          <Plus className="h-3 w-3 md:h-4 md:w-4" />
+          <Plus className="h-4 w-4" />
         </Button>
       </div>
 
@@ -103,8 +103,8 @@ export function CartItemCardActions({
         variant="ghost"
         className="h-auto gap-2 p-0 text-(--color-stamp-error) hover:bg-transparent hover:text-(--color-stamp-error) hover:underline"
       >
-        <Trash2 className="h-3.5 w-3.5" />
-        <Span variant="badge">{t("remove")}</Span>
+        <Trash2 className="h-4 w-4" />
+        <Span variant="badge" className="text-sm">{t("remove")}</Span>
       </Button>
     </div>
   );
