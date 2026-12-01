@@ -18,7 +18,7 @@ export function HomeFaqSection() {
   const t = useTranslations("home.faq");
 
   return (
-    <section id="faq" aria-labelledby="home-faq-title" className="scroll-mt-28 px-4 py-20 sm:px-6 lg:px-12">
+    <section id="faq" aria-labelledby="home-faq-title" className="scroll-mt-header-offset px-4 py-20 sm:px-6 lg:px-12">
       <div className="mx-auto grid max-w-screen-2xl gap-10 lg:grid-cols-3 lg:gap-16">
         <div className="space-y-6">
           <HomeSectionHeader

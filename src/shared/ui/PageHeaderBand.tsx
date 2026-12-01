@@ -12,7 +12,7 @@ import { PageContainer } from "@/shared/ui/PageContainer";
  * past the cut (right side) is back on the cream. `mirrored` flips it on xl+:
  * the photo on the right and the copy on the cream, so the copy is light
  * below xl (full photo) and dark from xl. Pages already offset the fixed
- * header (`pt-24`), so the panel only adds a small top gap.
+ * header (`pt-header`), so the panel only adds a small top gap.
  */
 
 interface PropsI extends PropsWithChildren {

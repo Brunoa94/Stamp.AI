@@ -13,6 +13,8 @@ import { mapProductsToCatalogDisplay } from "@/features/catalog/lib/mappers/cata
 import { productTextFor } from "@/shared/constants/productText/productTextByLocale";
 import { groupProductsByCategory } from "@/features/catalog/lib/helpers/groupProductsByCategory";
 import { CatalogPageContent } from "@/features/catalog/ui/CatalogPageContent";
+import { CatalogTypeImagePreload } from "@/features/catalog/ui/components/CatalogTypeImagePreload";
+import { CATALOG_TYPE_PARAM } from "@/features/catalog/lib/constants/catalogProductTypes";
 
 export const revalidate = 1800;
 
@@ -27,8 +29,15 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function CatalogPage() {
+interface PropsI {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+// Reading searchParams costs no caching: the next-intl request config reads
+// cookies, so this page already renders per request (revalidate caches the data)
+export default async function CatalogPage({ searchParams }: PropsI) {
   const productsWithPricing = await getCachedAllProductsWithPricing();
+  const type = (await searchParams)[CATALOG_TYPE_PARAM];
   const tMeta = await getTranslations("catalog.meta");
   const locale = await getLocale();
 
@@ -62,6 +71,10 @@ export default async function CatalogPage() {
       />
       <StructuredData
         data={itemListSchema(tMeta("title"), productSchemaEntries)}
+      />
+      <CatalogTypeImagePreload
+        products={sections.flatMap((section) => section.products)}
+        type={typeof type === "string" ? type : null}
       />
       <CatalogPageContent sections={sections} />
     </>

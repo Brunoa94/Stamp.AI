@@ -131,7 +131,7 @@ Stamp's look is the original chocolate-and-gold "stamp" identity blended half-wa
 **Page shell**
 - The root font size is 15px (`html` in `globals.css`), and every Tailwind size and spacing is in rem, so the whole design scales from it. Don't hard-code px sizes; if JS needs a rem in px (like `STAMP_BACKDROP_EDGE.sidebarWidthPx`), derive it from 15.
 - Content sits in `mx-auto max-w-screen-2xl` inside the page gutter `px-4 sm:px-6 lg:px-12`. Every section, header band and footer uses this gutter, so edges line up from header to footer.
-- The fixed header is `h-24`; a page's first block starts below it (`pt-24`, or `pt-28` for a block that should breathe).
+- The fixed header is `h-header` (`--header-height` in `globals.css`, taller from `md` and `lg`); a page's first block starts below it with the header spacing tokens: `pt-header`, or `pt-header-offset` for a block that should breathe. Sticky elements use `top-header-offset`/`top-header-anchor` and anchors `scroll-mt-header-offset`/`scroll-mt-header-anchor`. Never hard-code the header's height.
 - Vertical rhythm between sections is `py-20` (`py-16` on dense app pages). Inside a section, the header sits `mb-10` above its content.
 - Page background is `--color-stamp-off-white`. Alternate bands use cream; strong moments (CTA, story, promo) use a chocolate band or panel.
 

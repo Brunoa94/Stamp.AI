@@ -68,7 +68,7 @@ export function CheckoutSummarySection({
   const disablePayment = !isFormValid || cart.cart_items.length === 0 || total <= 0;
 
   return (
-    <div className="sticky top-32 rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-6 shadow-(--shadow-stamp-card) lg:p-8">
+    <div className="sticky top-header-anchor rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-6 shadow-(--shadow-stamp-card) lg:p-8">
       <Heading
         as="h2"
         variant="sectionSlab"

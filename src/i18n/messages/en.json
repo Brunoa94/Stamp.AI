@@ -213,6 +213,7 @@
       "label": "How it works",
       "footer": "Simple, from idea to doorstep.",
       "stepCounter": "Step {current} of {total}",
+      "stepBadge": "Step {number}",
       "steps": {
         "step-upload": {
           "title": "Upload",

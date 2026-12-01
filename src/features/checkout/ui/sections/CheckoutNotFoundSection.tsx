@@ -17,7 +17,7 @@ export function CheckoutNotFoundSection() {
   const t = useTranslations("checkout.notFound");
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-(--color-stamp-off-white) px-4 pb-16 pt-28 text-(--color-stamp-chocolate) sm:px-6 lg:px-12">
+    <div className="flex min-h-screen items-center justify-center bg-(--color-stamp-off-white) px-4 pb-16 pt-header-offset text-(--color-stamp-chocolate) sm:px-6 lg:px-12">
       <div
         role="alert"
         className="w-full max-w-md rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-8 text-center shadow-(--shadow-stamp-card) md:p-12"

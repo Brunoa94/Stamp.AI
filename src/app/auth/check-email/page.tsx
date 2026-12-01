@@ -12,7 +12,7 @@ export default function CheckEmailPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center pt-24">
+        <div className="flex min-h-screen items-center justify-center pt-header">
           <div className="size-12 animate-spin rounded-full border-4 border-(--color-stamp-gold) border-t-transparent" />
         </div>
       }

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Button } from "@/features/ui/button";
 import { Span } from "@/features/ui/span";
+import { CATALOG_GALLERY_MAIN_SIZES } from "../../lib/constants/catalogGallery";
 
 /**
  * CatalogProductGallery
@@ -49,7 +50,7 @@ export function CatalogProductGallery({ name, imageUrls }: PropsI) {
             total: imageUrls.length,
           })}
           fill
-          sizes="(max-width: 640px) 90vw, 40vw"
+          sizes={CATALOG_GALLERY_MAIN_SIZES}
           className="object-cover"
         />
       </div>

@@ -5,18 +5,22 @@
  *
  * Brevo-style scroll-driven sticky carousel that cycles through process steps.
  * The matching flow-demo screen on the left slides up/down, text on the right crossfades.
+ * Below lg each step is one card (screen and text): on tablets the cards slide
+ * up, on phones they slide in sideways.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useReducedMotion } from "@/shared/hooks/useReducedMotion";
 import { HOME_PROCESS_STEPS } from "../../../lib/constants/homepageContent";
 import { HomeSectionHeader } from "../../components/HomeSectionHeader";
 import { ProcessDesktopPreview } from "./ProcessDesktopPreview";
-import { ProcessMobileCard } from "./ProcessMobileCard";
+import { ProcessStepCard } from "./ProcessStepCard";
 import { ProcessDesktopText } from "./ProcessDesktopText";
 import {
   computeDesktopImageAnimation,
   computeMobileCardAnimation,
+  computeMobileSlideAnimation,
   computeDesktopTextAnimation,
 } from "../../../lib/helpers/processAnimationHelpers";
 
@@ -25,6 +29,7 @@ const STEP_HEIGHT_VH = 100;
 
 export function ProcessStickyCarousel() {
   const t = useTranslations("home.process");
+  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeStepIndex, setActiveStepIndex] = useState(0);
   const [stepProgress, setStepProgress] = useState(0);
@@ -80,7 +85,7 @@ export function ProcessStickyCarousel() {
       {/* Sticky container */}
       <div className="sticky top-0 h-screen flex flex-col">
         {/* Section header - stays at top */}
-        <div className="px-4 pt-28 pb-4 sm:px-6 lg:px-12 lg:pb-6">
+        <div className="px-4 pt-header-offset pb-4 sm:px-6 lg:px-12 lg:pb-6">
           <div className="mx-auto max-w-screen-2xl">
             <HomeSectionHeader
               title={t("title")}
@@ -117,26 +122,49 @@ export function ProcessStickyCarousel() {
 
             {/* Right side - Text content with crossfade */}
             <div className="w-full flex-[0.5] max-w-2xl">
-              {/* Mobile: Combined flow-demo screen and text with slide animations */}
-              <div className="lg:hidden relative h-124 sm:h-136 overflow-visible">
+              {/* Below lg: combined flow-demo screen and text, sliding in from
+                  the right on phones and up on tablets. With reduced motion the
+                  active card simply replaces the previous one. */}
+              <div className="relative h-124 sm:h-136 short:h-88 lg:hidden">
                 {HOME_PROCESS_STEPS.map((step, index) => {
-                  const animation = computeMobileCardAnimation(
+                  const slide = computeMobileSlideAnimation(
                     index,
                     activeStepIndex,
                     stepProgress,
                   );
-                  if (!animation.isVisible) return null;
+                  const card = computeMobileCardAnimation(
+                    index,
+                    activeStepIndex,
+                    stepProgress,
+                  );
+                  if (!slide.isVisible) return null;
+
+                  const still = { transform: "none", opacity: slide.isActive ? 1 : 0 };
 
                   return (
-                    <ProcessMobileCard
+                    <ProcessStepCard
                       key={step.id}
                       step={step}
+                      badge={t("stepBadge", { number: step.number })}
                       title={t(`steps.${step.id}.title`)}
                       description={t(`steps.${step.id}.description`)}
-                      translateY={animation.translateY}
-                      opacity={animation.opacity}
-                      scale={animation.scale}
-                      isActive={animation.isActive}
+                      phone={
+                        prefersReducedMotion
+                          ? still
+                          : {
+                              transform: `translateX(${slide.translateXPercent}%) scale(${slide.scale})`,
+                              opacity: slide.opacity,
+                            }
+                      }
+                      tablet={
+                        prefersReducedMotion
+                          ? still
+                          : {
+                              transform: `translateY(${card.translateY}px) scale(${card.scale})`,
+                              opacity: card.opacity,
+                            }
+                      }
+                      isActive={slide.isActive}
                     />
                   );
                 })}
@@ -155,7 +183,7 @@ export function ProcessStickyCarousel() {
                   return (
                     <ProcessDesktopText
                       key={step.id}
-                      step={step}
+                      badge={t("stepBadge", { number: step.number })}
                       title={t(`steps.${step.id}.title`)}
                       description={t(`steps.${step.id}.description`)}
                       translateY={animation.translateY}
