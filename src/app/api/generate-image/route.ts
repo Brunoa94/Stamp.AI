@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // ── Generate image using OpenAI (GPT-4o + GPT Image 1) ──────────────────────
+    // ── Generate image using OpenAI (GPT-4o + gpt-image-2.5-flare) ─────────────
     const hasReferenceImage = imageBuffer !== null && mimeType !== null;
     console.log("Generating image with OpenAI");
     console.log("Preservation level:", preservation);
