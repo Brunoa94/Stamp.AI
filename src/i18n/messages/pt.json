@@ -1963,7 +1963,8 @@
         "paymentCancelledMessage": "Cancelou o pagamento PayPal. Não foi feita nenhuma cobrança na sua conta.",
         "declinedStatus": "Recusado",
         "paymentDeclinedTitle": "Pagamento recusado",
-        "paymentDeclinedMessage": "Não foi possível processar o seu pagamento PayPal. Tente novamente ou use outro método de pagamento."
+        "paymentDeclinedMessage": "Não foi possível processar o seu pagamento PayPal. Tente novamente ou use outro método de pagamento.",
+        "errorNoPaymentInfo": "Não foi encontrada informação de pagamento. Se concluiu um pagamento, contacte o apoio com os dados do pagamento."
       },
       "mollie": {
         "errorNoPaymentInfo": "Não foi encontrada informação de pagamento. Se concluiu um pagamento, contacte o apoio com os dados do pagamento.",

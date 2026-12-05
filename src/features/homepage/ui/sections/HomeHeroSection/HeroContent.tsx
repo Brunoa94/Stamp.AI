@@ -34,7 +34,7 @@ export function HeroContent() {
         <Heading
           as="h1"
           variant="title"
-          className="text-5xl leading-[0.95] text-(--color-stamp-chocolate) sm:text-6xl xl:text-5xl 2xl:text-6xl"
+          className="text-4xl leading-[0.95] text-(--color-stamp-chocolate) min-[375px]:text-5xl sm:text-6xl xl:text-5xl 2xl:text-6xl"
         >
           {t.rich("headline", {
             br: () => <br />,

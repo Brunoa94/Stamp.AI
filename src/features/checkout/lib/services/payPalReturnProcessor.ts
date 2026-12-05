@@ -29,8 +29,14 @@ export async function processPayPalReturn(
   { token, payerId }: PayPalReturnParamsI,
   { user, t, fulfillOrder, update }: PaymentReturnContextI<PayPalReturnStateI>,
 ): Promise<void> {
-  // PayPal omits the approval params when the customer cancels.
-  if (!token || !payerId) {
+  // No order token: the page was opened directly, not from PayPal (a cancel
+  // goes back to /checkout), so there is no payment to report on.
+  if (!token) {
+    update({ status: "error", errorMessage: t("errorNoPaymentInfo") });
+    return;
+  }
+  // PayPal omits the PayerID when the customer didn't approve the payment.
+  if (!payerId) {
     CheckoutStorageService.clearPayPalCheckoutData();
     update({ status: "cancelled" });
     return;

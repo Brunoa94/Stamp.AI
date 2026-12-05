@@ -17,7 +17,9 @@ export function StampHeaderCategoryNav() {
 
   return (
     <nav aria-label={t("categoryNavAria")} className="scrollbar-hide overflow-x-auto">
-      <List className="flex items-center justify-center">
+      {/* w-max + mx-auto centres the row when it fits; when it doesn't, it starts
+          at the left edge and scrolls (justify-center would clip the first link) */}
+      <List className="mx-auto flex w-max items-center">
         {HEADER_CATEGORY_LINKS.map((link) => (
           <li
             key={link.id}

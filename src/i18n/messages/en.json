@@ -1967,7 +1967,8 @@
         "paymentCancelledMessage": "You cancelled the PayPal payment. No charges have been made to your account.",
         "declinedStatus": "Declined",
         "paymentDeclinedTitle": "Payment declined",
-        "paymentDeclinedMessage": "We couldn't process your PayPal payment. Try again or use a different payment method."
+        "paymentDeclinedMessage": "We couldn't process your PayPal payment. Try again or use a different payment method.",
+        "errorNoPaymentInfo": "No payment information found. If you completed a payment, please contact support with your payment details."
       },
       "mollie": {
         "errorNoPaymentInfo": "No payment information found. If you completed a payment, please contact support with your payment details.",

@@ -3,6 +3,7 @@
 import { usePasswordResetConfirmForm } from "./usePasswordResetConfirmForm";
 import { PasswordResetSuccess } from "./PasswordResetSuccess";
 import { PasswordResetError } from "./PasswordResetError";
+import { PasswordResetConfirmSkeleton } from "./PasswordResetConfirmSkeleton";
 import { FormField } from "@/features/ui/form-field";
 import { Button } from "@/features/ui/button";
 import { Lock } from "lucide-react";
@@ -16,6 +17,7 @@ export function PasswordResetConfirmForm() {
     onSubmit,
     isPending,
     isSuccess,
+    isCheckingSession,
     isError,
     errors,
   } = usePasswordResetConfirmForm();
@@ -24,6 +26,10 @@ export function PasswordResetConfirmForm() {
 
   if (isSuccess) {
     return <PasswordResetSuccess />;
+  }
+
+  if (isCheckingSession) {
+    return <PasswordResetConfirmSkeleton />;
   }
 
   if (isError) {
