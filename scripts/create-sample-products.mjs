@@ -53,7 +53,7 @@ import { DESIGNS } from './lib/sample-designs.mjs';
 
 const OUTPUT_ROOT = 'images-generated/products-images';
 const GEMINI_IMAGE_MODEL = 'gemini-2.5-flash-image';
-const OPENAI_IMAGE_MODEL = 'gpt-image-1-mini';
+const OPENAI_IMAGE_MODEL = 'gpt-image-2.5-flare';
 const PRODUCT_COLOR = 'white';
 
 /**

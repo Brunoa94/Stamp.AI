@@ -17,6 +17,8 @@ export function usePasswordResetConfirmForm() {
   const [isPending, setIsPending] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+  const [hasNoSession, setHasNoSession] = useState(false);
   const supabase = createClient();
   const { handleError, handleSuccess } = useErrorHandler();
   const t = useTranslations("auth.passwordReset.confirm");
@@ -32,6 +34,22 @@ export function usePasswordResetConfirmForm() {
   // A reset link that came back with an error (expired, already used) shows
   // the error state straight away.
   const hasLinkError = Boolean(searchParams.get("error"));
+
+  // The reset link signs the user in through /auth/callback before landing
+  // here; without that recovery session (the page opened directly, or the
+  // session expired) the form could only fail on submit, so show the
+  // invalid-link error up front.
+  useEffect(() => {
+    let isCurrent = true;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!isCurrent) return;
+      setHasNoSession(!data?.session);
+      setIsCheckingSession(false);
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [supabase]);
 
   // Handle redirect after successful password reset
   useEffect(() => {
@@ -81,7 +99,8 @@ export function usePasswordResetConfirmForm() {
     onSubmit,
     isPending,
     isSuccess,
-    isError: isError || hasLinkError,
+    isCheckingSession,
+    isError: isError || hasLinkError || hasNoSession,
     errors,
   };
 }
