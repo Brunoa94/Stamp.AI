@@ -13,8 +13,9 @@ const USE_MOCK_IMAGE = process.env.NODE_ENV === "development";
 /**
  * OpenAI Image Generation Service
  *
- * Uses GPT-4o for prompt enhancement and GPT Image 1 Mini for image generation
- * with native transparent background support (lowest cost option ~$0.005/image)
+ * Uses GPT-4o for prompt enhancement and gpt-image-2.5-flare at low quality for
+ * image generation, with native transparent background support (gpt-image-2
+ * can't output a transparent background)
  */
 export class OpenAIImageService {
   private static getClient(): OpenAI {
@@ -148,47 +149,8 @@ Output ONLY the prompt text, no explanations.`,
       throw new Error("Failed to generate enhanced prompt");
     }
 
-    // Step 2: Generate image using GPT Image 1 Mini (lowest cost) with optional transparency
-    const imageResponse = await client.images.generate({
-      model: "gpt-image-1-mini",
-      prompt: enhancedPrompt,
-      size: "1024x1024",
-      quality: "low",
-      n: 1,
-      ...(removeBackground
-        ? {
-            background: "transparent",
-            output_format: "png",
-          }
-        : {
-            output_format: "png",
-          }),
-    } as Parameters<typeof client.images.generate>[0]);
-
-    // Handle potential streaming response
-    if (!("data" in imageResponse) || !imageResponse.data) {
-      throw new Error("Unexpected response format from OpenAI");
-    }
-
-    const generatedImageData = imageResponse.data[0];
-
-    if (!generatedImageData) {
-      throw new Error("Failed to generate image");
-    }
-
-    // GPT Image models return base64 data in b64_json
-    let imageUrl: string;
-    if ("b64_json" in generatedImageData && generatedImageData.b64_json) {
-      imageUrl = `data:image/png;base64,${generatedImageData.b64_json}`;
-    } else if ("url" in generatedImageData && generatedImageData.url) {
-      // Fallback for URL response (fetch and convert to base64)
-      const response = await fetch(generatedImageData.url);
-      const buffer = await response.arrayBuffer();
-      const base64 = Buffer.from(buffer).toString("base64");
-      imageUrl = `data:image/png;base64,${base64}`;
-    } else {
-      throw new Error("No image data found in OpenAI response");
-    }
+    // Step 2: Generate the design
+    const imageUrl = await this.generateDesign(client, enhancedPrompt, removeBackground);
 
     return { imageUrl, enhancedPrompt };
   }
@@ -223,48 +185,37 @@ Requirements:
 - Clean edges, well-defined shapes
 - ${backgroundInstruction}`;
 
-    // Generate image using GPT Image 1 Mini (lowest cost) with optional transparency
+    const imageUrl = await this.generateDesign(client, enhancedPrompt, removeBackground);
+
+    return { imageUrl, enhancedPrompt };
+  }
+
+  /**
+   * Generate the design with gpt-image-2.5-flare and return it as a PNG data URL,
+   * on a transparent background when removeBackground is set. GPT image models
+   * always answer with `b64_json` (never a `url`); recheck that before moving
+   * to another model.
+   */
+  private static async generateDesign(
+    client: OpenAI,
+    prompt: string,
+    removeBackground: boolean,
+  ): Promise<string> {
     const imageResponse = await client.images.generate({
-      model: "gpt-image-1-mini",
-      prompt: enhancedPrompt,
+      model: "gpt-image-2.5-flare",
+      prompt,
       size: "1024x1024",
       quality: "low",
+      output_format: "png",
       n: 1,
-      ...(removeBackground
-        ? {
-            background: "transparent",
-            output_format: "png",
-          }
-        : {
-            output_format: "png",
-          }),
-    } as Parameters<typeof client.images.generate>[0]);
+      ...(removeBackground ? { background: "transparent" as const } : {}),
+    });
 
-    // Handle potential streaming response
-    if (!("data" in imageResponse) || !imageResponse.data) {
-      throw new Error("Unexpected response format from OpenAI");
-    }
-
-    const generatedImageData = imageResponse.data[0];
-
-    if (!generatedImageData) {
-      throw new Error("Failed to generate image");
-    }
-
-    // GPT Image models return base64 data in b64_json
-    let imageUrl: string;
-    if ("b64_json" in generatedImageData && generatedImageData.b64_json) {
-      imageUrl = `data:image/png;base64,${generatedImageData.b64_json}`;
-    } else if ("url" in generatedImageData && generatedImageData.url) {
-      // Fallback for URL response (fetch and convert to base64)
-      const response = await fetch(generatedImageData.url);
-      const buffer = await response.arrayBuffer();
-      const base64 = Buffer.from(buffer).toString("base64");
-      imageUrl = `data:image/png;base64,${base64}`;
-    } else {
+    const b64 = imageResponse.data?.[0]?.b64_json;
+    if (!b64) {
       throw new Error("No image data found in OpenAI response");
     }
 
-    return { imageUrl, enhancedPrompt };
+    return `data:image/png;base64,${b64}`;
   }
 }
