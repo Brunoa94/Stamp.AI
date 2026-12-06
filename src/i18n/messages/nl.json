@@ -1964,7 +1964,8 @@
         "paymentCancelledMessage": "Je hebt de PayPal-betaling geannuleerd. Er is niets van je rekening afgeschreven.",
         "declinedStatus": "Geweigerd",
         "paymentDeclinedTitle": "Betaling geweigerd",
-        "paymentDeclinedMessage": "We konden je PayPal-betaling niet verwerken. Probeer het opnieuw of gebruik een andere betaalmethode."
+        "paymentDeclinedMessage": "We konden je PayPal-betaling niet verwerken. Probeer het opnieuw of gebruik een andere betaalmethode.",
+        "errorNoPaymentInfo": "Geen betaalgegevens gevonden. Heb je een betaling gedaan, neem dan contact op met support en vermeld je betaalgegevens."
       },
       "mollie": {
         "errorNoPaymentInfo": "Geen betaalgegevens gevonden. Heb je een betaling gedaan, neem dan contact op met support en vermeld je betaalgegevens.",

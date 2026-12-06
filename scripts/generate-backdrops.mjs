@@ -11,6 +11,9 @@
  *   - a new artwork printed on it (a different style and subject each time)
  *   - a model, a place, light and weather, a camera and a colour grade
  *
+ * About 80% of a batch are product-only still lifes (no people or hands); the
+ * rest show a model using the product.
+ *
  * Products rotate so a batch covers every product before repeating one, and no
  * artwork, model or place repeats within a batch (until a pool runs out).
  * Output goes to images-generated/backdrops/, with a manifest.json holding
@@ -26,9 +29,18 @@
  *                        sports-brand,morning-coffee,football-team,luxury-hoodie,luxury-tote,
  *                        gym-hoodie-back,streetwear-tee,photo-canvas,orders-unboxing,
  *                        profile-tote
+ *   --prompts <file>     Run a JSON list of [{ "name", "prompt" }] scenes instead:
+ *                        each prompt is sent as the whole scene, with no product
+ *                        mockup as reference (for products the shop doesn't make)
+ *   --designs <file>     Run a JSON list of [{ "name", "product", "design", "side"? }]
+ *                        ("side": "back" prints on the back where a product has one): each
+ *                        design is printed on that product's mockup in a random
+ *                        scene, like the random batch
+ *   --start <n>          With --prompts, start at entry n (default 1); --count
+ *                        then caps how many run (default: all the rest)
  *   --seed <n>           Seed for the random picks; same seed, same prompts
  *   --model <id>         OpenAI image model (default gpt-image-2)
- *   --quality <q>        low | medium | high (default high)
+ *   --quality <q>        low | medium | high (default low)
  *   --size <WxH>         Override the per-product size (e.g. 1024x1536)
  *   --concurrency <n>    Parallel requests (default 3)
  *   --out <dir>          Output directory (default images-generated/backdrops)
@@ -56,12 +68,15 @@ import OpenAI, { toFile } from 'openai';
 
 function parseArgs(argv) {
   const opts = {
-    count: 5,
+    count: null,
     products: null,
     concepts: null,
+    prompts: null,
+    designs: null,
+    start: 1,
     seed: Date.now() % 2147483647,
     model: 'gpt-image-2',
-    quality: 'high',
+    quality: 'low',
     size: null,
     concurrency: 3,
     out: 'images-generated/backdrops',
@@ -73,6 +88,9 @@ function parseArgs(argv) {
     if (arg === '--count') opts.count = Number(next());
     else if (arg === '--products') opts.products = next().split(',').map((p) => p.trim());
     else if (arg === '--concepts') opts.concepts = next().split(',').map((c) => c.trim());
+    else if (arg === '--prompts') opts.prompts = next();
+    else if (arg === '--designs') opts.designs = next();
+    else if (arg === '--start') opts.start = Number(next());
     else if (arg === '--seed') opts.seed = Number(next());
     else if (arg === '--model') opts.model = next();
     else if (arg === '--quality') opts.quality = next();
@@ -150,6 +168,23 @@ const PRODUCTS = {
       'wearing the hoodie loose and oversized, one hand resting in the front pocket',
       'wearing the hoodie mid-stride, hands relaxed at the sides',
     ],
+    stillLife: [
+      'folded neatly on a pale oak bench with the print facing up, a ceramic coffee cup and a paperback beside it',
+      'hanging on a wooden hanger against a warm limewashed wall, a trailing plant to one side',
+      'laid flat on rumpled cream linen bedding, sleeves loosely folded in, morning light across it',
+    ],
+    back: {
+      references: ['hoodie/hoodie-g-mockup-back.webp'],
+      printArea: 'large across the upper back, about 30 cm wide',
+      usage: [
+        'seen from BEHIND so the back print fills the frame, hood down, head turned slightly to the side',
+        'walking away from the camera, seen from behind, the back print fully visible',
+      ],
+      stillLife: [
+        'laid flat face-down on a pale oak floor so the back print faces up, sleeves folded in',
+        'hanging on a wooden hanger turned to show the back, against a warm limewashed wall',
+      ],
+    },
   },
   'kid-tshirt': {
     name: "white children's crew-neck T-shirt",
@@ -163,6 +198,11 @@ const PRODUCTS = {
       'wearing the T-shirt, absorbed in play, body turned toward the camera',
       'wearing the T-shirt, mid-laugh, crouching to look at something on the ground',
       'wearing the T-shirt, standing proudly with hands on hips',
+    ],
+    stillLife: [
+      'laid flat on a pastel play mat with wooden toys and a picture book around it',
+      "hanging from a small wooden peg rail in a bright children's room",
+      'folded on a white dresser next to a stack of storybooks and a toy dinosaur',
     ],
   },
   mug: {
@@ -178,6 +218,11 @@ const PRODUCTS = {
       'holding the mug by the handle mid-sip pause, print turned toward the camera',
       'resting the mug on a knee while looking out of frame',
     ],
+    stillLife: [
+      'on a pale oak kitchen counter, steam rising, beside a moka pot and a croissant on a linen napkin',
+      'on a weathered wooden café table by a window, a saucer and a folded newspaper beside it',
+      'on a stack of books on a bedside table next to a small lamp and reading glasses',
+    ],
   },
   tote: {
     name: 'natural white canvas tote bag with long handles',
@@ -192,6 +237,30 @@ const PRODUCTS = {
       'holding the tote by both handles in front of the legs while walking',
       'with the tote hanging from the crook of an elbow, filled with a baguette and flowers',
     ],
+    stillLife: [
+      'hanging from a wooden peg on a whitewashed hallway wall, a straw hat on the next peg',
+      'propped upright on a café chair, filled with a baguette, flowers and a book',
+      'laid flat on a wooden floor beside a pair of sneakers and sunglasses',
+    ],
+  },
+  socks: {
+    name: 'pair of white sublimation crew socks with a black heel and toe',
+    audience: 'adult',
+    size: '1024x1024',
+    references: ['https://images.printify.com/66d5c59bb168767454063216'],
+    referenceUse: 'their crew length, ribbed cuff, black heel and toe, knit texture and proportions',
+    printArea: 'printed all over the white leg and foot of both socks, the same on each sock',
+    surface: 'stretches with the fine knit of the socks',
+    isTop: false,
+    usage: [
+      'wearing the socks with feet up on a sofa, ankles crossed, only the legs and feet in frame',
+      'wearing the socks with white canvas sneakers, sitting on steps, legs stretched out',
+    ],
+    stillLife: [
+      'the pair laid flat side by side on cream linen, a coffee cup and a folded gift card beside them',
+      'the pair peeking out of an open kraft gift box with tissue paper',
+      'the pair hanging from a small wooden clothes peg on a string against a white wall',
+    ],
   },
   canvas: {
     name: 'gallery-wrapped stretched canvas print, about 50 × 50 cm, with white edges',
@@ -205,6 +274,11 @@ const PRODUCTS = {
       'carrying the canvas under one arm, artwork facing out, as if just bought',
       'leaning the canvas against a wall and stepping back to look at it',
       'hanging the canvas on a wall, hands still on the frame edges',
+    ],
+    stillLife: [
+      'hanging above a linen sofa in a calm living room, a floor lamp beside it',
+      'leaning against a white wall on an oak sideboard with a vase of dried flowers and books',
+      'on a wooden easel in a sunny studio corner',
     ],
   },
 };
@@ -328,6 +402,16 @@ const CAMERA = [
   'Medium-format film look, centred composition, subtle grain',
   'Environmental portrait, subject turned three-quarters toward the camera',
 ];
+
+const STILL_CAMERA = [
+  'Shot on a 50mm lens at f/2, the product filling most of the frame, background softly blurred',
+  'Overhead flat-lay framing on a 35mm lens, everything in crisp focus',
+  'Three-quarter angle on a 90mm macro-style lens, shallow depth of field, the print tack-sharp',
+  'Eye-level product shot on a 50mm lens, centred composition, gentle depth of field',
+];
+
+/** Share of a batch that shows a model; the rest are product-only still lifes */
+const MODEL_SHARE = 0.2;
 
 const GRADE = [
   'Muted, desaturated editorial colour grade with lifted blacks, quiet-luxury mood',
@@ -485,18 +569,24 @@ const CONCEPTS = {
 const DEFAULT_RULES =
   'exactly one product of this kind in the frame; no other prints, brand logos, watermarks or captions; text only where the artwork itself specifies it; no illustration or CGI look.';
 
-function buildPrompt({ product, artwork, subject, setting, camera, grade, rules = DEFAULT_RULES }) {
-  return `Photorealistic lifestyle photograph for a premium print-on-demand gift shop.
+function buildPrompt({ product, artwork, subject, staging, setting, camera, grade, rules = DEFAULT_RULES }) {
+  const scene = subject
+    ? `SUBJECT: ${subject}. Natural, relaxed, unposed body language, a genuine expression.`
+    : `STYLING: the product alone, ${staging}. No people, hands or body parts anywhere in the frame.`;
+  const realism = subject
+    ? 'real skin texture, natural hands with five fingers, believable fabric drape'
+    : 'true-to-life materials and textures, believable drape and shadows';
+  return `Photorealistic ${subject ? 'lifestyle' : 'product'} photograph for a premium print-on-demand gift shop.
 
 REFERENCE IMAGE: the attached image shows the shop's real ${product.name}. Use it ONLY for the blank product itself: ${product.referenceUse ?? 'its exact cut, colour, fabric or material, proportions, seams and handles'}. IGNORE the artwork printed on it in the reference and replace it completely with the new artwork below.
 
 NEW ARTWORK ON THE PRODUCT: ${artwork}. Printed as a real high-quality print that ${product.surface}. The artwork is clearly visible, sharp and not cropped.
 
-SUBJECT: ${subject}. Natural, relaxed, unposed body language, a genuine expression.
+${scene}
 
 SETTING: ${setting}.
 
-CAMERA AND LOOK: ${camera}. ${grade}. Authentic editorial photography, real skin texture, natural hands with five fingers, believable fabric drape.
+CAMERA AND LOOK: ${camera}. ${grade}. Authentic editorial photography, ${realism}.
 
 RULES: ${rules}`;
 }
@@ -528,8 +618,41 @@ function planConcepts(opts, rand) {
   });
 }
 
+const PROMPT_RULES =
+  'no watermarks, shop logos or captions; text only where the scene itself specifies it; no illustration or CGI look.';
+
+function buildScenePrompt(scene) {
+  return `Photorealistic product photograph for an online gift shop listing.
+
+SCENE: ${scene}
+
+CAMERA AND LOOK: Authentic editorial product photography, natural light, true-to-life materials and textures, the product sharp and fully in frame. Real skin texture and natural hands with five fingers wherever people appear.
+
+RULES: ${PROMPT_RULES}`;
+}
+
+function slugify(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+function planPrompts(opts) {
+  const entries = JSON.parse(fs.readFileSync(opts.prompts, 'utf8'));
+  const first = opts.start - 1;
+  const last = opts.count ? first + opts.count : entries.length;
+  return entries.slice(first, last).map(({ name, prompt }, i) => ({
+    index: first + i + 1,
+    slug: slugify(name),
+    productKey: name,
+    reference: null,
+    size: opts.size ?? '1024x1024',
+    parts: { setting: prompt },
+    prompt: buildScenePrompt(prompt),
+  }));
+}
+
 function planBatch(opts, rand) {
-  const productKeys = opts.products ?? Object.keys(PRODUCTS);
+  const designs = opts.designs ? JSON.parse(fs.readFileSync(opts.designs, 'utf8')) : null;
+  const productKeys = designs ? [...new Set(designs.map((d) => d.product))] : opts.products ?? Object.keys(PRODUCTS);
   for (const key of productKeys) {
     if (!PRODUCTS[key]) {
       console.error(`Unknown product "${key}". Use: ${Object.keys(PRODUCTS).join(', ')}`);
@@ -542,55 +665,78 @@ function planBatch(opts, rand) {
   const nextModel = makeDeck(MODELS, rand);
   const nextContext = makeDeck(CONTEXTS, rand);
   const pick = (list) => list[Math.floor(rand() * list.length)];
+  const count = designs?.length ?? opts.count ?? 5;
+  const stagingDecks = {};
+  const withModel = shuffle(Array.from({ length: count }, (_, i) => i < Math.round(count * MODEL_SHARE)), rand);
 
-  return Array.from({ length: opts.count }, (_, index) => {
-    const productKey = nextProduct();
-    const product = PRODUCTS[productKey];
+  return Array.from({ length: count }, (_, index) => {
+    const design = designs?.[index];
+    const productKey = design?.product ?? nextProduct();
+    const side = design?.side ?? 'front';
+    const product = side === 'front' ? PRODUCTS[productKey] : { ...PRODUCTS[productKey], ...PRODUCTS[productKey][side] };
+    if (!product.stillLife) {
+      console.error(`Product "${productKey}" has no ${side} print`);
+      process.exit(1);
+    }
     const isKid = product.audience === 'kid';
-    const context = nextContext((c) => (isKid ? c.kid : c.adult));
-    const model = nextModel((m) => m.kid === isKid);
-    const outfit = product.isTop || !model.top ? model.rest : `${model.top} with ${model.rest}`;
-    const light = pick(context.lights ?? (context.indoor ? INDOOR_LIGHT : OUTDOOR_LIGHT));
-    const parts = {
-      artwork: `${nextArtwork((a) => a.kid === isKid).art}, ${product.printArea}`,
-      subject: `${model.who}, ${pick(product.usage)}. Wearing ${outfit}`,
-      setting: `${context.where}. ${light}`,
-      camera: pick(CAMERA),
-      grade: pick(GRADE),
-    };
-    return makeJob(index + 1, productKey, productKey, parts, pick(product.references), opts);
+    const artwork = `${design?.design ?? nextArtwork((a) => a.kid === isKid).art}, ${product.printArea}`;
+    let parts;
+    if (withModel[index]) {
+      const context = nextContext((c) => (isKid ? c.kid : c.adult));
+      const model = nextModel((m) => m.kid === isKid);
+      const outfit = product.isTop || !model.top ? model.rest : `${model.top} with ${model.rest}`;
+      const light = pick(context.lights ?? (context.indoor ? INDOOR_LIGHT : OUTDOOR_LIGHT));
+      parts = {
+        artwork,
+        subject: `${model.who}, ${pick(product.usage)}. Wearing ${outfit}`,
+        setting: `${context.where}. ${light}`,
+        camera: pick(CAMERA),
+        grade: pick(GRADE),
+      };
+    } else {
+      const staging = (stagingDecks[`${productKey}-${side}`] ??= makeDeck(product.stillLife, rand))();
+      parts = { artwork, staging, setting: pick(INDOOR_LIGHT), camera: pick(STILL_CAMERA), grade: pick(GRADE) };
+    }
+    return makeJob(index + 1, design ? slugify(design.name) : productKey, productKey, parts, pick(product.references), opts, product);
   });
 }
 
 // ─── Generation ──────────────────────────────────────────────────────────────
 
 async function generateOne(client, job, opts, outDir) {
-  const referenceUrl = `${productsBaseUrl()}/${job.reference}`;
-  const referenceResponse = await fetch(referenceUrl);
-  if (!referenceResponse.ok) throw new Error(`Could not fetch ${referenceUrl}: HTTP ${referenceResponse.status}`);
-  const reference = await toFile(Buffer.from(await referenceResponse.arrayBuffer()), path.basename(job.reference), {
-    type: referenceResponse.headers.get('content-type')?.split(';')[0] || 'image/webp',
-  });
-
   const started = Date.now();
-  const response = await client.images.edit({
+  const stem = `${String(job.index).padStart(2, '0')}-${job.slug}-${opts.runId}`;
+  const request = {
     model: opts.model,
-    image: reference,
     prompt: job.prompt,
     size: job.size,
     quality: opts.quality,
     output_format: 'jpeg',
     output_compression: 90,
     n: 1,
-  });
+  };
+  const response = job.reference
+    ? await client.images.edit({
+        ...request,
+        image: await fetchReference(job.reference),
+      })
+    : await client.images.generate(request);
 
   const b64 = response.data?.[0]?.b64_json;
   if (!b64) throw new Error('OpenAI returned no image data');
 
-  const filename = `${String(job.index).padStart(2, '0')}-${job.slug}-${opts.runId}.jpg`;
-  const filePath = path.join(outDir, filename);
-  fs.writeFileSync(filePath, Buffer.from(b64, 'base64'));
+  const filename = `${stem}.jpg`;
+  fs.writeFileSync(path.join(outDir, filename), Buffer.from(b64, 'base64'));
   return { filename, seconds: Math.round((Date.now() - started) / 1000) };
+}
+
+async function fetchReference(reference) {
+  const referenceUrl = /^https?:\/\//.test(reference) ? reference : `${productsBaseUrl()}/${reference}`;
+  const referenceResponse = await fetch(referenceUrl);
+  if (!referenceResponse.ok) throw new Error(`Could not fetch ${referenceUrl}: HTTP ${referenceResponse.status}`);
+  return toFile(Buffer.from(await referenceResponse.arrayBuffer()), path.basename(reference), {
+    type: referenceResponse.headers.get('content-type')?.split(';')[0] || 'image/webp',
+  });
 }
 
 async function runPool(items, limit, worker) {
@@ -610,7 +756,7 @@ async function main() {
   const opts = parseArgs(process.argv.slice(2));
   opts.runId = new Date().toISOString().replace(/[-:]/g, '').replace(/\..+/, '').replace('T', '-');
   const rand = mulberry32(opts.seed);
-  const jobs = opts.concepts ? planConcepts(opts, rand) : planBatch(opts, rand);
+  const jobs = opts.prompts ? planPrompts(opts) : opts.concepts ? planConcepts(opts, rand) : planBatch(opts, rand);
 
   console.log(`=== Backdrop generator: ${jobs.length} image(s), seed ${opts.seed}, ${opts.model} (${opts.quality}) ===\n`);
 
@@ -634,7 +780,7 @@ async function main() {
 
   const results = await runPool(jobs, opts.concurrency, async (job) => {
     const label = `#${job.index} ${job.slug}`;
-    console.log(`→ ${label}: ${job.parts.subject.slice(0, 60)}… in ${job.parts.setting.slice(0, 50)}…`);
+    console.log(`→ ${label}: ${(job.parts.subject ?? job.parts.staging ?? job.parts.setting).slice(0, 60)}…`);
     try {
       const { filename, seconds } = await generateOne(client, job, opts, outDir);
       console.log(`✓ ${label}: ${filename} (${seconds}s)`);
@@ -655,6 +801,7 @@ async function main() {
     ...job,
     artwork: parts.artwork,
     subject: parts.subject,
+    staging: parts.staging,
     setting: parts.setting,
     camera: parts.camera,
     grade: parts.grade,
