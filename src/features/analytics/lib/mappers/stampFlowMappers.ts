@@ -105,6 +105,25 @@ export function mapGenerateStartEvent(params: GenerateStartParams): AnalyticsEve
 }
 
 // ============================================================================
+// REFINE SUBMIT EVENT
+// ============================================================================
+
+export interface RefineSubmitParams {
+  promptLength: number;
+  preservation: number;
+  removeBackground: boolean;
+}
+
+export function mapRefineSubmitEvent(params: RefineSubmitParams): AnalyticsEventParamsT {
+  return {
+    step: "results",
+    prompt_length: params.promptLength,
+    preservation: params.preservation,
+    remove_background: params.removeBackground,
+  };
+}
+
+// ============================================================================
 // IMAGE UPLOAD EVENT
 // ============================================================================
 

@@ -36,11 +36,12 @@ export function dataURLtoFile(dataUrl: string, filename: string): File {
  * Resolve the reference image for a generation request:
  * - data URL -> converted File
  * - remote URL -> fetched and wrapped as a File
- * - nothing uploaded -> minimal placeholder (backend uses its mock image)
+ * - nothing uploaded -> null, so the request carries no image and the
+ *   route generates from the prompt alone
  */
 export async function resolveReferenceImageFile(
   uploadedImageUrl: string | null,
-): Promise<File> {
+): Promise<File | null> {
   if (uploadedImageUrl) {
     if (uploadedImageUrl.startsWith("data:")) {
       return dataURLtoFile(uploadedImageUrl, `reference-${Date.now()}.png`);
@@ -51,10 +52,7 @@ export async function resolveReferenceImageFile(
       type: blob.type,
     });
   }
-  const placeholderBlob = new Blob([new Uint8Array(1)], { type: "image/png" });
-  return new File([placeholderBlob], `placeholder-${Date.now()}.png`, {
-    type: "image/png",
-  });
+  return null;
 }
 
 /**

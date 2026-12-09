@@ -582,7 +582,8 @@
       "removeBackgroundTooltip": "Automatically removes the background from your generated design, leaving only the main subject.",
       "removeBackgroundAria": "Toggle background removal",
       "skipWithUploadedImage": "Proceed without editing my photo",
-      "skipWithCachedImages": "Proceed with previous photos"
+      "skipWithCachedImages": "Proceed with previous photos",
+      "generateSuccess": "Design generated"
     },
     "suggestions": {
       "vibrant": {
@@ -792,11 +793,22 @@
       "savedToHistory": "Saved to history",
       "appliedPrompt": "Applied Prompt",
       "useProtocol": "Use this image",
-      "reSynthesize": "Repeat",
+      "reSynthesize": "Start over from my photo",
       "imageAlt": "Generated design result",
       "previousCreations": "YOUR PREVIOUS CREATIONS",
       "selectImage": "Select image {number}",
-      "galleryImageAlt": "Previously generated design {number}"
+      "galleryImageAlt": "Previously generated design {number}",
+      "refine": {
+        "trigger": "Refine this design",
+        "promptLabel": "What should change?",
+        "promptPlaceholder": "Describe what to change",
+        "promptAria": "Refinement prompt",
+        "submit": "Refine my design",
+        "coinsLeft": "{count, plural, one {# coin left} other {# coins left}}",
+        "refining": "Refining your design…",
+        "success": "Design refined",
+        "error": "We couldn't refine your design. Your coin was refunded; please try again."
+      }
     },
     "productSelection": {
       "protocol": "Step 05 / Product",
@@ -2063,6 +2075,7 @@
     "PAYPAL_ORDER_NOT_FOUND": "PayPal order not found",
     "MOLLIE_PAYMENT_NOT_FOUND": "Mollie payment not found",
     "EMAIL_ALREADY_REGISTERED": "This email address is already registered",
+    "GENERATION_IN_PROGRESS": "A design is already being generated. Wait for it to finish, then try again.",
     "PRINTIFY_TOKEN_MISSING": "Print service configuration error",
     "PRINTIFY_SHOP_ID_MISSING": "Print shop configuration error",
     "STRIPE_SECRET_KEY_MISSING": "Payment service configuration error",

@@ -3,10 +3,8 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/features/ui/button";
-import { Checkbox } from "@/features/ui/checkbox";
-import { Label } from "@/features/ui/label";
-import { InfoTooltip } from "@/features/ui/info-tooltip";
-import { PreservationSlider } from "./PreservationSlider";
+import { PreservationSlider } from "../../components/PreservationSlider";
+import { RemoveBackgroundField } from "../../components/RemoveBackgroundField";
 import { useSkipGeneration } from "../../../lib/hooks/useSkipGeneration";
 import { useRegisterMobileAction } from "../../../lib/hooks/useMobileStepAction";
 import { getCoinsOverlayState } from "../../../lib/helpers/coinsOverlayState";
@@ -95,33 +93,15 @@ export function SynthesisForm({
       {/* Form Fields */}
       <div className="space-y-4 md:space-y-8 mb-6 md:mb-12">
         <PreservationSlider
+          id="preservation"
           value={preservation}
           onChange={onPreservationChange}
         />
-        <div className="flex items-center gap-3">
-          <Checkbox
-            id="removeBackground"
-            checked={removeBackground}
-            onCheckedChange={(checked) =>
-              onRemoveBackgroundChange(checked === true)
-            }
-            aria-label={t("removeBackgroundAria")}
-            className="rounded-sm border-(--color-stamp-taupe) bg-(--color-stamp-white) focus-visible:ring-(--color-stamp-chocolate) data-[state=checked]:border-(--color-stamp-chocolate) data-[state=checked]:bg-(--color-stamp-chocolate) data-[state=checked]:text-(--color-stamp-white)"
-          />
-          <Label
-            htmlFor="removeBackground"
-            variant="section"
-            className="cursor-pointer"
-          >
-            <SplitToneText tone="muted">
-              {t("removeBackgroundLabel")}
-            </SplitToneText>
-          </Label>
-          <InfoTooltip
-            content={t("removeBackgroundTooltip")}
-            className="rounded-full bg-(--color-stamp-white) p-0.5"
-          />
-        </div>
+        <RemoveBackgroundField
+          id="removeBackground"
+          checked={removeBackground}
+          onCheckedChange={onRemoveBackgroundChange}
+        />
       </div>
 
       {/* Generate Button - hidden on mobile */}

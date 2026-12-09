@@ -4,10 +4,16 @@ import { ImageGenerationService } from "@/shared/services/imageGenerationService
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler";
 import type { ImageGenerationRequestPayload } from "@/shared/mappers/services/imageGenerationServiceMapper";
 
+interface UseImageGenerationOptionsI {
+  /** Translated toast shown on success; no toast when left out. */
+  successMessage?: string;
+}
+
 /**
  * Generate AI image from form data
  */
-export function useImageGeneration() {
+export function useImageGeneration(options: UseImageGenerationOptionsI = {}) {
+  const { successMessage } = options;
   const { handleError, handleSuccess } = useErrorHandler();
 
   return useMutation<
@@ -21,7 +27,9 @@ export function useImageGeneration() {
       return await ImageGenerationService.generateImage(data);
     },
     onSuccess: (data) => {
-      handleSuccess("Image generated successfully!");
+      if (successMessage) {
+        handleSuccess(successMessage);
+      }
       return data;
     },
     onError: (error) => {

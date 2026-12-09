@@ -75,8 +75,19 @@ function saveEntries(entries: StoredImageEntry[]): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+function isQuotaExceededError(error: unknown): boolean {
+  return (
+    error instanceof DOMException &&
+    (error.name === "QuotaExceededError" ||
+      error.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+      error.code === 22 ||
+      error.code === 1014)
+  );
+}
+
 /**
- * Add a new generated image to storage
+ * Add a new generated image to storage. When storage is full, the oldest
+ * entries are dropped (first in, first out) until the new one fits.
  */
 export function addStoredImage(result: GeneratedResultType): void {
   if (!isBrowser()) return;
@@ -91,7 +102,17 @@ export function addStoredImage(result: GeneratedResultType): void {
 
     // Prepend new entry and limit to MAX_ITEMS
     const updatedEntries = [newEntry, ...currentImages].slice(0, MAX_ITEMS);
-    saveEntries(updatedEntries);
+    for (;;) {
+      try {
+        saveEntries(updatedEntries);
+        return;
+      } catch (error) {
+        if (!isQuotaExceededError(error) || updatedEntries.length === 1) {
+          throw error;
+        }
+        updatedEntries.pop();
+      }
+    }
   } catch (error) {
     logStampWarn({
       scope: "generatedImagesStorage",

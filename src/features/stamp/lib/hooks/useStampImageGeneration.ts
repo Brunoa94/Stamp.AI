@@ -14,29 +14,27 @@ import { coinsKeys } from "@/shared/queries/coinsQueries";
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler";
 import { UserFacingError } from "@/shared/errors/UserFacingError";
 import { logStampError, logStampWarn } from "../helpers/stampLogger";
-import { withTimeout } from "@/lib/promiseUtils";
 import { AnalyticsService } from "@/shared/services/analyticsService";
 import {
   mapGenerateCompleteEvent,
   mapGenerateFailedEvent,
 } from "@/features/analytics/lib/mappers/stampFlowMappers";
-import { addStoredImage } from "../services/generatedImagesStorage";
-import {
-  DEFAULT_SYNTHESIS_STYLE,
-  IMAGE_GENERATION_TIMEOUT_MS,
-} from "../constants/imageGeneration";
+import { IMAGE_GENERATION_TIMEOUT_MS } from "../constants/imageGeneration";
 import {
   ImageGenerationTimeoutError,
-  resolveReferenceImageFile,
   startSimulatedProgress,
 } from "../helpers/imageGenerationHelpers";
+import {
+  recordGeneratedResult,
+  runStampGeneration,
+} from "../helpers/runStampGeneration";
 
 /**
  * useStampImageGeneration
  *
- * Hook for handling AI image generation in Stamp. Orchestrates the flow;
- * file conversion, timeout error and progress simulation live in
- * ../helpers/imageGenerationHelpers, config in ../constants/imageGeneration.
+ * Hook for handling AI image generation in Stamp (step 2). Orchestrates the
+ * navigation and progress; the request and recording are shared with
+ * refinements in ../helpers/runStampGeneration.
  *
  * Error Handling Pattern:
  * - Implements idempotency checks to prevent duplicate generation requests
@@ -58,6 +56,7 @@ interface GenerateImageParamsType {
 
 export function useStampImageGeneration() {
   const t = useTranslations("stamp.errors.imageGeneration");
+  const tSynthesis = useTranslations("stamp.synthesis");
   const { nextStep, goToStep } = useStampNavigation();
   const { handleError } = useErrorHandler();
   const { uploadedImageUrl } = useStampUpload();
@@ -69,7 +68,9 @@ export function useStampImageGeneration() {
   } = useStampGeneration();
   const { setSelectedImageUrl, setEnhancedPrompt } = useStampSelectedImage();
 
-  const generateMutation = useImageGenerationMutation();
+  const generateMutation = useImageGenerationMutation({
+    successMessage: tSynthesis("generateSuccess"),
+  });
   const queryClient = useQueryClient();
 
   // Idempotency: Track if generation is in progress to prevent duplicates
@@ -108,24 +109,17 @@ export function useStampImageGeneration() {
     const stopProgress = startSimulatedProgress(setGenerationProgress);
 
     try {
-      const imageFile = await resolveReferenceImageFile(uploadedImageUrl);
-
-      // Wrap mutation with timeout (the API route charges the coin)
-      const result = await withTimeout(
-        generateMutation.mutateAsync({
-          image: imageFile,
-          prompt,
-          selectedStyle: DEFAULT_SYNTHESIS_STYLE,
-          preservation,
-          removeBackground,
+      const result = await runStampGeneration({
+        mutateAsync: generateMutation.mutateAsync,
+        referenceImageUrl: uploadedImageUrl,
+        prompt,
+        preservation,
+        removeBackground,
+        mode: "initial",
+        timeoutMessage: t("timeout", {
+          seconds: Math.round(IMAGE_GENERATION_TIMEOUT_MS / 1000),
         }),
-        IMAGE_GENERATION_TIMEOUT_MS,
-        new ImageGenerationTimeoutError(
-          t("timeout", {
-            seconds: Math.round(IMAGE_GENERATION_TIMEOUT_MS / 1000),
-          }),
-        ),
-      );
+      });
 
       stopProgress();
       setGenerationProgress(100);
@@ -138,13 +132,12 @@ export function useStampImageGeneration() {
         }),
       );
 
-      // Add result to history
-      addGeneratedResult(result);
-      setSelectedImageUrl(result.imageUrl);
-      setEnhancedPrompt(result.enhancedPrompt);
-
-      // Save to localStorage with 24h TTL
-      addStoredImage(result);
+      // Add result to history, select it and save it (24h TTL)
+      recordGeneratedResult(result, {
+        addGeneratedResult,
+        setSelectedImageUrl,
+        setEnhancedPrompt,
+      });
 
       // Auto-advance to results after a short delay
       setTimeout(() => {

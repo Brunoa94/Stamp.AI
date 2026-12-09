@@ -3,26 +3,29 @@ import { Label } from "@/features/ui/label";
 import { Span } from "@/features/ui/span";
 import { InfoTooltip } from "@/features/ui/info-tooltip";
 import { Slider } from "@/features/ui/slider";
-import { SplitToneText } from "../../components/SplitToneText";
+import { SplitToneText } from "./SplitToneText";
 
 /**
  * PreservationSlider
  *
- * Slider control for adjusting preservation level
+ * Slider control for adjusting preservation level. Step 2 and the step-4
+ * refine panel are mounted together, so each passes its own id.
  */
 
 interface PropsI {
+  id: string;
   value: number;
   onChange: (value: number) => void;
+  disabled?: boolean;
 }
 
-export function PreservationSlider({ value, onChange }: PropsI) {
+export function PreservationSlider({ id, value, onChange, disabled }: PropsI) {
   const t = useTranslations("stamp.synthesis");
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-4">
-        <Label htmlFor="preservation" variant="section">
+        <Label htmlFor={id} variant="section">
           <SplitToneText tone="muted">{t("preservationLabel")}</SplitToneText>
         </Label>
         <InfoTooltip
@@ -35,10 +38,11 @@ export function PreservationSlider({ value, onChange }: PropsI) {
           {t("low")}
         </Span>
         <Slider
-          id="preservation"
+          id={id}
           min="0"
           max="100"
           value={value}
+          disabled={disabled}
           onChange={(e) => onChange(Number(e.target.value))}
           className="flex-1"
           aria-label={t("preservationAria")}

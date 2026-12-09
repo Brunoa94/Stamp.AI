@@ -23,7 +23,8 @@
     "@testing-library/user-event",
     "sharp",
     "imapflow",
-    "mailparser"
+    "mailparser",
+    "openai"
   ],
   "next": {
     "entry": [

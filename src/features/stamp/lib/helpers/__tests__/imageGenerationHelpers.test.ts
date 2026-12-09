@@ -47,12 +47,11 @@ describe("resolveReferenceImageFile", () => {
     expect(file.size).toBe(3);
   });
 
-  it("returns a placeholder File when nothing is uploaded", async () => {
+  it("returns no file when nothing is uploaded, so generation is prompt-only", async () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
     const file = await resolveReferenceImageFile(null);
-    expect(file).toBeInstanceOf(File);
-    expect(file.name).toContain("placeholder-");
+    expect(file).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 });

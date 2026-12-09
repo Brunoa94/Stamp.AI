@@ -58,6 +58,8 @@ const buttonVariants = cva(
           "relative h-20 w-20 shrink-0 overflow-hidden rounded-md border-2 border-(--color-stamp-divider) p-0 not-aria-pressed:hover:border-(--color-stamp-chocolate) aria-pressed:border-(--color-stamp-gold) aria-pressed:ring-2 aria-pressed:ring-(--color-stamp-gold)/20 shadow-sm",
         "stamp-disclosure":
           "flex w-full h-auto cursor-pointer items-center justify-between gap-3 rounded-xl px-4 py-3 text-left transition-colors hover:bg-(--color-stamp-gold)/5",
+        "stamp-disclosure-side":
+          "relative flex h-auto w-12 self-stretch cursor-pointer items-center justify-center rounded-none px-0 py-0 transition-colors hover:bg-(--color-stamp-gold)/5",
         "stamp-filter":
           "h-10 border-2 border-(--color-stamp-divider) bg-(--color-stamp-white) px-4 font-bold uppercase tracking-wide text-sm text-(--color-stamp-chocolate) shadow-none hover:border-(--color-stamp-chocolate)",
         "stamp-filter-ghost":
