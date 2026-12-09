@@ -3,12 +3,11 @@
 import { useTranslations } from "next-intl";
 import { Span } from "@/features/ui/span";
 import { cn } from "@/lib/utils";
-import { flowProductBackdropVariants } from "@/features/homepage/lib/variants/flowProductCardVariants";
-import { FlowArtImage } from "../Mock/FlowArtImage";
-import type { FlowProductType } from "@/features/homepage/lib/types/flowPreview";
+import { FlowPhoto } from "../Mock/FlowPhoto";
+import type { FlowProductT } from "@/features/homepage/lib/types/flowPreview";
 
 interface PropsI {
-  product: FlowProductType;
+  product: FlowProductT;
   isSelected: boolean;
 }
 
@@ -38,8 +37,8 @@ export function FlowProductCard({ product, isSelected }: PropsI) {
           {t("selected")}
         </Span>
       )}
-      <div className={flowProductBackdropVariants({ backdrop: product.backdrop })}>
-        <FlowArtImage art={product.art} className="w-20 sm:w-24" />
+      <div className="h-24 bg-(--color-stamp-white) sm:h-30">
+        <FlowPhoto photo={product.photo} className="size-full object-contain" />
       </div>
       <div className="flex flex-col gap-0.5 p-2 text-center">
         <Span unstyled className="truncate text-2xs text-(--color-stamp-chocolate)">

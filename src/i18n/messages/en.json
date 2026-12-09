@@ -74,15 +74,16 @@
         "description": "Add an image to guide your design. It's optional, you can also start from just a text prompt.",
         "dropTitle": "Upload Image (Optional)",
         "dropHint": "10MB max, JPG/PNG/GIF only",
-        "fileName": "my-dog.jpg",
-        "fileSize": "0.10 MB",
+        "fileName": "beach-dog.jpg",
+        "fileSize": "0.76 MB",
+        "uploading": "Uploading… {pct}%",
         "skip": "Skip upload",
         "next": "Next step"
       },
       "describe": {
         "title": "Describe Your<br></br><accent>design</accent>",
         "promptLabel": "Your prompt",
-        "prompt": "Make my dog a superhero sticker with a red cape, bold outlines and warm colors",
+        "prompt": "My dog as a comic-book superhero, red cape and tennis ball",
         "charCount": "{count} / {max}",
         "preservation": "Preservation",
         "low": "Low",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Select Your<br></br><accent>product</accent>",
         "description": "Pick what you want your design printed on. Everything's good quality and printed on demand.",
-        "category": "Apparel (3)",
+        "category": "Popular (4)",
         "selected": "Selected",
         "continue": "Continue to customization →",
         "names": {
           "kidsTee": "Kids Heavy Cotton™ Tee",
           "hoodie": "Unisex Fleece Hoodie",
-          "softTee": "Unisex Softstyle T-Shirt",
+          "tote": "Tote Bag",
           "mug": "Ceramic Mug (EU)"
         },
         "prices": {
           "kidsTee": "€19.99",
           "hoodie": "€49.99",
-          "softTee": "€24.99",
+          "tote": "€20.00",
           "mug": "€24.99"
         }
       },

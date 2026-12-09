@@ -1,6 +1,5 @@
 "use client";
 
-import { Package, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { FlowFrameType, FlowStepIdType } from "@/features/homepage/lib/types/flowPreview";
 import { FlowUploadStep } from "../Steps/FlowUploadStep";
@@ -28,7 +27,13 @@ export function FlowPreviewStage({ stepId, frame, prompt }: PropsI) {
 
   return (
     <>
-      {stepId === "upload" && <FlowUploadStep isUploaded={frame.isUploaded} />}
+      {stepId === "upload" && (
+        <FlowUploadStep
+          isDragging={frame.isDragging}
+          isUploaded={frame.isUploaded}
+          uploadPct={frame.uploadPct}
+        />
+      )}
       {stepId === "describe" && (
         <FlowDescribeStep
           prompt={prompt}
@@ -39,7 +44,8 @@ export function FlowPreviewStage({ stepId, frame, prompt }: PropsI) {
       {stepId === "process" && (
         <FlowGeneratingStep
           tone="dark"
-          icon={Sparkles}
+          fromPhoto="dogPhoto"
+          toPhoto="dogDesign"
           title={t("process.title")}
           eta={t("process.eta")}
           progressPct={frame.progressPct}
@@ -53,7 +59,8 @@ export function FlowPreviewStage({ stepId, frame, prompt }: PropsI) {
       {stepId === "creation" && (
         <FlowGeneratingStep
           tone="light"
-          icon={Package}
+          fromPhoto="teeBlank"
+          toPhoto="teePrinted"
           title={t("creation.title")}
           eta={t("creation.eta")}
           progressPct={frame.progressPct}

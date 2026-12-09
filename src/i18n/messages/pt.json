@@ -74,15 +74,16 @@
         "description": "Adicione uma imagem para orientar o seu design. É opcional: também pode começar só com uma descrição.",
         "dropTitle": "Carregar imagem (opcional)",
         "dropHint": "Máx. 10 MB, apenas JPG/PNG/GIF",
-        "fileName": "o-meu-cao.jpg",
-        "fileSize": "0,10 MB",
+        "fileName": "cao-praia.jpg",
+        "fileSize": "0,76 MB",
+        "uploading": "A carregar… {pct}%",
         "skip": "Saltar carregamento",
         "next": "Passo seguinte"
       },
       "describe": {
         "title": "Descreva o seu<br></br><accent>design</accent>",
         "promptLabel": "A sua descrição",
-        "prompt": "Transforma o meu cão num autocolante de super-herói com capa vermelha, contornos fortes e cores quentes",
+        "prompt": "O meu cão como super-herói de BD, capa vermelha e bola de ténis",
         "charCount": "{count} / {max}",
         "preservation": "Preservação",
         "low": "Baixa",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Escolha o seu<br></br><accent>produto</accent>",
         "description": "Escolha onde quer imprimir o seu design. Tudo de boa qualidade e impresso a pedido.",
-        "category": "Vestuário (3)",
+        "category": "Populares (4)",
         "selected": "Selecionado",
         "continue": "Continuar para a personalização →",
         "names": {
           "kidsTee": "T-shirt de criança Heavy Cotton™",
           "hoodie": "Hoodie unissexo de felpa",
-          "softTee": "T-shirt unissexo Softstyle",
+          "tote": "Saco tote",
           "mug": "Caneca de cerâmica (UE)"
         },
         "prices": {
           "kidsTee": "19,99 €",
           "hoodie": "49,99 €",
-          "softTee": "24,99 €",
+          "tote": "20,00 €",
           "mug": "24,99 €"
         }
       },

@@ -32,7 +32,11 @@ export type FlowToastType = "uploaded" | "bagged" | null;
 
 /** Everything the steps need to draw one frame of the demo */
 export type FlowFrameType = {
+  /** The photo is being dragged over the drop zone */
+  isDragging: boolean;
   isUploaded: boolean;
+  /** Upload bar fill once the photo is dropped (0–100) */
+  uploadPct: number;
   typedCount: number;
   isPromptComplete: boolean;
   progressPct: number;
@@ -46,16 +50,22 @@ export type FlowFrameType = {
 
 export type FlowRailStatusType = "done" | "active" | "upcoming";
 
-export type FlowProductIdType = "kidsTee" | "hoodie" | "softTee" | "mug";
+export type FlowProductIdType = "kidsTee" | "hoodie" | "tote" | "mug";
 
-export type FlowProductArtType = "tee" | "hoodie" | "mug";
+/** Photos on the static-assets CDN used by the demo */
+export type FlowPhotoIdT =
+  | "dogPhoto"
+  | "dogDesign"
+  | "dogPrint"
+  | "teeBlank"
+  | "teePrinted"
+  | "hoodie"
+  | "tote"
+  | "mug";
 
-/** Illustration assets under public/assets/flow-preview */
-export type FlowArtIdType = FlowProductArtType | "teePrintArea" | "pup" | "pupPhoto";
-
-export type FlowArtAssetType = {
+export type FlowPhotoAssetT = {
   src: string;
-  /** Intrinsic size, matching the SVG viewBox */
+  /** Rendered size; also fixes the aspect ratio */
   width: number;
   height: number;
 };
@@ -64,13 +74,9 @@ export type FlowMockButtonToneType = "dark" | "gold" | "muted" | "pressed" | "ou
 
 export type FlowGeneratingToneType = "dark" | "light";
 
-/** Backdrop behind the product art */
-export type FlowProductBackdropType = "sage" | "sand";
-
-export type FlowProductType = {
+export type FlowProductT = {
   id: FlowProductIdType;
-  art: FlowProductArtType;
-  backdrop: FlowProductBackdropType;
+  photo: FlowPhotoIdT;
 };
 
 /** Text size of a mock field label: "sm" in dense screens, "md" elsewhere */

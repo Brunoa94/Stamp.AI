@@ -15,7 +15,7 @@ const stepIndexOf = (id: string) => FLOW_STEPS.findIndex((step) => step.id === i
 describe("getStepDurationTicks", () => {
   it("adds the prompt length to the describe step only", () => {
     expect(getStepDurationTicks(stepIndexOf("describe"), PROMPT_LENGTH)).toBe(30 + PROMPT_LENGTH);
-    expect(getStepDurationTicks(stepIndexOf("upload"), PROMPT_LENGTH)).toBe(70);
+    expect(getStepDurationTicks(stepIndexOf("upload"), PROMPT_LENGTH)).toBe(80);
   });
 });
 
@@ -25,7 +25,7 @@ describe("getNextPosition", () => {
   });
 
   it("moves to the next step once the current one ends", () => {
-    expect(getNextPosition({ stepIndex: 0, tick: 70 }, PROMPT_LENGTH)).toEqual({ stepIndex: 1, tick: 0 });
+    expect(getNextPosition({ stepIndex: 0, tick: 80 }, PROMPT_LENGTH)).toEqual({ stepIndex: 1, tick: 0 });
   });
 
   it("loops from the final step back to upload", () => {
@@ -37,7 +37,7 @@ describe("getNextPosition", () => {
 describe("getFlowFrame", () => {
   it("shows the upload and its toast after the upload cue", () => {
     const before = getFlowFrame(stepIndexOf("upload"), FLOW_CUES.uploadAt, PROMPT_LENGTH);
-    const after = getFlowFrame(stepIndexOf("upload"), FLOW_CUES.uploadToastFrom + 1, PROMPT_LENGTH);
+    const after = getFlowFrame(stepIndexOf("upload"), FLOW_CUES.uploadDoneAt + 1, PROMPT_LENGTH);
 
     expect(before.isUploaded).toBe(false);
     expect(before.toast).toBeNull();

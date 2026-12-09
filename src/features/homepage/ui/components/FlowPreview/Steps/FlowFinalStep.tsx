@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { FLOW_MOCKUP_DOTS } from "@/features/homepage/lib/constants/flowPreview";
 import { FlowStepTitle } from "../Mock/FlowStepTitle";
 import { FlowMockButton } from "../Mock/FlowMockButton";
-import { FlowArtImage } from "../Mock/FlowArtImage";
+import { FlowPhoto } from "../Mock/FlowPhoto";
 
 interface PropsI {
   /** The scripted user has pressed "Bag it" */
@@ -18,7 +18,8 @@ interface PropsI {
 /**
  * FlowFinalStep
  *
- * Step 08: the printed tee mockup next to the order summary and bag actions.
+ * Step 08: the photo of the printed tee next to the order summary and bag
+ * actions.
  */
 export function FlowFinalStep({ isBagged }: PropsI) {
   const t = useTranslations("home.flowPreview.final");
@@ -33,11 +34,8 @@ export function FlowFinalStep({ isBagged }: PropsI) {
           >
             {t("badge")}
           </Span>
-          <div className="relative flex h-28 items-center justify-center rounded-md bg-(--color-flow-art-mockup-backdrop) sm:h-57.5">
-            <div className="relative w-5/6">
-              <FlowArtImage art="tee" className="w-full" />
-              <FlowArtImage art="pup" className="absolute left-1/2 top-[26%] w-1/4 -translate-x-1/2" />
-            </div>
+          <div className="h-28 overflow-hidden rounded-md bg-(--color-stamp-white) sm:h-57.5">
+            <FlowPhoto photo="teePrinted" className="size-full object-contain" />
           </div>
         </div>
         <div className="hidden items-center gap-2 text-(--color-stamp-chocolate)/80 sm:flex">
