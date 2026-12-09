@@ -1,6 +1,6 @@
 import { ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
-import { PromptInput } from "./PromptInput";
+import { PromptInput } from "../../components/PromptInput";
 import { CoinsDisplay } from "../../components/CoinsDisplay";
 import { StampStepTitle } from "../../components/StampStepTitle";
 import { StampTitleAccent } from "../../components/StampTitleAccent";
@@ -33,6 +33,10 @@ export function SynthesisIntro({ showCoins, prompt, maxPromptLength, onPromptCha
         })}
       </StampStepTitle>
       <PromptInput
+        id="prompt-input"
+        label={t("promptLabel")}
+        placeholder={t("promptPlaceholder")}
+        ariaLabel={t("promptAria")}
         value={prompt}
         onChange={onPromptChange}
         maxLength={maxPromptLength}

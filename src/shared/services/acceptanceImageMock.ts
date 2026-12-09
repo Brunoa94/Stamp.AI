@@ -12,5 +12,7 @@ export async function acceptanceImageMock(prompt: string): Promise<{
   }
   if (prompt.includes('[acceptance:fail]')) throw new Error('Acceptance generation failure');
   if (prompt.includes('[acceptance:timeout]')) await new Promise(resolve => setTimeout(resolve, 95_000));
+  // Long enough for a second request to arrive while this generation runs.
+  if (prompt.includes('[acceptance:slow]')) await new Promise(resolve => setTimeout(resolve, 5_000));
   return { imageUrl: await loadMockImageDataUrl(), enhancedPrompt: `Acceptance fixture: ${prompt}` };
 }

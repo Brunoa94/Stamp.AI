@@ -583,7 +583,8 @@
       "removeBackgroundTooltip": "Remove automaticamente o fundo do design gerado, deixando apenas o motivo principal.",
       "removeBackgroundAria": "Ativar ou desativar a remoção do fundo",
       "skipWithUploadedImage": "Continuar sem editar a minha foto",
-      "skipWithCachedImages": "Continuar com as fotos anteriores"
+      "skipWithCachedImages": "Continuar com as fotos anteriores",
+      "generateSuccess": "Design gerado"
     },
     "suggestions": {
       "vibrant": {
@@ -790,11 +791,22 @@
       "savedToHistory": "Guardado no histórico",
       "appliedPrompt": "Descrição aplicada",
       "useProtocol": "Usar esta imagem",
-      "reSynthesize": "Repetir",
+      "reSynthesize": "Recomeçar com a minha foto",
       "imageAlt": "Resultado do design gerado",
       "previousCreations": "AS SUAS CRIAÇÕES ANTERIORES",
       "selectImage": "Selecionar imagem {number}",
-      "galleryImageAlt": "Design gerado anteriormente {number}"
+      "galleryImageAlt": "Design gerado anteriormente {number}",
+      "refine": {
+        "trigger": "Refinar este design",
+        "promptLabel": "O que deve mudar?",
+        "promptPlaceholder": "Descreva o que quer mudar",
+        "promptAria": "Descrição do refinamento",
+        "submit": "Refinar o meu design",
+        "coinsLeft": "{count, plural, one {# moeda restante} other {# moedas restantes}}",
+        "refining": "A refinar o seu design…",
+        "success": "Design refinado",
+        "error": "Não foi possível refinar o seu design. A sua moeda foi devolvida; tente novamente."
+      }
     },
     "productSelection": {
       "protocol": "Passo 05 / Produto",
@@ -2060,6 +2072,7 @@
     "PAYPAL_ORDER_NOT_FOUND": "Encomenda PayPal não encontrada",
     "MOLLIE_PAYMENT_NOT_FOUND": "Pagamento Mollie não encontrado",
     "EMAIL_ALREADY_REGISTERED": "Este endereço de email já está registado",
+    "GENERATION_IN_PROGRESS": "Já está a ser gerado um design. Aguarde que termine e tente novamente.",
     "PRINTIFY_TOKEN_MISSING": "Erro de configuração do serviço de impressão",
     "PRINTIFY_SHOP_ID_MISSING": "Erro de configuração da loja de impressão",
     "STRIPE_SECRET_KEY_MISSING": "Erro de configuração do serviço de pagamento",

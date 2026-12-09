@@ -20,6 +20,7 @@ export type AnalyticsEventNameT =
   | "stamp_generate_start"
   | "stamp_generate_complete"
   | "stamp_generate_failed"
+  | "stamp_refine_submit"
   | "stamp_create_product"
   // Customization
   | "color_select"

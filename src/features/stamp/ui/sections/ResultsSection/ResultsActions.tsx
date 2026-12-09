@@ -7,7 +7,7 @@ import { useRegisterMobileAction } from "../../../lib/hooks/useMobileStepAction"
 /**
  * ResultsActions
  *
- * Action buttons for using design or re-synthesizing.
+ * Action buttons for using the design or starting over from the photo.
  * On mobile, both actions are shown in the sticky footer.
  */
 
@@ -15,12 +15,15 @@ interface PropsI {
   canProceed: boolean;
   onUseProtocol: () => void;
   onReSynthesize: () => void;
+  /** Locks both actions while a refinement runs. */
+  disabled: boolean;
 }
 
 export function ResultsActions({
   canProceed,
   onUseProtocol,
   onReSynthesize,
+  disabled,
 }: PropsI) {
   const t = useTranslations("stamp.results");
 
@@ -28,8 +31,9 @@ export function ResultsActions({
   useRegisterMobileAction(4, {
     action: onUseProtocol,
     label: t("useProtocol"),
-    disabled: !canProceed,
-    secondary: { action: onReSynthesize, label: t("reSynthesize") },
+    disabled: !canProceed || disabled,
+    loading: disabled,
+    secondary: { action: onReSynthesize, label: t("reSynthesize"), disabled },
   });
 
   return (
@@ -37,7 +41,7 @@ export function ResultsActions({
       <Button
         variant="primary"
         onClick={onUseProtocol}
-        disabled={!canProceed}
+        disabled={!canProceed || disabled}
         className="flex-1 px-4 md:px-4 whitespace-normal"
       >
         {t("useProtocol")}
@@ -45,6 +49,7 @@ export function ResultsActions({
       <Button
         variant="secondary"
         onClick={onReSynthesize}
+        disabled={disabled}
         className="flex-1 bg-(--color-stamp-white) px-4 md:px-4 whitespace-normal"
       >
         {t("reSynthesize")}

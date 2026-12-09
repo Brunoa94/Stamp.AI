@@ -49,6 +49,7 @@ export const ERROR_CODES: ErrorCodeT[] = [
 
   // Conflict errors (409)
   "EMAIL_ALREADY_REGISTERED",
+  "GENERATION_IN_PROGRESS",
 
   // Environment/Config errors (500)
   "PRINTIFY_TOKEN_MISSING",

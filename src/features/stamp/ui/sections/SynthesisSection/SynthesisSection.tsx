@@ -12,6 +12,7 @@ import { SynthesisForm } from "./SynthesisForm";
 import { SynthesisIntro } from "./SynthesisIntro";
 import { SynthesisCoinsOverlays } from "./SynthesisCoinsOverlays";
 import { getCoinsOverlayState } from "../../../lib/helpers/coinsOverlayState";
+import { MAX_PROMPT_LENGTH } from "../../../lib/constants/imageGeneration";
 import { cn } from "@/lib/utils";
 import { AnalyticsService } from "@/shared/services/analyticsService";
 import { mapGenerateStartEvent } from "@/features/analytics/lib/mappers/stampFlowMappers";
@@ -29,7 +30,6 @@ import { NO_FILTER_ID } from "./NoFilterCard";
  * - Shows overlay if not authenticated or no coins
  */
 
-const MAX_PROMPT_LENGTH = 500;
 
 function SynthesisSectionComponent() {
   const { handleGenerate: generateImage, isGenerating } =

@@ -66,6 +66,7 @@ export function useSkipGeneration() {
         imageUrl: uploadedImageUrl,
         enhancedPrompt: "Original uploaded image (no AI generation)",
         timestamp: Date.now(),
+        isUploadedOriginal: true,
       };
 
       // Set the uploaded image as the selected design

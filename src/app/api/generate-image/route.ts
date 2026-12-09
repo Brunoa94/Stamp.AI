@@ -11,7 +11,7 @@ import {
 } from "@/lib/images/imageUpload";
 
 export const runtime = "nodejs";
-// Vision + image generation (with the SDK's retries) can take over a minute.
+// Uploading the reference photo and generating on Replicate can take over a minute.
 export const maxDuration = 120;
 
 /** Generation is abandoned (and the coin refunded) after this long. */
@@ -21,6 +21,32 @@ class GenerationTimeoutError extends Error {
   constructor() {
     super("Image generation timed out");
     this.name = "GenerationTimeoutError";
+  }
+}
+
+const GENERATION_MODES = ["initial", "refine"] as const;
+type GenerationModeT = (typeof GENERATION_MODES)[number];
+
+function isGenerationMode(value: string): value is GenerationModeT {
+  return (GENERATION_MODES as readonly string[]).includes(value);
+}
+
+/** Marks the receipt as finished so the user can start the next generation. */
+async function settleCoin(debitId: string): Promise<void> {
+  try {
+    const { error } = await createServiceClient().rpc("settle_generation_credit", {
+      p_debit_id: debitId,
+    });
+    if (error) {
+      throw new Error(error.message);
+    }
+  } catch (settleError) {
+    // The user paid and has the design; the 120 s cutoff releases the block.
+    captureError(settleError, {
+      service: "ImageGeneration",
+      action: "settleCoin",
+    });
+    console.error("[generate-image] generation credit settle failed", debitId);
   }
 }
 
@@ -64,6 +90,11 @@ export async function POST(request: NextRequest) {
     const preservation = preservationStr ? parseInt(preservationStr, 10) : 50;
     const removeBackgroundStr = formData.get("removeBackground") as string;
     const removeBackground = removeBackgroundStr !== "false";
+    // Missing means "initial", so older clients keep working.
+    const mode = (formData.get("mode") as string | null) ?? "initial";
+    if (!isGenerationMode(mode)) {
+      return NextResponse.json({ error: "Invalid mode" }, { status: 400 });
+    }
 
     // Validate prompt: must exist, not be whitespace-only, and be within length limits
     const MAX_PROMPT_LENGTH = 500;
@@ -111,12 +142,19 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // ── Generate image using OpenAI (GPT-4o + gpt-image-2.5-flare) ─────────────
+    // ── Generate image (gpt-image-2.5-flare on Replicate) ──────────────────────
     const hasReferenceImage = imageBuffer !== null && mimeType !== null;
-    console.log("Generating image with OpenAI");
+    if (mode === "refine" && !hasReferenceImage) {
+      return NextResponse.json(
+        { error: "A design to refine is required" },
+        { status: 400 },
+      );
+    }
+    console.log("Generating image with Replicate");
     console.log("Preservation level:", preservation);
     console.log("Remove background:", removeBackground);
     console.log("Has reference image:", hasReferenceImage);
+    console.log("Mode:", mode);
     if (hasReferenceImage && image) {
       console.log("Image file:", image.name, "MIME type:", mimeType);
     }
@@ -126,6 +164,9 @@ export async function POST(request: NextRequest) {
       "spend_generation_credit", { p_user_id: user.id },
     );
 
+    if (rpcError?.code === "PT409") {
+      return NextResponse.json({ error: "GENERATION_IN_PROGRESS" }, { status: 409 });
+    }
     if (rpcError?.code === "PT429") {
       return NextResponse.json({ error: "Too many generation requests" }, { status: 429 });
     }
@@ -146,8 +187,17 @@ export async function POST(request: NextRequest) {
 
     let result: Awaited<ReturnType<typeof OpenAIImageService.generateImage>>;
     try {
-      const generation = hasReferenceImage
-        ? // Generate with reference image (uses vision + image generation)
+      const generation = mode === "refine"
+        ? // Iterate on a design the user already generated
+          OpenAIImageService.refineDesign(
+            imageBuffer!,
+            mimeType!,
+            prompt,
+            preservation,
+            removeBackground,
+          )
+        : hasReferenceImage
+        ? // Edit the uploaded photo into the design
           OpenAIImageService.generateImage(
             imageBuffer!,
             mimeType!,
@@ -163,6 +213,8 @@ export async function POST(request: NextRequest) {
       await refundCoin(debitId);
       throw generationError;
     }
+
+    await settleCoin(debitId);
 
     return NextResponse.json({
       success: true,
@@ -208,7 +260,7 @@ export async function POST(request: NextRequest) {
     } else if (err.message?.includes("background-removal")) {
       userMessage =
         "Image processing is temporarily unavailable. Please try again later.";
-    } else if (err.message?.includes("OPENAI_API_KEY")) {
+    } else if (err.message?.includes("REPLICATE_API_TOKEN")) {
       userMessage =
         "Image generation service is not configured. Please contact support.";
     }
