@@ -20,7 +20,6 @@ export const HOME_CATEGORY_TILES = [
   { id: "hoodies", tone: "sage", src: `${WALL}/hoodie-couple.webp`, href: "/catalog?type=hoodies" },
   { id: "mugs", tone: "sand", src: `${WALL}/mug-couple-cartoon.webp`, href: "/catalog?type=mugs" },
   { id: "totes", tone: "cream", src: `${WALL}/tote-pet-line-art.webp`, href: "/catalog?type=totes" },
-  { id: "canvas", tone: "peach", src: `${WALL}/canvas-pet-renaissance.webp`, href: "/catalog?type=canvas" },
   { id: "kids", tone: "sage", src: `${WALL}/kid-tshirt-space.webp`, href: "/catalog?type=kids" },
 ] as const;
 
@@ -30,8 +29,8 @@ export const HOME_CATEGORY_TILES = [
  */
 export const GIFT_IDEA_TILES = [
   { id: "birthdays", src: `${WALL}/kid-tshirt-birthday.webp` },
-  { id: "weddings", src: `${WALL}/canvas-wedding.webp` },
+  { id: "weddings", src: `${WALL}/tote-botanical.webp` },
   { id: "pets", src: `${WALL}/mug-pet-portrait.webp` },
-  { id: "family", src: `${WALL}/canvas-family.webp` },
+  { id: "family", src: `${WALL}/tote-huddled-ducks.webp` },
   { id: "adventures", src: `${WALL}/tote-beach-quote.webp` },
 ] as const;

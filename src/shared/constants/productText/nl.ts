@@ -34,19 +34,6 @@ export const PRODUCT_TEXT_NL: ProductTextT = {
       ],
       source: { titleHash: "da356ff6b42a", descriptionHash: "8614591eb9e9" },
     },
-    229: {
-      title: "Vierkante kussenhoes van polyester",
-      description:
-        "Creëer eenvoudig een persoonlijke sfeer. Deze mooie kussenhoezen voor binnen, verkrijgbaar in verschillende maten, zijn echte blikvangers die elke ruimte bijzonder maken. .:Hoes van 100% polyester .:Dubbelzijdig bedrukt .:Verborgen rits .:Kussen niet inbegrepen .:Let op: vooraf vervaardigd artikel. Maatafwijking +/- 0,5\"",
-      specs: [
-        "Hoes van 100% polyester",
-        "Dubbelzijdig bedrukt",
-        "Verborgen rits",
-        "Kussen niet inbegrepen",
-        "Let op: vooraf vervaardigd artikel. Maatafwijking +/- 0,5\"",
-      ],
-      source: { titleHash: "949575651098", descriptionHash: "adf18b66dab7" },
-    },
     441: {
       title: "Keramische mok (EU)",
       description:
@@ -67,23 +54,6 @@ export const PRODUCT_TEXT_NL: ProductTextT = {
         "Deze sublimatiesokken tillen je ontwerpen naar een hoger niveau. Ze zijn gemaakt van 70% polyester voor eenvoudige personalisatie en rekbaarheid, 25% katoen voor extra zachtheid, en de overige 5% is elastaan in de boord voor een comfortabele pasvorm. De polyester buitenkant en katoenen binnenkant zorgen voor zowel comfort als goede bedrukbaarheid. Sublimatiesokken staan bekend om hun levendige kleuren, goede rekbaarheid en duurzame printkwaliteit. .:70% polyester, 25% katoen, 5% elastaan .:Pasvorm - halfhoge sokken .:Geribde schacht van 1/8\" .:3 verschillende maten",
       specs: ["70% polyester, 25% katoen, 5% elastaan", "Pasvorm - halfhoge sokken", "Geribde schacht van 1/8\"", "3 verschillende maten"],
       source: { titleHash: "8659cb67be7f", descriptionHash: "55cc0a95b294" },
-    },
-    1159: {
-      title: "Mat canvas, opgespannen, 1,25\"",
-      description:
-        "Zet je eigen kunstwerk, foto's of creatieve projecten op een canvas waar je trots op kunt zijn. Elk mat canvas wordt geleverd met ophangsysteem aan de achterkant, zodat je het makkelijk kunt ophangen. Het frame is gemaakt van radiata-grenen dat op ethische wijze uit hernieuwbare bossen komt. Let op voor Jondo: de maten 30\" x 60\" (verticaal), 40\" x 60\" (verticaal), 60\" x 30\" (horizontaal) en 60\" x 40\" (horizontaal) worden alleen verzonden binnen de VS, Canada, Spanje, het Verenigd Koninkrijk, Duitsland en Australië. Let op voor Roma Moulding: dit product wordt alleen verzonden naar de Verenigde Staten en hun territoria. .:Materialen: composiet van katoen en polyester (canvas), grenenhout (frame) .:Verkrijgbaar in 60 verschillende maten (inclusief verticale en horizontale oriëntatie) .:Horizontale, verticale en vierkante opties beschikbaar .:Zachte rubberen dopjes op de onderste hoeken aan de achterkant voor ondersteuning .:Ophangsysteem inbegrepen .:Binnenframe van radiata-grenen uit hernieuwbare bossen .:Let op: door het productieproces van de canvassen kunnen er kleine maatafwijkingen zijn, met een tolerantie van +/- 1/8\" (3,2 mm) .:Let op voor Jondo: de maten 30\" x 60\" (verticaal), 40\" x 60\" (verticaal), 60\" x 30\" (horizontaal) en 60\" x 40\" (horizontaal) worden alleen verzonden binnen de VS, Canada, Spanje, het Verenigd Koninkrijk, Duitsland en Australië. .:Let op voor Roma Moulding: dit product wordt alleen verzonden naar de Verenigde Staten en hun territoria.",
-      specs: [
-        "Materialen: composiet van katoen en polyester (canvas), grenenhout (frame)",
-        "Verkrijgbaar in 60 verschillende maten (inclusief verticale en horizontale oriëntatie)",
-        "Horizontale, verticale en vierkante opties beschikbaar",
-        "Zachte rubberen dopjes op de onderste hoeken aan de achterkant voor ondersteuning",
-        "Ophangsysteem inbegrepen",
-        "Binnenframe van radiata-grenen uit hernieuwbare bossen",
-        "Let op: door het productieproces van de canvassen kunnen er kleine maatafwijkingen zijn, met een tolerantie van +/- 1/8\" (3,2 mm)",
-        "Let op voor Jondo: de maten 30\" x 60\" (verticaal), 40\" x 60\" (verticaal), 60\" x 30\" (horizontaal) en 60\" x 40\" (horizontaal) worden alleen verzonden binnen de VS, Canada, Spanje, het Verenigd Koninkrijk, Duitsland en Australië.",
-        "Let op voor Roma Moulding: dit product wordt alleen verzonden naar de Verenigde Staten en hun territoria.",
-      ],
-      source: { titleHash: "58a89d5b65f1", descriptionHash: "dd61dc46791b" },
     },
     1389: {
       title: "Draagtas (all-over print)",

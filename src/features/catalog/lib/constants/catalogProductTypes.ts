@@ -11,7 +11,6 @@ export const CATALOG_PRODUCT_TYPES = {
   hoodies: { category: "hoodie" },
   mugs: { category: "mug" },
   totes: { category: "totebag" },
-  canvas: { category: "canvas" },
   kids: { category: "tshirt", isKids: true },
 } as const satisfies Record<string, { category: ProductCategory; isKids?: boolean }>;
 

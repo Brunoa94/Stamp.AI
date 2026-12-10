@@ -17,10 +17,9 @@ export const CATALOG_CATEGORY_ORDER: ProductCategory[] = [
   "totebag",
   "mug",
   "poster",
-  "canvas",
+  "notebook",
   "phone-case",
   "hat",
   "socks",
-  "pillow",
   "other",
 ];

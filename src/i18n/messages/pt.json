@@ -233,7 +233,7 @@
         },
         "step-product": {
           "title": "Produto",
-          "description": "Escolha onde imprimir: t-shirt, hoodie, caneca, tela ou tote bag."
+          "description": "Escolha onde imprimir: t-shirt, hoodie, caneca ou tote bag."
         },
         "step-customize": {
           "title": "Personalizar",
@@ -467,7 +467,6 @@
         "hoodies": "Hoodies",
         "mugs": "Canecas",
         "totes": "Sacos de pano",
-        "canvas": "Telas",
         "kids": "Criança"
       }
     },

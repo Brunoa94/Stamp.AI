@@ -233,7 +233,7 @@
         },
         "step-product": {
           "title": "Product",
-          "description": "Pick what to print it on: a tee, hoodie, mug, canvas or tote bag."
+          "description": "Pick what to print it on: a tee, hoodie, mug or tote bag."
         },
         "step-customize": {
           "title": "Customize",
@@ -467,7 +467,6 @@
         "hoodies": "Hoodies",
         "mugs": "Mugs",
         "totes": "Tote bags",
-        "canvas": "Canvas prints",
         "kids": "Kids"
       }
     },

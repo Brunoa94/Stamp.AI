@@ -10,7 +10,7 @@ import { heroProductTypeVariants } from "@/features/homepage/lib/variants/heroPr
  * HeroProductTypes
  *
  * Row of tinted banners under the hero's two blocks, one per product type we
- * print (tees, hoodies, mugs, totes, canvas, kids), each a link to the
+ * print (tees, hoodies, mugs, totes, kids), each a link to the
  * catalog. Reuses the category tiles' photos and names; the photo is
  * decorative, the name labels the link.
  */
@@ -19,7 +19,7 @@ export function HeroProductTypes() {
   const tCategory = useTranslations("home.categories.items");
 
   return (
-    <List aria-label={t("label")} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-6">
+    <List aria-label={t("label")} className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
       {HOME_CATEGORY_TILES.map((type) => (
         <li key={type.id}>
           {/* No prefetch: each ?type= URL is its own server render of /catalog */}

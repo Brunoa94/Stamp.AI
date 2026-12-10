@@ -34,19 +34,6 @@ export const PRODUCT_TEXT_PT: ProductTextT = {
       ],
       source: { titleHash: "da356ff6b42a", descriptionHash: "8614591eb9e9" },
     },
-    229: {
-      title: "Capa de Almofada Quadrada em Poliéster",
-      description:
-        "Crie um ambiente personalizado com facilidade. Estas capas de almofada de interior, disponíveis em vários tamanhos, são peças de destaque que tornam qualquer divisão especial. .:Capa 100% poliéster .:Impressão dos dois lados .:Fecho oculto .:Almofada não incluída .:Nota: artigo pré-confecionado. Variação de tamanho +/- 0,5\"",
-      specs: [
-        "Capa 100% poliéster",
-        "Impressão dos dois lados",
-        "Fecho oculto",
-        "Almofada não incluída",
-        "Nota: artigo pré-confecionado. Variação de tamanho +/- 0,5\"",
-      ],
-      source: { titleHash: "949575651098", descriptionHash: "adf18b66dab7" },
-    },
     441: {
       title: "Caneca de Cerâmica (UE)",
       description:
@@ -67,23 +54,6 @@ export const PRODUCT_TEXT_PT: ProductTextT = {
         "Estas meias de sublimação levam os seus designs a outro nível. São feitas com 70% poliéster para fácil personalização e elasticidade, 25% algodão para maior suavidade, e os restantes 5% são elastano, usado no punho para um ajuste confortável. O exterior em poliéster e o interior em algodão garantem conforto e boa impressão. As meias de sublimação são conhecidas pelas cores vivas, pela boa elasticidade e pela durabilidade da impressão. .:70% poliéster, 25% algodão, 5% elastano .:Modelo - meias de cano médio .:Canelado de 1/8\" .:3 tamanhos diferentes",
       specs: ["70% poliéster, 25% algodão, 5% elastano", "Modelo - meias de cano médio", "Canelado de 1/8\"", "3 tamanhos diferentes"],
       source: { titleHash: "8659cb67be7f", descriptionHash: "55cc0a95b294" },
-    },
-    1159: {
-      title: "Tela Mate Esticada, 1,25\"",
-      description:
-        "Coloque a sua arte, fotografias ou projetos criativos numa tela de que se vai orgulhar. Cada tela mate já inclui sistema de suspensão na parte de trás para facilitar a colocação. A moldura é feita de pinho radiata de origem ética, proveniente de florestas renováveis. Nota para a Jondo: os tamanhos 30\" x 60\" (Vertical), 40\" x 60\" (Vertical), 60\" x 30\" (Horizontal) e 60\" x 40\" (Horizontal) só são enviados para os EUA, Canadá, Espanha, Reino Unido, Alemanha e Austrália. Nota para a Roma Moulding: este produto só é enviado para os Estados Unidos e respetivos territórios. .:Materiais: compósito de algodão e poliéster (tela), madeira de pinho (moldura) .:Disponível em 60 tamanhos diferentes (incluindo orientações vertical e horizontal) .:Opções horizontal, vertical e quadrada disponíveis .:Pontos de borracha macia nos cantos inferiores traseiros para apoio .:Sistema de suspensão incluído .:Moldura interior em pinho radiata de florestas renováveis .:Nota: devido ao processo de produção das telas, pode haver ligeiros desvios de tamanho, com uma tolerância de +/- 1/8\" (3,2 mm) .:Nota para a Jondo: os tamanhos 30\" x 60\" (Vertical), 40\" x 60\" (Vertical), 60\" x 30\" (Horizontal) e 60\" x 40\" (Horizontal) só são enviados para os EUA, Canadá, Espanha, Reino Unido, Alemanha e Austrália. .:Nota para a Roma Moulding: este produto só é enviado para os Estados Unidos e respetivos territórios.",
-      specs: [
-        "Materiais: compósito de algodão e poliéster (tela), madeira de pinho (moldura)",
-        "Disponível em 60 tamanhos diferentes (incluindo orientações vertical e horizontal)",
-        "Opções horizontal, vertical e quadrada disponíveis",
-        "Pontos de borracha macia nos cantos inferiores traseiros para apoio",
-        "Sistema de suspensão incluído",
-        "Moldura interior em pinho radiata de florestas renováveis",
-        "Nota: devido ao processo de produção das telas, pode haver ligeiros desvios de tamanho, com uma tolerância de +/- 1/8\" (3,2 mm)",
-        "Nota para a Jondo: os tamanhos 30\" x 60\" (Vertical), 40\" x 60\" (Vertical), 60\" x 30\" (Horizontal) e 60\" x 40\" (Horizontal) só são enviados para os EUA, Canadá, Espanha, Reino Unido, Alemanha e Austrália.",
-        "Nota para a Roma Moulding: este produto só é enviado para os Estados Unidos e respetivos territórios.",
-      ],
-      source: { titleHash: "58a89d5b65f1", descriptionHash: "dd61dc46791b" },
     },
     1389: {
       title: "Saco Tote (Impressão Integral)",

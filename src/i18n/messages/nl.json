@@ -233,7 +233,7 @@
         },
         "step-product": {
           "title": "Product",
-          "description": "Kies waarop je het wilt printen: een T-shirt, hoodie, mok, canvas of totebag."
+          "description": "Kies waarop je het wilt printen: een T-shirt, hoodie, mok of totebag."
         },
         "step-customize": {
           "title": "Aanpassen",
@@ -467,7 +467,6 @@
         "hoodies": "Hoodies",
         "mugs": "Mokken",
         "totes": "Draagtassen",
-        "canvas": "Canvasprints",
         "kids": "Kinderen"
       }
     },

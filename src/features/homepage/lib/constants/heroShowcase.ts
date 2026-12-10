@@ -43,7 +43,6 @@ export const HERO_RIBBON_PRODUCTS: readonly string[] = [
   // `${INSPIRATION}/hoodie-pet-portrait.webp`,
   `${PRODUCTS}/kid-t-shirt/kid-t-shirt-b-printed.webp`,
   `${HOME}/6-b.webp`,
-  // `${INSPIRATION}/canvas-pet-renaissance.webp`,
   `${PRODUCTS}/tote/tote-a-printed.webp`,
   `${HOME}/3-b.webp`,
 ];
