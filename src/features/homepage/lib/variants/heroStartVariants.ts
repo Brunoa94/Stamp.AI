@@ -20,10 +20,11 @@ export const heroStartIconVariants = cva(
 
 /**
  * One of the two "how to start" toggles above the start card, in a white
- * segmented control. The pressed one is chocolate.
+ * segmented control. The pressed one is chocolate. Labels may wrap (and the
+ * control stacks below 375px) so a toggle never runs past the card.
  */
 export const heroStartToggleVariants = cva(
-  "flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-3 text-sm font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-stamp-chocolate)",
+  "flex min-h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg px-3 py-1.5 text-center text-sm leading-tight font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-stamp-chocolate)",
   {
     variants: {
       pressed: {
