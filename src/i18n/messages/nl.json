@@ -3069,6 +3069,7 @@
     "policyLink": "Lees het cookiebeleid",
     "accept": "Analyse accepteren",
     "reject": "Alleen essentiële",
-    "settings": "Cookie-instellingen"
+    "settings": "Cookie-instellingen",
+    "details": "Details"
   }
 }

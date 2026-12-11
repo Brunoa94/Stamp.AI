@@ -7,6 +7,7 @@ import { CoinsOverlay } from "../../components/CoinsOverlay/CoinsOverlay";
 import { CoinsOverlayShell } from "../../components/CoinsOverlay/CoinsOverlayShell";
 import { useSkipGeneration } from "../../../lib/hooks/useSkipGeneration";
 import { getCoinsOverlayState } from "../../../lib/helpers/coinsOverlayState";
+import { useFocusPromptAfterSignIn } from "../../../lib/hooks/useFocusPromptAfterSignIn";
 
 /**
  * SynthesisCoinsOverlays
@@ -31,6 +32,7 @@ export function SynthesisCoinsOverlays({ onRetryCoins, ...coins }: PropsI) {
     useSkipGeneration();
   const { showLoginOverlay, showLoadErrorOverlay, showNoCoinsOverlay } =
     getCoinsOverlayState(coins);
+  useFocusPromptAfterSignIn(showLoginOverlay, coins.isAuthenticated);
   const onSkip = canSkip ? handleSkipGeneration : undefined;
 
   return (

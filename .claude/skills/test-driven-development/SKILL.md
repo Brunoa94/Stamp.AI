@@ -407,6 +407,22 @@ Hook tests (`.claude/hooks/tests/`) and acceptance specs (`tests/acceptance/`) a
 
 **Note:** Run each test command after a change that could affect the result. After a clean run, don't repeat the same command unless the code has changed since — re-running on unchanged code adds no confidence.
 
+## Changing an Acceptance Spec: Explain It in the PR
+
+An acceptance spec under `tests/acceptance/` is the agreed behavior of the app, so changing one changes what counts as working. Never edit a spec only to turn a red check green. First find out why it fails:
+
+- **The app is wrong**: fix the app and leave the spec alone.
+- **The behavior changed on purpose**: update the spec to the new behavior, and check that the new assertion passes for the right reason (run the spec, read the server log).
+- **The test setup is stale** (a fixture, a mock delay or a timeout that no longer matches the code): fix the setup, keeping what the spec checks.
+
+When a PR changes an existing acceptance spec or its support code (`tests/acceptance/specs/`, `tests/acceptance/support/`, or the acceptance mocks in `src/`), the PR description **ends with a `## Why the acceptance tests changed` section**. For each spec it lists:
+
+1. The test ID and what it checked before.
+2. Why that no longer held: the commit or change that made it fail, and whether the cause was an intended behavior change, a bug in the app or a stale setup.
+3. What it checks now, and how you confirmed it (the run, the server log line, the database value).
+
+Adding a new spec needs no such section; changing or deleting an existing one does.
+
 ## At the End of Every Task: Delete the Screenshots
 
 Screenshots, Lighthouse reports and the scripts and logs saved while checking the app in the browser are for the task that took them; they are not kept. When the task is done, whether or not it ends in a commit:

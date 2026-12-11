@@ -24,7 +24,7 @@ export function HeroStartOptions() {
       <div
         role="group"
         aria-label={t("aria")}
-        className="flex gap-1 rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-1"
+        className="flex flex-col gap-1 rounded-xl border border-(--color-stamp-divider) bg-(--color-stamp-white) p-1 min-[375px]:flex-row"
       >
         {HERO_START_OPTIONS.map((option) => (
           <Button

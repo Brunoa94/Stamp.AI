@@ -63,47 +63,47 @@ export function StampCanvas() {
           style={{ transform: `translate3d(0, -${activeSlide * 100}%, 0)` }}
         >
           {/* Hero Section */}
-          <StampStepSlot isMounted={mountedSteps.has(0)}>
+          <StampStepSlot isMounted={mountedSteps.has(0)} isActive={activeSlide === 0}>
             <HeroSection onBegin={handleBegin} />
           </StampStepSlot>
 
           {/* Step 1: Upload */}
-          <StampStepSlot isMounted={mountedSteps.has(1)}>
+          <StampStepSlot isMounted={mountedSteps.has(1)} isActive={activeSlide === 1}>
             <UploadSection />
           </StampStepSlot>
 
           {/* Step 2: Synthesis */}
-          <StampStepSlot isMounted={mountedSteps.has(2)}>
+          <StampStepSlot isMounted={mountedSteps.has(2)} isActive={activeSlide === 2}>
             <SynthesisSection />
           </StampStepSlot>
 
           {/* Step 3: Generation */}
-          <StampStepSlot isMounted={mountedSteps.has(3)}>
+          <StampStepSlot isMounted={mountedSteps.has(3)} isActive={activeSlide === 3}>
             <GenerationSection />
           </StampStepSlot>
 
           {/* Step 4: Results */}
-          <StampStepSlot isMounted={mountedSteps.has(4)}>
+          <StampStepSlot isMounted={mountedSteps.has(4)} isActive={activeSlide === 4}>
             <ResultsSection />
           </StampStepSlot>
 
           {/* Step 5: Product Selection */}
-          <StampStepSlot isMounted={mountedSteps.has(5)}>
+          <StampStepSlot isMounted={mountedSteps.has(5)} isActive={activeSlide === 5}>
             <ProductSelectionSection />
           </StampStepSlot>
 
           {/* Step 6: Customization */}
-          <StampStepSlot isMounted={mountedSteps.has(6)}>
+          <StampStepSlot isMounted={mountedSteps.has(6)} isActive={activeSlide === 6}>
             <CustomizationSection />
           </StampStepSlot>
 
           {/* Step 7: Production */}
-          <StampStepSlot isMounted={mountedSteps.has(7)}>
+          <StampStepSlot isMounted={mountedSteps.has(7)} isActive={activeSlide === 7}>
             <ProductionSection />
           </StampStepSlot>
 
           {/* Step 8: Final Review */}
-          <StampStepSlot isMounted={mountedSteps.has(8)}>
+          <StampStepSlot isMounted={mountedSteps.has(8)} isActive={activeSlide === 8}>
             <FinalReviewSection />
           </StampStepSlot>
         </div>

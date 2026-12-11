@@ -171,7 +171,8 @@ test('RES-03 Start over from my photo returns to description', async ({ page, ac
   expect((await generate(page)).status()).toBe(200);
   await page.getByRole('button', { name: /start over from my photo/i }).click();
   await expect(page.locator('[aria-current="step"]')).toContainText(/describe/i);
-  await expect(page.locator('textarea').filter({ visible: true })).toBeVisible();
+  // The Results step stays mounted (inert) with its refine textarea, so name the Describe prompt.
+  await expect(page.locator('#prompt-input')).toBeVisible();
 });
 test('GEN-16 refinement uses the generated design and adds a selected result for one coin', async ({ page, account }) => {
   const initial = await generate(page);

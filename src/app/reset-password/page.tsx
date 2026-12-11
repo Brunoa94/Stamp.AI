@@ -5,7 +5,6 @@ import { PasswordResetConfirmForm } from "@/features/auth/passwordReset/password
 import { PasswordResetConfirmSkeleton } from "@/features/auth/passwordReset/passwordResetConfirm/PasswordResetConfirmSkeleton";
 import { PAGE_METADATA_CONFIGS } from "@/features/seo/metadata/pageConfigs";
 import { Heading } from "@/features/ui/heading";
-import { Paragraph } from "@/features/ui/paragraph";
 import { AuthPageCard } from "@/features/auth/ui/components/AuthPageCard";
 
 export const metadata: Metadata = {
@@ -25,12 +24,15 @@ export default function ResetPasswordPage() {
       <Heading as="h1" variant="card" className="text-(--color-stamp-chocolate)">
         {t("title")}
       </Heading>
-      <Paragraph variant="sm" className="mt-3 text-(--color-stamp-taupe)">
-        {t("description")}
-      </Paragraph>
-
-      <div className="mt-8 text-left">
-        <Suspense fallback={<PasswordResetConfirmSkeleton />}>
+      {/* The form renders the intro itself, only when the reset link is usable */}
+      <div className="mt-3 text-left">
+        <Suspense
+          fallback={
+            <div className="mt-5">
+              <PasswordResetConfirmSkeleton />
+            </div>
+          }
+        >
           <PasswordResetConfirmForm />
         </Suspense>
       </div>

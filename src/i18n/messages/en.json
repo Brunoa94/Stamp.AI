@@ -3058,6 +3058,7 @@
     "policyLink": "Read the Cookie Policy",
     "accept": "Accept analytics",
     "reject": "Essential only",
-    "settings": "Cookie settings"
+    "settings": "Cookie settings",
+    "details": "Details"
   }
 }

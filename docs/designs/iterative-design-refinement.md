@@ -150,7 +150,7 @@ Two separate hooks are used instead of a `mode` prop on one hook, following the 
 
 **Pinned source image and locked controls.** The URL of the selected design is captured when the user submits and passed through the call. While a refinement is pending, "Use this design", "Start over from my photo", the gallery thumbnails and the panel fields are disabled, so the selection cannot change. On success, the new result is added to the gallery and selected.
 
-**Client timeout.** `IMAGE_GENERATION_TIMEOUT_MS` (90 s) is shorter than the server deadline `GENERATION_DEADLINE_MS` (100 s). A design that finishes between the two charges a coin while the client shows a timeout. It is raised to 110 s, which is still under the route's `maxDuration` of 120 s. This fixes the bug for first generations too.
+**Client timeout.** `IMAGE_GENERATION_TIMEOUT_MS` (90 s) is shorter than the server deadline `GENERATION_DEADLINE_MS` (100 s). A design that finishes between the two charges a coin while the client shows a timeout. It is raised to 110 s, which is still under the route's `maxDuration` of 120 s. This fixes the bug for first generations too. Once the client outlasts the deadline it receives the route's 504, so the generate mutation sets `retry: false`: the app-wide `retry: 1` would otherwise resend the request, spend a second coin and leave a generation running after the client gives up.
 
 ### Client: the refine panel
 

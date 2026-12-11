@@ -8,7 +8,9 @@ import { cn } from "@/lib/utils";
 /**
  * Variants:
  * - default   Form checkbox — 16px, rounded-sm
- * - stamp     Larger selection box (cart rows, select-all) — 24px, rounded-md
+ * - stamp     Larger selection box (cart rows, select-all) — size-6.5, which
+ *             is 24.4px at the 15px root size, so it meets the 24px WCAG 2.5.8
+ *             target minimum (size-6 would be 22.5px), rounded-md
  *
  * Both share the stamp look: white box with a taupe border (chocolate on
  * hover), amber fill with a chocolate check when checked or indeterminate
@@ -18,7 +20,7 @@ import { cn } from "@/lib/utils";
 
 const checkboxVariants = {
   default: "size-4 rounded-sm border-2",
-  stamp: "size-6 rounded-md border-2",
+  stamp: "size-6.5 rounded-md border-2",
 } as const;
 
 const indicatorIconVariants = {
