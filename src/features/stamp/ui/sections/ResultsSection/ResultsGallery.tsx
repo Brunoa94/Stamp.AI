@@ -18,12 +18,15 @@ interface PropsI {
   results: GeneratedResultType[];
   selectedImageUrl: string | undefined;
   onSelectImage: (imageUrl: string, enhancedPrompt: string) => void;
+  /** Locks the selection while a refinement runs. */
+  disabled: boolean;
 }
 
 export function ResultsGallery({
   results,
   selectedImageUrl,
   onSelectImage,
+  disabled,
 }: PropsI) {
   const t = useTranslations("stamp.results");
 
@@ -42,8 +45,10 @@ export function ResultsGallery({
           const isSelected = result.imageUrl === selectedImageUrl;
           return (
             <Button
-              key={`${index}-${result.imageUrl.slice(-20)}`}
+              // Counted from the oldest, so keys survive a new result added first
+              key={results.length - index}
               type="button"
+              disabled={disabled}
               variant="stamp-thumbnail"
               onClick={() => onSelectImage(result.imageUrl, result.enhancedPrompt)}
               className="group"

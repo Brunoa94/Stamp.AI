@@ -4,10 +4,16 @@ import { ImageGenerationService } from "@/shared/services/imageGenerationService
 import { useErrorHandler } from "@/shared/hooks/useErrorHandler";
 import type { ImageGenerationRequestPayload } from "@/shared/mappers/services/imageGenerationServiceMapper";
 
+interface UseImageGenerationOptionsI {
+  /** Translated toast shown on success; no toast when left out. */
+  successMessage?: string;
+}
+
 /**
  * Generate AI image from form data
  */
-export function useImageGeneration() {
+export function useImageGeneration(options: UseImageGenerationOptionsI = {}) {
+  const { successMessage } = options;
   const { handleError, handleSuccess } = useErrorHandler();
 
   return useMutation<
@@ -20,8 +26,13 @@ export function useImageGeneration() {
       // No need to manually pass the signal
       return await ImageGenerationService.generateImage(data);
     },
+    // Every request spends a coin: a retry after a refunded failure would
+    // charge again and run a second generation the user never sees.
+    retry: false,
     onSuccess: (data) => {
-      handleSuccess("Image generated successfully!");
+      if (successMessage) {
+        handleSuccess(successMessage);
+      }
       return data;
     },
     onError: (error) => {

@@ -4,8 +4,9 @@
  * FlowPreview
  *
  * Animated walkthrough of the creation flow: a mock browser window that plays
- * all eight steps (upload → final) on a loop. Pauses off-screen; holds still
- * for reduced motion.
+ * all eight steps (upload → final) on a loop with a real photo, its design
+ * and the printed tee. Pauses off-screen; holds still for reduced motion.
+ * Once on screen it fetches every photo, so later steps don't pop in.
  */
 
 import { useTranslations } from "next-intl";
@@ -17,6 +18,7 @@ import { getFlowFrame } from "@/features/homepage/lib/helpers/flowPreviewFrame";
 import { useFlowPreviewTimeline } from "@/features/homepage/lib/hooks/useFlowPreviewTimeline";
 import { FlowPreviewWindow } from "./Window/FlowPreviewWindow";
 import { FlowPreviewStage } from "./Window/FlowPreviewStage";
+import { FlowPhotoPreload } from "./Mock/FlowPhotoPreload";
 
 interface PropsI {
   className?: string;
@@ -56,6 +58,7 @@ export function FlowPreview({ className, windowClassName }: PropsI) {
       >
         <FlowPreviewStage stepId={step.id} frame={frame} prompt={prompt} />
       </FlowPreviewWindow>
+      {isVisible && <FlowPhotoPreload />}
     </div>
   );
 }

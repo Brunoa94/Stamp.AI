@@ -43,7 +43,7 @@ function SynthesisVisualComponent({
   // Tablet and desktop (md+): a 4 x 4 grid filling the panel
   if (isMdUp) {
     return (
-      <div className="flex flex-col border-r border-(--color-stamp-divider) bg-(--color-stamp-white) px-10 pt-24 pb-10">
+      <div className="flex flex-col border-r border-(--color-stamp-divider) bg-(--color-stamp-white) px-6 pt-24 pb-10 xl:px-10">
         {/* The top padding clears the fixed back button; the grid takes the
             rest of the panel, whatever the screen size, and each card
             stretches to its cell (16 filters, 4 x 4) */}

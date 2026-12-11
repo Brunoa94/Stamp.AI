@@ -58,7 +58,7 @@ function SuggestionCardComponent({
       />
       <Span
         variant="sm"
-        className="absolute bottom-2 left-2.5 right-2 text-left font-medium text-(--color-stamp-off-white) max-xl:text-xs"
+        className="absolute bottom-2 left-2 right-2 whitespace-normal hyphens-auto wrap-break-word text-left font-medium text-(--color-stamp-off-white) max-md:text-xs md:max-xl:text-2xs"
       >
         {label}
       </Span>

@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { RefreshCw } from "lucide-react";
 import { useUser } from "@/shared/queries/authQueries";
 import { useOrders } from "@/shared/queries/orderQueries";
+import { isRegisteredUser } from "@/shared/helpers/authIdentity";
 import { useCancelOrder } from "../lib/hooks/useCancelOrder";
 import { Button } from "@/features/ui/button";
 import { Heading } from "@/features/ui/heading";
@@ -19,7 +20,7 @@ import { OrdersPagination } from "./components/OrdersPagination";
 import { OrdersEmptySection } from "./sections/OrdersEmptySection";
 import { OrdersGridSection } from "./sections/OrdersGridSection";
 import { OrdersListSection } from "./sections/OrdersListSection";
-import { OrdersLoadingSection } from "./sections/OrdersLoadingSection";
+import { OrdersLoadingSection } from "./sections/OrdersLoadingSection/OrdersLoadingSection";
 import { OrdersFilterSection } from "./sections/OrdersFilterSection/OrdersFilterSection";
 import { OrdersLayout } from "./components/OrdersLayout";
 import { OrdersHeader } from "./components/OrdersHeader";
@@ -28,13 +29,16 @@ export default function OrdersContent() {
   const t = useTranslations("orders.content");
   const router = useRouter();
   const { data: user, isLoading: isUserLoading } = useUser();
+  const registeredUserId = isRegisteredUser(user) ? user.id : undefined;
   const {
     data: orders = [],
     isLoading: isOrdersLoading,
     isError,
     refetch,
-  } = useOrders(user?.id);
-  const isLoading = isUserLoading || isOrdersLoading;
+  } = useOrders(registeredUserId);
+  // One loading state from the session check until the orders are known:
+  // no empty state flashes between the user and the orders query.
+  const isLoading = isUserLoading || !registeredUserId || isOrdersLoading;
   const [selectedOrder, setSelectedOrder] = useState<OrderWithItemsT | null>(
     null,
   );

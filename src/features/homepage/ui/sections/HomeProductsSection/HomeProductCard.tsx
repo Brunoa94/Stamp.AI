@@ -2,7 +2,8 @@
  * HomeProductCard
  *
  * "Print area preview" listing card: a tinted rounded card with a tall photo,
- * an amber sale badge, the name and price on one line and the colours it
+ * an amber sale badge, the name and price (on one line when the card is wide
+ * enough, the price under the name when it is narrow) and the colours it
  * comes in. On hover or focus the card lifts, a dashed "your design" box
  * shows where the print goes on the product, and a "Design yours" bar slides
  * up from the bottom of the photo.
@@ -97,8 +98,8 @@ export function HomeProductCard({ product, tint }: PropsI) {
         </Span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 px-1 pb-1">
-        <div className="flex items-start justify-between gap-3">
+      <div className="@container flex flex-1 flex-col gap-2 px-1 pb-1">
+        <div className="flex flex-col gap-1 @3xs:flex-row @3xs:items-start @3xs:justify-between @3xs:gap-3">
           <Heading
             as="h3"
             variant="itemCompact"
@@ -107,7 +108,7 @@ export function HomeProductCard({ product, tint }: PropsI) {
             {product.displayName}
           </Heading>
 
-          <div className="flex shrink-0 flex-col items-end">
+          <div className="flex shrink-0 items-baseline gap-2 @3xs:flex-col @3xs:items-end @3xs:gap-0">
             <Span
               unstyled
               className={cn(

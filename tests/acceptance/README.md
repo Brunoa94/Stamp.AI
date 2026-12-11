@@ -84,7 +84,17 @@ Verified in this implementation session:
 - Four additional desktop checks passed against the real database: generation coin deduction, refund on mocked generation failure, zero-balance rejection, and concurrent spending of one coin. Temporary accounts were cleaned up. Isolated fixtures explicitly seed profiles because administrator-created users in this test project do not automatically receive one. The optional `amount_validation_failures` and `test_mode_violations` tables are missing; cleanup reports this and continues only for these two absent tables. Other cleanup errors remain fatal.
 - Full payment, email, GA ingestion and real Printify execution **have not passed or been run** with complete configuration. No actual provider order/payment was created during the verified smoke run.
 
-The remainder is implemented specification, not a green regression baseline. These acceptance tests may expose product gaps (for example prompt-only generation, skip-editing destination, cart continuation and GA monetary semantics). Diagnose a failure before assigning it to the product.
+The remainder is implemented specification, not a green regression baseline. These acceptance tests may expose product gaps (for example skip-editing destination, cart continuation and GA monetary semantics). Diagnose a failure before assigning it to the product.
+
+The [iterative design refinement](../../docs/designs/iterative-design-refinement.md) checks below passed as part of the full `stamp.spec.mjs` run against local Supabase (25 desktop and 25 mobile tests):
+
+- UP-06 skips the photo in the browser and verifies that the prompt-only request sends no image and costs one coin.
+- GEN-06 uses the unedited photo without spending a coin or offering refinement.
+- GEN-10 checks that a second request gets 409 `GENERATION_IN_PROGRESS` even after the first request spends the last coin.
+- GEN-15 submits a refinement while an `[acceptance:slow]` generation runs. Results shows the conflict inline, and only the first request costs a coin.
+- GEN-16 checks that refining sends the generated image rather than the upload, selects the new result at the front of the gallery, and costs one coin.
+- GEN-17 checks that a failed refinement shows an inline refund message, keeps the design and prompt, and restores the coin.
+- RES-03 checks that "Start over from my photo" returns to Describe.
 
 [Coverage traceability](COVERAGE.md) is generated with `npm run test:acceptance:coverage`. It reports ID references, not assertion completeness. Remaining unautomated or partial requirements include:
 

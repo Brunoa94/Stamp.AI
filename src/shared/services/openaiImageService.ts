@@ -1,49 +1,35 @@
 import { acceptanceImageMock } from "./acceptanceImageMock";
-import OpenAI from "openai";
-import { loadMockImageDataUrl } from "./mockImage";
+import { generateDesignOnReplicate } from "./replicateImageService";
 
 interface OpenAIImageGenerationResult {
   imageUrl: string;
   enhancedPrompt: string;
 }
 
-// Use mock image for local development (zoe.png from the static-assets CDN)
-const USE_MOCK_IMAGE = process.env.NODE_ENV === "development";
-
 /**
  * OpenAI Image Generation Service
  *
- * Uses GPT-4o for prompt enhancement and gpt-image-2.5-flare at low quality for
- * image generation, with native transparent background support (gpt-image-2
- * can't output a transparent background)
+ * Generates designs with OpenAI's gpt-image-2.5-flare on Replicate. An
+ * uploaded photo is edited directly (no separate description step), and the
+ * model outputs the transparent background itself.
  */
 export class OpenAIImageService {
-  private static getClient(): OpenAI {
-    const apiKey = process.env.OPENAI_API_KEY;
-    if (!apiKey) {
-      throw new Error("OPENAI_API_KEY environment variable is not set");
-    }
-    // Transient failures (429, 5xx, connection errors) are retried with
-    // backoff by the SDK; a single request may not hang the route.
-    return new OpenAI({ apiKey, maxRetries: 2, timeout: 60_000 });
-  }
-
   /**
-   * Get preservation instruction based on level (0-100)
-   * 0 = low preservation (more creative freedom)
-   * 100 = high preservation (stay close to original)
+   * How strictly to keep the parts of the photo the request doesn't mention,
+   * by preservation level (0-100). A low level is the user asking for more
+   * freedom; the requested edit itself is always applied.
    */
   private static getPreservationInstruction(preservation: number): string {
     if (preservation >= 80) {
-      return "CRITICAL: Preserve the original image as closely as possible. Keep the exact pose, composition, colors, and details. Only apply minimal stylistic changes while maintaining the subject's identity and appearance exactly as shown.";
+      return "Keep everything the request doesn't mention exactly as it is: the same pose, composition, colors and details, and the subject's identity and appearance.";
     } else if (preservation >= 60) {
-      return "Preserve the main subject's key features, pose, and overall composition. You may enhance colors and add stylistic elements, but keep the subject recognizable and similar to the original.";
+      return "Keep everything the request doesn't mention as it is; only light polish such as cleaner lines or richer colors is allowed.";
     } else if (preservation >= 40) {
-      return "Use the original image as a reference. Keep the general subject and concept, but feel free to reinterpret the style, colors, and composition creatively.";
+      return "Keep the subject and composition recognizable; the style of the untouched parts may be adjusted so the whole design looks consistent.";
     } else if (preservation >= 20) {
-      return "Take creative liberties with the design. Use the original image as loose inspiration only. You may significantly change the style, pose, and details while keeping the basic subject concept.";
+      return "Keep the subject recognizable; the rest of the image may be restyled freely to suit the design.";
     } else {
-      return "Maximum creative freedom. Use the original image only as a starting concept. Feel free to completely reimagine the subject with a new style, composition, and artistic interpretation.";
+      return "Keep only the subject's identity; the pose, style and composition may be freely reimagined.";
     }
   }
 
@@ -58,28 +44,7 @@ export class OpenAIImageService {
   }
 
   /**
-   * Generate a mock image for local development (zoe.png from the static-assets CDN)
-   */
-  private static async generateMockImage(
-    prompt: string,
-    removeBackground: boolean,
-  ): Promise<OpenAIImageGenerationResult> {
-    console.log("[MOCK] Using mock image instead of OpenAI API");
-    console.log("[MOCK] Prompt:", prompt);
-    console.log("[MOCK] Remove background:", removeBackground);
-
-    const imageUrl = await loadMockImageDataUrl();
-
-    const mockEnhancedPrompt = `[MOCK] Enhanced prompt based on: "${prompt}" with removeBackground=${removeBackground}`;
-
-    return {
-      imageUrl,
-      enhancedPrompt: mockEnhancedPrompt,
-    };
-  }
-
-  /**
-   * Generate an image using OpenAI with optional transparent background
+   * Edit the uploaded photo into a design, with optional transparent background
    * @param imageBuffer - The input image as ArrayBuffer
    * @param mimeType - The MIME type of the input image
    * @param prompt - The user's prompt for image generation
@@ -96,30 +61,12 @@ export class OpenAIImageService {
     const acceptanceResult = await acceptanceImageMock(prompt);
     if (acceptanceResult) return acceptanceResult;
 
-    // Use mock image for local development
-    if (USE_MOCK_IMAGE) {
-      return this.generateMockImage(prompt, removeBackground);
-    }
-
-    const client = this.getClient();
-
-    // Convert image to base64 data URL
-    const imageBase64 = Buffer.from(imageBuffer).toString("base64");
-    const imageDataUrl = `data:${mimeType};base64,${imageBase64}`;
-
     const preservationInstruction = this.getPreservationInstruction(preservation);
     const backgroundInstruction = this.getBackgroundInstruction(removeBackground);
 
-    // Step 1: Use GPT-4o to analyze the image and create an enhanced prompt
-    const visionResponse = await client.chat.completions.create({
-      model: "gpt-4o",
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: `You are a graphic designer creating merchandise designs. Analyze this image and create an image generation prompt based on: "${prompt}".
+    const enhancedPrompt = `Edit the provided image into a merchandise design according to this request: "${prompt}".
+
+Preserve the original image and change only what the request asks for, unless the request explicitly asks for a broader change (for example a new style or a reimagined scene).
 
 Preservation Level (${preservation}/100): ${preservationInstruction}
 
@@ -127,30 +74,59 @@ Requirements:
 - Center the subject with balanced spacing (70-80% of canvas)
 - Use bold, high-contrast colors that work on fabric
 - Clean edges, well-defined shapes
-- ${backgroundInstruction}
+- ${backgroundInstruction}`;
 
-Output ONLY the prompt text, no explanations.`,
-            },
-            {
-              type: "image_url",
-              image_url: {
-                url: imageDataUrl,
-              },
-            },
-          ],
-        },
-      ],
-      max_tokens: 500,
+    const imageUrl = await generateDesignOnReplicate(enhancedPrompt, removeBackground, {
+      bytes: imageBuffer,
+      mimeType,
     });
 
-    const enhancedPrompt = visionResponse.choices[0]?.message?.content;
+    return { imageUrl, enhancedPrompt };
+  }
 
-    if (!enhancedPrompt) {
-      throw new Error("Failed to generate enhanced prompt");
+  /**
+   * Background instruction for a refinement. With removal off, the design keeps
+   * what it has (including transparency) instead of gaining a new background.
+   */
+  private static getRefineBackgroundInstruction(removeBackground: boolean): string {
+    if (removeBackground) {
+      return this.getBackgroundInstruction(true);
     }
+    return "Keep the image's existing background, or its transparency if it has none. Do not add a new background unless the request asks for one.";
+  }
 
-    // Step 2: Generate the design
-    const imageUrl = await this.generateDesign(client, enhancedPrompt, removeBackground);
+  /**
+   * Iterate on a design the user already generated. Leaves out the
+   * photo-to-merchandise instructions, which would compound with each round.
+   * @param imageBuffer - The design to refine as ArrayBuffer
+   * @param mimeType - The MIME type of the design
+   * @param prompt - What the user wants changed
+   * @param preservation - Level of preservation (0-100). Higher = stay closer to the design.
+   * @param removeBackground - Whether to generate with transparent background
+   */
+  static async refineDesign(
+    imageBuffer: ArrayBuffer,
+    mimeType: string,
+    prompt: string,
+    preservation: number = 50,
+    removeBackground: boolean = true,
+  ): Promise<OpenAIImageGenerationResult> {
+    const acceptanceResult = await acceptanceImageMock(prompt);
+    if (acceptanceResult) return acceptanceResult;
+
+    const preservationInstruction = this.getPreservationInstruction(preservation);
+    const backgroundInstruction = this.getRefineBackgroundInstruction(removeBackground);
+
+    const enhancedPrompt = `The provided image is an existing finished design. Iterate on it according to this request: "${prompt}". Apply only the requested change.
+
+Preservation Level (${preservation}/100): ${preservationInstruction}
+
+${backgroundInstruction}`;
+
+    const imageUrl = await generateDesignOnReplicate(enhancedPrompt, removeBackground, {
+      bytes: imageBuffer,
+      mimeType,
+    });
 
     return { imageUrl, enhancedPrompt };
   }
@@ -168,12 +144,6 @@ Output ONLY the prompt text, no explanations.`,
     const acceptanceResult = await acceptanceImageMock(prompt);
     if (acceptanceResult) return acceptanceResult;
 
-    // Use mock image for local development
-    if (USE_MOCK_IMAGE) {
-      return this.generateMockImage(prompt, removeBackground);
-    }
-
-    const client = this.getClient();
     const backgroundInstruction = this.getBackgroundInstruction(removeBackground);
 
     // Build a merchandise-optimized prompt
@@ -185,37 +155,8 @@ Requirements:
 - Clean edges, well-defined shapes
 - ${backgroundInstruction}`;
 
-    const imageUrl = await this.generateDesign(client, enhancedPrompt, removeBackground);
+    const imageUrl = await generateDesignOnReplicate(enhancedPrompt, removeBackground);
 
     return { imageUrl, enhancedPrompt };
-  }
-
-  /**
-   * Generate the design with gpt-image-2.5-flare and return it as a PNG data URL,
-   * on a transparent background when removeBackground is set. GPT image models
-   * always answer with `b64_json` (never a `url`); recheck that before moving
-   * to another model.
-   */
-  private static async generateDesign(
-    client: OpenAI,
-    prompt: string,
-    removeBackground: boolean,
-  ): Promise<string> {
-    const imageResponse = await client.images.generate({
-      model: "gpt-image-2.5-flare",
-      prompt,
-      size: "1024x1024",
-      quality: "low",
-      output_format: "png",
-      n: 1,
-      ...(removeBackground ? { background: "transparent" as const } : {}),
-    });
-
-    const b64 = imageResponse.data?.[0]?.b64_json;
-    if (!b64) {
-      throw new Error("No image data found in OpenAI response");
-    }
-
-    return `data:image/png;base64,${b64}`;
   }
 }

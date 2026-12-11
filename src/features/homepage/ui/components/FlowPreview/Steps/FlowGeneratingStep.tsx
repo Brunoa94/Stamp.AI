@@ -1,19 +1,20 @@
-import type { LucideIcon } from "lucide-react";
 import { Heading } from "@/features/ui/heading";
 import { Span } from "@/features/ui/span";
-import { cn } from "@/lib/utils";
 import {
   flowGeneratingEtaVariants,
-  flowGeneratingIconVariants,
   flowGeneratingRootVariants,
   flowGeneratingTitleVariants,
   flowGeneratingTrackVariants,
 } from "@/features/homepage/lib/variants/flowGeneratingVariants";
-import type { FlowGeneratingToneType } from "@/features/homepage/lib/types/flowPreview";
+import type { FlowGeneratingToneType, FlowPhotoIdT } from "@/features/homepage/lib/types/flowPreview";
+import { FlowPhoto } from "../Mock/FlowPhoto";
 
 interface PropsI {
   tone: FlowGeneratingToneType;
-  icon: LucideIcon;
+  /** Photo the work starts from */
+  fromPhoto: FlowPhotoIdT;
+  /** Result, revealed top to bottom as progress grows */
+  toPhoto: FlowPhotoIdT;
   title: string;
   eta: string;
   progressPct: number;
@@ -22,27 +23,27 @@ interface PropsI {
 /**
  * FlowGeneratingStep
  *
- * Full-window loading screen with a spinning ring and a progress bar.
- * Used for step 03 (dark, generating the design) and step 07 (light, mockups).
+ * Full-window loading screen: the result paints itself over the starting
+ * photo behind a scan line, above a progress bar. Used for step 03 (dark,
+ * photo → design) and step 07 (light, blank tee → printed tee).
  */
-export function FlowGeneratingStep({ tone, icon: Icon, title, eta, progressPct }: PropsI) {
+export function FlowGeneratingStep({ tone, fromPhoto, toPhoto, title, eta, progressPct }: PropsI) {
+  const pendingPct = 100 - progressPct;
+
   return (
-    <div
-      className={flowGeneratingRootVariants({ tone })}
-    >
-      <div className="relative size-18">
-        {/* eslint-disable-next-line no-restricted-syntax -- ring stroke follows the tone via currentColor and theme tokens */}
-        <svg viewBox="0 0 72 72" className="absolute inset-0 animate-spin [animation-duration:1.4s]">
-          <circle cx="36" cy="36" r="33" fill="none" strokeWidth="2" className={cn("stroke-current", flowGeneratingIconVariants({ tone }))} opacity=".25" />
-          <path
-            d="M36 3 A33 33 0 0 1 69 36"
-            fill="none"
-            strokeWidth="3"
-            strokeLinecap="round"
-            className="stroke-(--color-stamp-gold)"
+    <div className={flowGeneratingRootVariants({ tone })}>
+      <div className="relative size-56 overflow-hidden rounded-lg bg-(--color-stamp-white) shadow-(--shadow-stamp-card-hover) sm:size-64">
+        <FlowPhoto photo={fromPhoto} className="size-full object-cover object-top blur-xs saturate-50" />
+        <div className="absolute inset-0" style={{ clipPath: `inset(0 0 ${pendingPct}% 0)` }}>
+          <FlowPhoto photo={toPhoto} className="size-full object-cover" />
+        </div>
+        {progressPct < 100 && (
+          <Span
+            unstyled
+            className="absolute inset-x-0 h-0.5 bg-(--color-stamp-gold) shadow-(--shadow-stamp-card-hover)"
+            style={{ top: `${progressPct}%` }}
           />
-        </svg>
-        <Icon className={cn("absolute inset-0 m-auto size-6.5", flowGeneratingIconVariants({ tone }))} strokeWidth={1.6} />
+        )}
       </div>
       <Heading as="div" variant="cardCompact" className={flowGeneratingTitleVariants({ tone })}>
         {title}

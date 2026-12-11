@@ -10,10 +10,16 @@ interface ImageGenerationResponse {
   originalPrompt: string;
 }
 
-export interface ImageGenerationRequestPayload extends IProductCreateForm {
+/** "refine" iterates on a generated design instead of editing a photo. */
+export type GenerationModeT = "initial" | "refine";
+
+export interface ImageGenerationRequestPayload extends Omit<IProductCreateForm, "image"> {
+  /** Reference image; left out for prompt-only generation */
+  image?: File;
   selectedStyle?: string;
   preservation?: number;
   removeBackground?: boolean;
+  mode?: GenerationModeT;
 }
 
 export class ImageGenerationServiceMapper {
@@ -23,7 +29,9 @@ export class ImageGenerationServiceMapper {
   static mapFormDataToRequest(data: ImageGenerationRequestPayload): FormData {
     const formData = new FormData();
     formData.append("prompt", data.prompt);
-    formData.append("image", data.image);
+    if (data.image) {
+      formData.append("image", data.image);
+    }
 
     if (data.selectedStyle) {
       formData.append("selectedStyle", data.selectedStyle);
@@ -35,6 +43,10 @@ export class ImageGenerationServiceMapper {
 
     if (typeof data.removeBackground === "boolean") {
       formData.append("removeBackground", String(data.removeBackground));
+    }
+
+    if (data.mode) {
+      formData.append("mode", data.mode);
     }
 
     return formData;

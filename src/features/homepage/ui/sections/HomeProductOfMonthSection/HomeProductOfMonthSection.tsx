@@ -4,7 +4,8 @@
  * "Pick of the month" spotlight: a chocolate split panel with the product
  * photos crossfading full-bleed on one half (blank, then customized), and
  * its name, description, then the price and CTA under a hairline on the
- * other. Renders nothing until a product of the month is set.
+ * other. Holds its space with a placeholder while the product loads, and
+ * renders nothing when no product of the month is set.
  */
 
 "use client";
@@ -19,13 +20,16 @@ import { Span } from "@/features/ui/span";
 import { useLocalizedProductOfMonth } from "@/features/homepage/lib/hooks/useLocalizedProductOfMonth";
 import { getCustomizedShots } from "@/features/homepage/lib/helpers/productOfMonthShots";
 import { ProductOfMonthShowcase } from "./ProductOfMonthShowcase";
+import { ProductOfMonthPlaceholder } from "./ProductOfMonthPlaceholder";
 
 export function HomeProductOfMonthSection() {
   const t = useTranslations("home.productOfMonth");
-  const { product, isLoading, text } = useLocalizedProductOfMonth();
+  const { product, isPending, text } = useLocalizedProductOfMonth();
 
-  // Don't render if no product of the month is set or still loading
-  if (isLoading || !product || !text) {
+  if (isPending) return <ProductOfMonthPlaceholder />;
+
+  // Don't render if no product of the month is set
+  if (!product || !text) {
     return null;
   }
 

@@ -31,16 +31,6 @@ export const flowGeneratingEtaVariants = cva("text-2xs uppercase tracking-widest
   },
 });
 
-/** Color for the step icon and the spinner's background ring. */
-export const flowGeneratingIconVariants = cva("", {
-  variants: {
-    tone: {
-      dark: "text-(--color-stamp-cream)/80",
-      light: "text-(--color-stamp-taupe)",
-    },
-  },
-});
-
 export const flowGeneratingTrackVariants = cva("h-0.5 w-50", {
   variants: {
     tone: {

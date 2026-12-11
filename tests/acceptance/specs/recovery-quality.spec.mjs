@@ -34,16 +34,18 @@ test('GEN-08 whitespace with no design cannot advance or generate', async ({ pag
   await expect(page.getByRole('button', { name: /stamp it/i }).filter({ visible: true })).toBeDisabled();
   await expect(page.getByRole('button', { name: /proceed without editing|proceed with previous photos/i })).toHaveCount(0);
 });
-test('GEN-12 client timeout stops loading without inventing a refund', async ({ page, account }) => {
+// The client waits 110 s, longer than the route's 100 s deadline, so a stalled
+// model ends in the route's 504: the coin is refunded and the user is back on Describe.
+test('GEN-12 generation past the server deadline refunds the coin and stops loading', async ({ page, account }) => {
   test.setTimeout(180000);
   const before = unwrap(await account.db.from('profiles').select('coins').eq('id', account.id).single(), 'Read initial balance').coins;
   await describeDesign(page);
   await page.locator('textarea').fill('[acceptance:timeout] A fox');
   await page.getByRole('button', { name: /stamp it/i }).filter({ visible: true }).click();
   await expect(page.locator('[aria-current="step"]')).toContainText(/process/i);
-  await expect(page.locator('[aria-current="step"]')).toContainText(/describe/i, { timeout: 105000 });
+  await expect(page.locator('[aria-current="step"]')).toContainText(/describe/i, { timeout: 120000 });
   await expect(page.getByRole('button', { name: /stamp it/i }).filter({ visible: true })).toBeEnabled();
-  await expect.poll(async () => unwrap(await account.db.from('profiles').select('coins').eq('id', account.id).single(), 'Reconcile actual completed work').coins, { timeout: 30000 }).toBe(before - 1);
+  await expect.poll(async () => unwrap(await account.db.from('profiles').select('coins').eq('id', account.id).single(), 'Read refunded balance').coins, { timeout: 30000 }).toBe(before);
 });
 test('GEN-13 expired daily allowance resets once under concurrent reads', async ({ account }) => {
   unwrap(await account.admin.from('profiles').update({ coins: 0, coins_reset_at: '2000-01-01' }).eq('id', account.id), 'Seed expired allowance');

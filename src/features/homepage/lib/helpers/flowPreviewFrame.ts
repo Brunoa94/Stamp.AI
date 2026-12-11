@@ -35,7 +35,7 @@ export function getNextPosition(
 }
 
 function getToast(stepId: FlowStepIdType, tick: number): FlowToastType {
-  if (stepId === "upload" && tick > FLOW_CUES.uploadToastFrom && tick < FLOW_CUES.uploadToastTo) {
+  if (stepId === "upload" && tick > FLOW_CUES.uploadDoneAt && tick < FLOW_CUES.uploadToastTo) {
     return "uploaded";
   }
   if (stepId === "final" && tick > FLOW_CUES.bagAt) return "bagged";
@@ -48,6 +48,13 @@ function getPrintSize(stepId: FlowStepIdType, tick: number): FlowPrintSizeType {
   return FLOW_PRINT_SIZES[isEnlarged ? 1 : 0];
 }
 
+/** Share of the photo uploaded, from the drop to the upload-done cue */
+function getUploadPct(tick: number): number {
+  const span = FLOW_CUES.uploadDoneAt - FLOW_CUES.uploadAt;
+  const pct = Math.round(((tick - FLOW_CUES.uploadAt) / span) * 100);
+  return Math.min(100, Math.max(0, pct));
+}
+
 /** Derives what the active step shows at a given tick */
 export function getFlowFrame(
   stepIndex: number,
@@ -58,7 +65,9 @@ export function getFlowFrame(
   const typedCount = stepId === "describe" ? Math.min(tick, promptLength) : 0;
 
   return {
+    isDragging: stepId === "upload" && tick >= FLOW_CUES.dragFrom && tick <= FLOW_CUES.uploadAt,
     isUploaded: stepId === "upload" && tick > FLOW_CUES.uploadAt,
+    uploadPct: stepId === "upload" ? getUploadPct(tick) : 0,
     typedCount,
     isPromptComplete: typedCount >= promptLength,
     progressPct: Math.min(100, Math.round((tick / FLOW_CUES.progressTicks) * 100)),

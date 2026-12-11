@@ -25,8 +25,10 @@ export const STAMP_BACKDROP_PHOTOS: StampBackdropPhotoT[] = [
  * Where the canvas backdrop's diagonal edge sits from md up, at the top and
  * bottom of the canvas (below the fixed header). From md it runs from 70% to
  * 60% of the viewport width; from lg it starts on the steps sidebar's left
- * border and slants `slant` of the viewport width to the left by the bottom.
- * Keep in sync with `.stamp-backdrop__photo` in globals.css.
+ * border and slants `slantPx` to the left by the bottom: no more than the
+ * steps' right-column padding (lg:p-16), so the edge never crosses their
+ * buttons, sliders or labels.
+ * Keep in sync with `.stamp-backdrop__photo` and `.stamp-entry-panel` in globals.css.
  */
 export const STAMP_BACKDROP_EDGE = {
   topX: 0.7,
@@ -35,7 +37,7 @@ export const STAMP_BACKDROP_EDGE = {
   minViewportWidthPx: 768,
   sidebarWidthPx: 17 * 15, // sidebar w-68 (17rem) at the 15px root font size (globals.css html)
   sidebarMinViewportWidthPx: 1024,
-  slant: 0.1,
+  slantPx: 4 * 15, // 4rem, the right column's lg:p-16
 };
 
 /**

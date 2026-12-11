@@ -74,15 +74,16 @@
         "description": "Add an image to guide your design. It's optional, you can also start from just a text prompt.",
         "dropTitle": "Upload Image (Optional)",
         "dropHint": "10MB max, JPG/PNG/GIF only",
-        "fileName": "my-dog.jpg",
-        "fileSize": "0.10 MB",
+        "fileName": "beach-dog.jpg",
+        "fileSize": "0.76 MB",
+        "uploading": "Uploading… {pct}%",
         "skip": "Skip upload",
         "next": "Next step"
       },
       "describe": {
         "title": "Describe Your<br></br><accent>design</accent>",
         "promptLabel": "Your prompt",
-        "prompt": "Make my dog a superhero sticker with a red cape, bold outlines and warm colors",
+        "prompt": "My dog as a comic-book superhero, red cape and tennis ball",
         "charCount": "{count} / {max}",
         "preservation": "Preservation",
         "low": "Low",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Select Your<br></br><accent>product</accent>",
         "description": "Pick what you want your design printed on. Everything's good quality and printed on demand.",
-        "category": "Apparel (3)",
+        "category": "Popular (4)",
         "selected": "Selected",
         "continue": "Continue to customization →",
         "names": {
           "kidsTee": "Kids Heavy Cotton™ Tee",
           "hoodie": "Unisex Fleece Hoodie",
-          "softTee": "Unisex Softstyle T-Shirt",
+          "tote": "Tote Bag",
           "mug": "Ceramic Mug (EU)"
         },
         "prices": {
           "kidsTee": "€19.99",
           "hoodie": "€49.99",
-          "softTee": "€24.99",
+          "tote": "€20.00",
           "mug": "€24.99"
         }
       },
@@ -583,7 +584,8 @@
       "removeBackgroundTooltip": "Automatically removes the background from your generated design, leaving only the main subject.",
       "removeBackgroundAria": "Toggle background removal",
       "skipWithUploadedImage": "Proceed without editing my photo",
-      "skipWithCachedImages": "Proceed with previous photos"
+      "skipWithCachedImages": "Proceed with previous photos",
+      "generateSuccess": "Design generated"
     },
     "suggestions": {
       "vibrant": {
@@ -793,11 +795,22 @@
       "savedToHistory": "Saved to history",
       "appliedPrompt": "Applied Prompt",
       "useProtocol": "Use this image",
-      "reSynthesize": "Repeat",
+      "reSynthesize": "Start over from my photo",
       "imageAlt": "Generated design result",
       "previousCreations": "YOUR PREVIOUS CREATIONS",
       "selectImage": "Select image {number}",
-      "galleryImageAlt": "Previously generated design {number}"
+      "galleryImageAlt": "Previously generated design {number}",
+      "refine": {
+        "trigger": "Refine this design",
+        "promptLabel": "What should change?",
+        "promptPlaceholder": "Describe what to change",
+        "promptAria": "Refinement prompt",
+        "submit": "Refine my design",
+        "coinsLeft": "{count, plural, one {# coin left} other {# coins left}}",
+        "refining": "Refining your design…",
+        "success": "Design refined",
+        "error": "We couldn't refine your design. Your coin was refunded; please try again."
+      }
     },
     "productSelection": {
       "protocol": "Step 05 / Product",
@@ -2064,6 +2077,7 @@
     "PAYPAL_ORDER_NOT_FOUND": "PayPal order not found",
     "MOLLIE_PAYMENT_NOT_FOUND": "Mollie payment not found",
     "EMAIL_ALREADY_REGISTERED": "This email address is already registered",
+    "GENERATION_IN_PROGRESS": "A design is already being generated. Wait for it to finish, then try again.",
     "PRINTIFY_TOKEN_MISSING": "Print service configuration error",
     "PRINTIFY_SHOP_ID_MISSING": "Print shop configuration error",
     "STRIPE_SECRET_KEY_MISSING": "Payment service configuration error",
@@ -3044,6 +3058,7 @@
     "policyLink": "Read the Cookie Policy",
     "accept": "Accept analytics",
     "reject": "Essential only",
-    "settings": "Cookie settings"
+    "settings": "Cookie settings",
+    "details": "Details"
   }
 }

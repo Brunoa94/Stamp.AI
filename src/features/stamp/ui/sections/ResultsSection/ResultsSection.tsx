@@ -8,9 +8,13 @@ import {
   useStampGeneration,
 } from "../../../lib/hooks/useStampSelectors";
 import { useLoadCachedImages } from "../../../lib/hooks/useLoadCachedImages";
+import { useStampRefine } from "../../../lib/hooks/useStampRefine";
+import { useUser } from "@/shared/queries/authQueries";
+import { isRegisteredUser } from "@/shared/helpers/authIdentity";
 import { ResultsImage } from "./ResultsImage";
 import { ResultsActions } from "./ResultsActions";
 import { ResultsGallery } from "./ResultsGallery";
+import { RefinePanel } from "./RefinePanel";
 import { StampStepTitle } from "../../components/StampStepTitle";
 import { StampTitleAccent } from "../../components/StampTitleAccent";
 
@@ -20,8 +24,9 @@ import { StampTitleAccent } from "../../components/StampTitleAccent";
  * Step 4: Display generated results
  * Protocol 04 / Output
  *
- * Shows the currently selected image and a gallery of previously
- * generated images (cached in localStorage with 24h TTL).
+ * Shows the currently selected image, the refine panel and a gallery of
+ * previously generated images (cached in localStorage with 24h TTL).
+ * A refinement loads in place; the other controls are locked meanwhile.
  */
 
 function ResultsSectionComponent() {
@@ -30,7 +35,15 @@ function ResultsSectionComponent() {
   const { selectedImageUrl, setSelectedImageUrl, setEnhancedPrompt } =
     useStampSelectedImage();
   const { generatedResults } = useStampGeneration();
+  const { data: user } = useUser();
+  const { refine, isRefining, errorMessage: refineErrorMessage } = useStampRefine();
   const canProceedToProduct = Boolean(selectedImageUrl);
+  const selectedResult = generatedResults.find(
+    (result) => result.imageUrl === selectedImageUrl,
+  );
+  // Guests cannot generate; a skipped-upload stand-in is not a design to refine.
+  const canRefine =
+    isRegisteredUser(user) && Boolean(selectedResult) && !selectedResult?.isUploadedOriginal;
 
   // Load cached images from localStorage on mount
   useLoadCachedImages();
@@ -69,23 +82,38 @@ function ResultsSectionComponent() {
     >
       {/* my-auto (not justify-center) so tall content scrolls instead of clipping at the top;
           pb-56 keeps the result clear of the mobile footer's two actions and back button */}
-      <div className="max-w-3xl w-full my-auto pb-56 md:pb-0">
+      <div className="max-w-5xl w-full my-auto pb-56 md:pb-0">
         <StampStepTitle>
           {t.rich("title", {
             accent: (chunks) => <StampTitleAccent>{chunks}</StampTitleAccent>,
           })}
         </StampStepTitle>
         {/* Only a real result: a stand-in image would be announced as the visitor's design */}
-        {selectedImageUrl && <ResultsImage imageUrl={selectedImageUrl} />}
+        {/* The refine panel sits beside the design on desktop, under it on mobile and tablet */}
+        <div className="mb-6 flex flex-col items-center gap-4 lg:flex-row lg:items-stretch lg:justify-center">
+          {selectedImageUrl && (
+            <ResultsImage imageUrl={selectedImageUrl} isRefining={isRefining} />
+          )}
+          {canRefine && selectedImageUrl && (
+            <RefinePanel
+              sourceImageUrl={selectedImageUrl}
+              isRefining={isRefining}
+              errorMessage={refineErrorMessage}
+              onRefine={refine}
+            />
+          )}
+        </div>
         <ResultsGallery
           results={generatedResults}
           selectedImageUrl={selectedImageUrl}
           onSelectImage={handleSelectImage}
+          disabled={isRefining}
         />
         <ResultsActions
           canProceed={canProceedToProduct}
           onUseProtocol={handleUseProtocol}
           onReSynthesize={handleReSynthesize}
+          disabled={isRefining}
         />
       </div>
     </section>

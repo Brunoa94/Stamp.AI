@@ -74,15 +74,16 @@
         "description": "Voeg een afbeelding toe als basis voor je ontwerp. Dat is optioneel: je kunt ook alleen met een tekstprompt beginnen.",
         "dropTitle": "Afbeelding uploaden (optioneel)",
         "dropHint": "Max. 10 MB, alleen JPG/PNG/GIF",
-        "fileName": "mijn-hond.jpg",
-        "fileSize": "0,10 MB",
+        "fileName": "hond-strand.jpg",
+        "fileSize": "0,76 MB",
+        "uploading": "Uploaden… {pct}%",
         "skip": "Upload overslaan",
         "next": "Volgende stap"
       },
       "describe": {
         "title": "Beschrijf je<br></br><accent>ontwerp</accent>",
         "promptLabel": "Je prompt",
-        "prompt": "Maak van mijn hond een superheldensticker met een rode cape, dikke lijnen en warme kleuren",
+        "prompt": "Mijn hond als stripheld, met rode cape en tennisbal",
         "charCount": "{count} / {max}",
         "preservation": "Behoud",
         "low": "Laag",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Kies je<br></br><accent>product</accent>",
         "description": "Kies waarop je je ontwerp wilt laten printen. Alles is van goede kwaliteit en wordt op bestelling geprint.",
-        "category": "Kleding (3)",
+        "category": "Populair (4)",
         "selected": "Geselecteerd",
         "continue": "Verder naar aanpassen →",
         "names": {
           "kidsTee": "Kinder-T-shirt Heavy Cotton™",
           "hoodie": "Unisex fleece hoodie",
-          "softTee": "Unisex Softstyle T-shirt",
+          "tote": "Draagtas",
           "mug": "Keramische mok (EU)"
         },
         "prices": {
           "kidsTee": "€ 19,99",
           "hoodie": "€ 49,99",
-          "softTee": "€ 24,99",
+          "tote": "€ 20,00",
           "mug": "€ 24,99"
         }
       },
@@ -583,7 +584,8 @@
       "removeBackgroundTooltip": "Verwijdert automatisch de achtergrond van je gegenereerde ontwerp, zodat alleen het hoofdonderwerp overblijft.",
       "removeBackgroundAria": "Achtergrond verwijderen aan- of uitzetten",
       "skipWithUploadedImage": "Doorgaan zonder mijn foto te bewerken",
-      "skipWithCachedImages": "Doorgaan met eerdere foto's"
+      "skipWithCachedImages": "Doorgaan met eerdere foto's",
+      "generateSuccess": "Ontwerp gegenereerd"
     },
     "suggestions": {
       "vibrant": {
@@ -790,11 +792,22 @@
       "savedToHistory": "Opgeslagen in geschiedenis",
       "appliedPrompt": "Gebruikte prompt",
       "useProtocol": "Deze afbeelding gebruiken",
-      "reSynthesize": "Herhalen",
+      "reSynthesize": "Opnieuw beginnen met mijn foto",
       "imageAlt": "Resultaat van het gegenereerde ontwerp",
       "previousCreations": "JE EERDERE CREATIES",
       "selectImage": "Afbeelding {number} selecteren",
-      "galleryImageAlt": "Eerder gegenereerd ontwerp {number}"
+      "galleryImageAlt": "Eerder gegenereerd ontwerp {number}",
+      "refine": {
+        "trigger": "Dit ontwerp verfijnen",
+        "promptLabel": "Wat moet er veranderen?",
+        "promptPlaceholder": "Beschrijf wat je wilt veranderen",
+        "promptAria": "Prompt voor verfijning",
+        "submit": "Mijn ontwerp verfijnen",
+        "coinsLeft": "{count, plural, one {# munt over} other {# munten over}}",
+        "refining": "Je ontwerp wordt verfijnd…",
+        "success": "Ontwerp verfijnd",
+        "error": "We konden je ontwerp niet verfijnen. Je munt is teruggestort; probeer het opnieuw."
+      }
     },
     "productSelection": {
       "protocol": "Stap 05 / Product",
@@ -2060,6 +2073,7 @@
     "PAYPAL_ORDER_NOT_FOUND": "PayPal-bestelling niet gevonden",
     "MOLLIE_PAYMENT_NOT_FOUND": "Mollie-betaling niet gevonden",
     "EMAIL_ALREADY_REGISTERED": "Dit e-mailadres is al geregistreerd",
+    "GENERATION_IN_PROGRESS": "Er wordt al een ontwerp gegenereerd. Wacht tot het klaar is en probeer het daarna opnieuw.",
     "PRINTIFY_TOKEN_MISSING": "Configuratiefout van de printservice",
     "PRINTIFY_SHOP_ID_MISSING": "Configuratiefout van de printshop",
     "STRIPE_SECRET_KEY_MISSING": "Configuratiefout van de betaalservice",
@@ -3055,6 +3069,7 @@
     "policyLink": "Lees het cookiebeleid",
     "accept": "Analyse accepteren",
     "reject": "Alleen essentiële",
-    "settings": "Cookie-instellingen"
+    "settings": "Cookie-instellingen",
+    "details": "Details"
   }
 }

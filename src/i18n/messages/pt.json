@@ -74,15 +74,16 @@
         "description": "Adicione uma imagem para orientar o seu design. É opcional: também pode começar só com uma descrição.",
         "dropTitle": "Carregar imagem (opcional)",
         "dropHint": "Máx. 10 MB, apenas JPG/PNG/GIF",
-        "fileName": "o-meu-cao.jpg",
-        "fileSize": "0,10 MB",
+        "fileName": "cao-praia.jpg",
+        "fileSize": "0,76 MB",
+        "uploading": "A carregar… {pct}%",
         "skip": "Saltar carregamento",
         "next": "Passo seguinte"
       },
       "describe": {
         "title": "Descreva o seu<br></br><accent>design</accent>",
         "promptLabel": "A sua descrição",
-        "prompt": "Transforma o meu cão num autocolante de super-herói com capa vermelha, contornos fortes e cores quentes",
+        "prompt": "O meu cão como super-herói de BD, capa vermelha e bola de ténis",
         "charCount": "{count} / {max}",
         "preservation": "Preservação",
         "low": "Baixa",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Escolha o seu<br></br><accent>produto</accent>",
         "description": "Escolha onde quer imprimir o seu design. Tudo de boa qualidade e impresso a pedido.",
-        "category": "Vestuário (3)",
+        "category": "Populares (4)",
         "selected": "Selecionado",
         "continue": "Continuar para a personalização →",
         "names": {
           "kidsTee": "T-shirt de criança Heavy Cotton™",
           "hoodie": "Hoodie unissexo de felpa",
-          "softTee": "T-shirt unissexo Softstyle",
+          "tote": "Saco tote",
           "mug": "Caneca de cerâmica (UE)"
         },
         "prices": {
           "kidsTee": "19,99 €",
           "hoodie": "49,99 €",
-          "softTee": "24,99 €",
+          "tote": "20,00 €",
           "mug": "24,99 €"
         }
       },
@@ -583,7 +584,8 @@
       "removeBackgroundTooltip": "Remove automaticamente o fundo do design gerado, deixando apenas o motivo principal.",
       "removeBackgroundAria": "Ativar ou desativar a remoção do fundo",
       "skipWithUploadedImage": "Continuar sem editar a minha foto",
-      "skipWithCachedImages": "Continuar com as fotos anteriores"
+      "skipWithCachedImages": "Continuar com as fotos anteriores",
+      "generateSuccess": "Design gerado"
     },
     "suggestions": {
       "vibrant": {
@@ -790,11 +792,22 @@
       "savedToHistory": "Guardado no histórico",
       "appliedPrompt": "Descrição aplicada",
       "useProtocol": "Usar esta imagem",
-      "reSynthesize": "Repetir",
+      "reSynthesize": "Recomeçar com a minha foto",
       "imageAlt": "Resultado do design gerado",
       "previousCreations": "AS SUAS CRIAÇÕES ANTERIORES",
       "selectImage": "Selecionar imagem {number}",
-      "galleryImageAlt": "Design gerado anteriormente {number}"
+      "galleryImageAlt": "Design gerado anteriormente {number}",
+      "refine": {
+        "trigger": "Refinar este design",
+        "promptLabel": "O que deve mudar?",
+        "promptPlaceholder": "Descreva o que quer mudar",
+        "promptAria": "Descrição do refinamento",
+        "submit": "Refinar o meu design",
+        "coinsLeft": "{count, plural, one {# moeda restante} other {# moedas restantes}}",
+        "refining": "A refinar o seu design…",
+        "success": "Design refinado",
+        "error": "Não foi possível refinar o seu design. A sua moeda foi devolvida; tente novamente."
+      }
     },
     "productSelection": {
       "protocol": "Passo 05 / Produto",
@@ -2060,6 +2073,7 @@
     "PAYPAL_ORDER_NOT_FOUND": "Encomenda PayPal não encontrada",
     "MOLLIE_PAYMENT_NOT_FOUND": "Pagamento Mollie não encontrado",
     "EMAIL_ALREADY_REGISTERED": "Este endereço de email já está registado",
+    "GENERATION_IN_PROGRESS": "Já está a ser gerado um design. Aguarde que termine e tente novamente.",
     "PRINTIFY_TOKEN_MISSING": "Erro de configuração do serviço de impressão",
     "PRINTIFY_SHOP_ID_MISSING": "Erro de configuração da loja de impressão",
     "STRIPE_SECRET_KEY_MISSING": "Erro de configuração do serviço de pagamento",
@@ -3055,6 +3069,7 @@
     "policyLink": "Ler a Política de Cookies",
     "accept": "Aceitar análise",
     "reject": "Apenas essenciais",
-    "settings": "Definições de cookies"
+    "settings": "Definições de cookies",
+    "details": "Detalhes"
   }
 }

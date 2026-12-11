@@ -11,6 +11,8 @@ import type { PlacementParams } from "@/lib/printPlacement/types";
 export interface GeneratedResultType {
   imageUrl: string;
   enhancedPrompt: string;
+  /** The uploaded photo standing in for a design (skip); it cannot be refined. */
+  isUploadedOriginal?: boolean;
 }
 
 /** Re-exported so stamp code has one import site for placement values. */
