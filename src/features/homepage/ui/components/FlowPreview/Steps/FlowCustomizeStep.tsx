@@ -15,7 +15,7 @@ import { FlowStepTitle } from "../Mock/FlowStepTitle";
 import { FlowLabel } from "../Mock/FlowLabel";
 import { FlowMockButton } from "../Mock/FlowMockButton";
 import { FlowSliderTrack } from "../Mock/FlowSliderTrack";
-import { FlowArtImage } from "../Mock/FlowArtImage";
+import { FlowPhoto } from "../Mock/FlowPhoto";
 
 interface PropsI {
   printSize: FlowPrintSizeType;
@@ -25,7 +25,8 @@ interface PropsI {
 /**
  * FlowCustomizeStep
  *
- * Step 06: print placement on the tee; the print grows, shrinks back and
+ * Step 06: the design laid on the blank tee photo (multiplied, so the white
+ * drops out and the cotton shows through); the print grows, shrinks back and
  * rotates while color and size stay on White / M.
  */
 export function FlowCustomizeStep({ printSize, rotationIndex }: PropsI) {
@@ -47,13 +48,14 @@ export function FlowCustomizeStep({ printSize, rotationIndex }: PropsI) {
           </Span>
         </div>
 
-        <div className="relative h-36 w-38 self-center sm:h-49.5 sm:w-52.5">
-          <FlowArtImage art="teePrintArea" className="size-full" />
+        <div className="relative size-38 self-center overflow-hidden rounded-md bg-(--color-stamp-white) sm:size-52.5">
+          <FlowPhoto photo="teeBlank" className="size-full" />
+          <div className="absolute inset-x-[30%] top-[26%] bottom-[22%] border border-dashed border-(--color-stamp-gold)" />
           <div
-            className="absolute left-1/2 top-[26%] w-3/10 -translate-x-1/2 transition-transform duration-500"
+            className="absolute left-1/2 top-[26%] w-2/5 -translate-x-1/2 mix-blend-multiply transition-transform duration-500"
             style={{ transform: printTransform }}
           >
-            <FlowArtImage art="pup" className="w-full" />
+            <FlowPhoto photo="dogPrint" className="w-full" />
           </div>
         </div>
 

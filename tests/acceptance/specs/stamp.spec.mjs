@@ -13,6 +13,9 @@ const generationForm = request => new Request(request.url(), {
   method: 'POST', headers: request.headers(), body: request.postDataBuffer(),
 }).formData();
 const referenceImage = () => ({ name: 'fox.png', mimeType: 'image/png', buffer: readFileSync(IMAGE) });
+// The [acceptance:slow] mock waits 5 s, and the CI dev server can stall on a
+// compile while it runs, so the 15 s action timeout is too tight.
+const SLOW_GENERATION_TIMEOUT = 60_000;
 
 test('FLOW-01 UP-02 upload is optional and canceling picker changes nothing', async ({ page, suppliedUser }) => {
   await enterUpload(page);
@@ -109,7 +112,7 @@ test('GEN-09 zero coins rejects direct generation', async ({ page, account }) =>
 });
 test('GEN-10 a running generation returns a conflict even after spending the last coin', async ({ page, account }) => {
   await account.coins(1);
-  const running = page.request.post('/api/generate-image', { multipart: { prompt: '[acceptance:slow] A fox', image: referenceImage() } });
+  const running = page.request.post('/api/generate-image', { multipart: { prompt: '[acceptance:slow] A fox', image: referenceImage() }, timeout: SLOW_GENERATION_TIMEOUT });
   await expect.poll(() => balance(account)).toBe(0);
   const second = await page.request.post('/api/generate-image', { multipart: { prompt: 'A second fox', image: referenceImage() } });
   expect((await running).status()).toBe(200);
@@ -127,7 +130,7 @@ test('GEN-15 a running generation blocks refinement without charging an extra co
   await expect(submit).toBeEnabled();
 
   const before = await balance(account);
-  const running = page.request.post('/api/generate-image', { multipart: { prompt: '[acceptance:slow] A second fox', image: referenceImage() } });
+  const running = page.request.post('/api/generate-image', { multipart: { prompt: '[acceptance:slow] A second fox', image: referenceImage() }, timeout: SLOW_GENERATION_TIMEOUT });
   await expect.poll(() => balance(account)).toBe(before - 1);
   const response = page.waitForResponse(r => generationRequest(r.request()));
   await submit.click();

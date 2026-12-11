@@ -8,6 +8,7 @@ import { FlowStepTitle } from "../Mock/FlowStepTitle";
 import { FlowLabel } from "../Mock/FlowLabel";
 import { FlowMockButton } from "../Mock/FlowMockButton";
 import { FlowSliderTrack } from "../Mock/FlowSliderTrack";
+import { FlowPhoto } from "../Mock/FlowPhoto";
 
 interface PropsI {
   prompt: string;
@@ -18,7 +19,8 @@ interface PropsI {
 /**
  * FlowDescribeStep
  *
- * Step 02: the prompt types itself out, then "Stamp it!" lights up.
+ * Step 02: with the uploaded photo attached as reference, the prompt types
+ * itself out, then "Stamp it!" lights up.
  */
 export function FlowDescribeStep({ prompt, typedCount, isPromptComplete }: PropsI) {
   const t = useTranslations("home.flowPreview.describe");
@@ -28,9 +30,12 @@ export function FlowDescribeStep({ prompt, typedCount, isPromptComplete }: Props
       <FlowStepTitle messageKey="describe.title" />
 
       <FlowLabel>{t("promptLabel")}</FlowLabel>
-      <div className="h-20 rounded-md border-2 border-(--color-stamp-chocolate)/20 bg-(--color-stamp-cream) px-3 py-2.5 text-sm leading-normal text-(--color-stamp-chocolate)">
-        {prompt.slice(0, typedCount)}
-        <Span unstyled className="animate-flow-blink ml-px inline-block h-4 w-0.5 -mb-0.5 bg-(--color-stamp-chocolate)" />
+      <div className="flex h-24 gap-3 rounded-md border-2 border-(--color-stamp-chocolate)/20 bg-(--color-stamp-cream) p-2.5">
+        <FlowPhoto photo="dogPhoto" className="h-full w-auto shrink-0 rounded-sm" />
+        <div className="min-w-0 flex-1 text-sm leading-normal text-(--color-stamp-chocolate)">
+          {prompt.slice(0, typedCount)}
+          <Span unstyled className="animate-flow-blink ml-px inline-block h-4 w-0.5 -mb-0.5 bg-(--color-stamp-chocolate)" />
+        </div>
       </div>
       <Span unstyled className="self-end text-2xs text-(--color-stamp-taupe)">
         {t("charCount", { count: typedCount, max: FLOW_PROMPT_MAX_CHARS })}

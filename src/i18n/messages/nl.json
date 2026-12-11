@@ -74,15 +74,16 @@
         "description": "Voeg een afbeelding toe als basis voor je ontwerp. Dat is optioneel: je kunt ook alleen met een tekstprompt beginnen.",
         "dropTitle": "Afbeelding uploaden (optioneel)",
         "dropHint": "Max. 10 MB, alleen JPG/PNG/GIF",
-        "fileName": "mijn-hond.jpg",
-        "fileSize": "0,10 MB",
+        "fileName": "hond-strand.jpg",
+        "fileSize": "0,76 MB",
+        "uploading": "Uploaden… {pct}%",
         "skip": "Upload overslaan",
         "next": "Volgende stap"
       },
       "describe": {
         "title": "Beschrijf je<br></br><accent>ontwerp</accent>",
         "promptLabel": "Je prompt",
-        "prompt": "Maak van mijn hond een superheldensticker met een rode cape, dikke lijnen en warme kleuren",
+        "prompt": "Mijn hond als stripheld, met rode cape en tennisbal",
         "charCount": "{count} / {max}",
         "preservation": "Behoud",
         "low": "Laag",
@@ -104,19 +105,19 @@
       "product": {
         "title": "Kies je<br></br><accent>product</accent>",
         "description": "Kies waarop je je ontwerp wilt laten printen. Alles is van goede kwaliteit en wordt op bestelling geprint.",
-        "category": "Kleding (3)",
+        "category": "Populair (4)",
         "selected": "Geselecteerd",
         "continue": "Verder naar aanpassen →",
         "names": {
           "kidsTee": "Kinder-T-shirt Heavy Cotton™",
           "hoodie": "Unisex fleece hoodie",
-          "softTee": "Unisex Softstyle T-shirt",
+          "tote": "Draagtas",
           "mug": "Keramische mok (EU)"
         },
         "prices": {
           "kidsTee": "€ 19,99",
           "hoodie": "€ 49,99",
-          "softTee": "€ 24,99",
+          "tote": "€ 20,00",
           "mug": "€ 24,99"
         }
       },
