@@ -23,7 +23,8 @@ function HeroSectionComponent({ onBegin }: PropsI) {
       id="hero"
       className="h-full overflow-y-auto grid grid-cols-1 content-start lg:grid-cols-2 lg:content-stretch"
     >
-      <div className="relative h-80 lg:hidden">
+      {/* On short phones the strip gives up height so the call to action (about 25rem of copy below it) stays in the first screen */}
+      <div className="relative h-80 max-h-[calc(100svh-var(--header-height)-25rem)] min-h-24 lg:hidden">
         <StampScan />
       </div>
       <div aria-hidden="true" className="hidden lg:block" />

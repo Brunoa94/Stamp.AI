@@ -40,7 +40,7 @@ function NavigationSidebarComponent() {
           {t("nav.eyebrow")}
         </Span>
         <Heading
-          as="h4"
+          as="h2"
           variant="question"
           className={stampSidebarTextVariants({ onPhoto })}
         >
