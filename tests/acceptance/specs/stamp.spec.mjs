@@ -23,6 +23,15 @@ test('FLOW-01 UP-02 upload is optional and canceling picker changes nothing', as
   await page.getByLabel('File upload input').setInputFiles([]);
   await expect(page.getByAltText('Uploaded reference preview')).toHaveCount(0);
 });
+test('FLOW-04 Stamp it! in the header starts the flow over from inside the studio', async ({ page, account }) => {
+  expect((await generate(page)).status()).toBe(200);
+  await expect(page.getByAltText('Generated design result')).toBeVisible();
+  await page.getByRole('link', { name: /start stamping process/i }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(/\/stamp$/);
+  await expect(page.locator('[aria-current="step"]')).toHaveText(/entry/i);
+  await enterUpload(page, { reload: false });
+  await expect(page.getByAltText('Uploaded reference preview')).toHaveCount(0);
+});
 test('UP-01 UP-03 upload/remove/reselect the same image', async ({ page, suppliedUser }) => {
   await upload(page);
   await expect(page.getByRole('button', { name: /^next step$/i }).filter({ visible: true })).toBeEnabled();

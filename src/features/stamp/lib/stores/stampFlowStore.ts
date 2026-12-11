@@ -88,6 +88,7 @@ const isValidGeneratedResult = (
 export const useStampFlowStore = create<StampFlowStateType>((set) => ({
   // Initial state
   ...initialState,
+  flowRunId: 0,
 
   // Step navigation with validation
   setCurrentStep: (step) => {
@@ -320,6 +321,17 @@ export const useStampFlowStore = create<StampFlowStateType>((set) => ({
         error,
       });
     }
+  },
+
+  restart: () => {
+    const previousStep = useStampFlowStore.getState().currentStep;
+    if (previousStep !== 0) {
+      AnalyticsService.track(
+        "step_change",
+        mapStepChangeEvent({ fromStep: previousStep, toStep: 0 }),
+      );
+    }
+    set((state) => ({ ...initialState, flowRunId: state.flowRunId + 1 }));
   },
 
   // Reset for creating another product with same image

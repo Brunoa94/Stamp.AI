@@ -64,7 +64,7 @@ interface CreateProductParamsType {
 
 export function useStampProductCreation() {
   const t = useTranslations("stamp.errors.productCreation");
-  const { nextStep, goToStep } = useStampNavigation();
+  const { nextStep, advanceFrom, goToStep } = useStampNavigation();
   const { handleError } = useErrorHandler();
 
   const { selectedImageUrl, enhancedPrompt } = useStampSelectedImage();
@@ -336,9 +336,10 @@ export function useStampProductCreation() {
         mockupImages: created.mockupImages,
       });
 
-      // Advance to final review after showing production animation
+      // Advance from production (step 7) to final review after showing the
+      // animation, unless the user restarted or left meanwhile
       setTimeout(() => {
-        nextStep();
+        advanceFrom(7);
       }, 1500);
 
       return product;

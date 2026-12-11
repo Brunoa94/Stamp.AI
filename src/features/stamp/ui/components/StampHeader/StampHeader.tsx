@@ -9,6 +9,7 @@ import { Button } from "@/features/ui/button";
 import { Span } from "@/features/ui/span";
 import { useUser, useLogout } from "@/shared/queries/authQueries";
 import { isRegisteredUser } from "@/shared/helpers/authIdentity";
+import { useStampFlowRun } from "@/features/stamp/lib/hooks/useStampSelectors";
 import { staticAssetUrl } from "@/shared/helpers/staticAssetUrl";
 import { LayoutGrid, Menu, ShoppingCart, X } from "lucide-react";
 import { LanguageSwitcher } from "@/shared/ui/LanguageSwitcher";
@@ -43,12 +44,15 @@ export function StampHeader() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Any navigation closes the drawer, including links in the header row
-  // above it (logo, prompt bar, bag). Adjusted during render rather than in
-  // an effect, so the closed drawer never paints over the new page.
+  // above it (logo, prompt bar, bag), and so does restarting the studio from
+  // the prompt bar, which keeps the path. Adjusted during render rather than
+  // in an effect, so the closed drawer never paints over the new page.
   const pathname = usePathname();
-  const [menuPathname, setMenuPathname] = useState(pathname);
-  if (menuPathname !== pathname) {
-    setMenuPathname(pathname);
+  const { flowRunId } = useStampFlowRun();
+  const location = `${pathname}#${flowRunId}`;
+  const [menuLocation, setMenuLocation] = useState(location);
+  if (menuLocation !== location) {
+    setMenuLocation(location);
     setMobileMenuOpen(false);
   }
 
