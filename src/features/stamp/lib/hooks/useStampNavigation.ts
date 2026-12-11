@@ -82,6 +82,15 @@ export function useStampNavigation() {
     }
   }, []);
 
+  // advanceFrom leaves a loading step once its work finishes, but only if the
+  // flow is still there: a delayed advance must not move a flow the user has
+  // since restarted or left.
+  const advanceFrom = useCallback((loadingStep: number) => {
+    const { currentStep: current, setCurrentStep } = useStampFlowStore
+      .getState();
+    if (current === loadingStep) setCurrentStep(loadingStep + 1);
+  }, []);
+
   // prevStep always goes back - no restrictions on going backward
   const prevStep = useCallback(() => {
     const current = useStampFlowStore.getState().currentStep;
@@ -105,7 +114,14 @@ export function useStampNavigation() {
     }
   }, []);
 
-  return { currentStep, goToStep, nextStep, prevStep, prevStepSkipLoading };
+  return {
+    currentStep,
+    goToStep,
+    nextStep,
+    advanceFrom,
+    prevStep,
+    prevStepSkipLoading,
+  };
 }
 
 /**

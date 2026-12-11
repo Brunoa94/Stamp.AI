@@ -98,11 +98,12 @@ test.describe("Tote Bag Preview Configuration", () => {
       height: el.style.height,
     }));
 
-    // Expected tote print area: left: 22%, top: 32%, width: 56%, height: 52%
-    expect(printAreaStyle.left).toBe("22%");
-    expect(printAreaStyle.top).toBe("32%");
-    expect(printAreaStyle.width).toBe("56%");
-    expect(printAreaStyle.height).toBe("52%");
+    // The tote's square front face, measured from a real Printify mockup
+    // (printAreaConfig.ts): left 20%, top 45.8%, width 60%, height 50%
+    expect(printAreaStyle.left).toBe("20%");
+    expect(printAreaStyle.top).toBe("45.8%");
+    expect(printAreaStyle.width).toBe("60%");
+    expect(printAreaStyle.height).toBe("50%");
 
     // Take screenshot for visual verification
     await page.screenshot({ path: "test-results/tote-bag-preview-final.png" });

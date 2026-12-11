@@ -109,17 +109,18 @@ export const SILHOUETTE_CONFIGS: Record<string, SilhouetteConfig> = {
     viewBox: "0 0 100 120",
     paths: [
       {
-        d: "M30 25 C30 8, 70 8, 70 25",
+        d: "M32 55 C32 -10, 68 -10, 68 55",
         fill: false,
         strokeWidth: 2.5,
       },
     ],
     rects: [
       {
-        x: 15,
-        y: 25,
-        width: 70,
-        height: 85,
+        // Square front face, as on the real tote mockup
+        x: 20,
+        y: 55,
+        width: 60,
+        height: 60,
         fill: true,
         strokeWidth: 1.5,
       },
@@ -154,18 +155,18 @@ export const SILHOUETTE_CONFIGS: Record<string, SilhouetteConfig> = {
     viewBox: "0 0 100 120",
     rects: [
       {
-        x: 10,
-        y: 15,
-        width: 80,
-        height: 90,
+        x: 14,
+        y: 14,
+        width: 72,
+        height: 92,
         fill: true,
         strokeWidth: 1.5,
       },
       {
-        x: 14,
-        y: 19,
-        width: 72,
-        height: 82,
+        x: 18,
+        y: 18,
+        width: 64,
+        height: 84,
         fill: false,
         strokeWidth: 0.5,
         strokeDasharray: "2,2",
@@ -176,18 +177,18 @@ export const SILHOUETTE_CONFIGS: Record<string, SilhouetteConfig> = {
     viewBox: "0 0 120 100",
     rects: [
       {
-        x: 10,
-        y: 10,
-        width: 100,
-        height: 80,
+        x: 8,
+        y: 11,
+        width: 104,
+        height: 78,
         fill: true,
         strokeWidth: 1.5,
       },
       {
-        x: 14,
-        y: 14,
-        width: 92,
-        height: 72,
+        x: 12,
+        y: 15,
+        width: 96,
+        height: 70,
         fill: false,
         strokeWidth: 0.5,
         strokeDasharray: "2,2",
@@ -222,37 +223,38 @@ export const SILHOUETTE_CONFIGS: Record<string, SilhouetteConfig> = {
       {
         x: 22,
         y: 10,
-        width: 60,
-        height: 100,
+        width: 62,
+        height: 99,
         fill: true,
         strokeWidth: 1.5,
       },
     ],
     lines: [
       // Spiral binding on the left edge
-      { x1: 27, y1: 10, x2: 27, y2: 110, strokeWidth: 0.75 },
+      { x1: 26, y1: 10, x2: 26, y2: 109, strokeWidth: 0.75 },
     ],
   },
   socks: {
     viewBox: "0 0 100 120",
     paths: [
       {
-        d: "M20 10 L20 70 Q20 85, 30 90 L45 95 Q55 95, 55 85 L55 80 Q55 70, 45 65 L35 60 L35 10 Z",
+        // Left and right sock laid flat, cuff up, as on the real mockup
+        d: "M14 18 L42 18 L42 94 Q42 102, 34 102 L22 102 Q14 102, 14 94 Z",
         fill: true,
         strokeWidth: 1.5,
         strokeLinejoin: "round",
       },
       {
-        d: "M65 10 L65 70 Q65 85, 75 90 L90 95 Q100 95, 100 85 L100 80 Q100 70, 90 65 L80 60 L80 10 Z",
+        d: "M58 18 L86 18 L86 94 Q86 102, 78 102 L66 102 Q58 102, 58 94 Z",
         fill: true,
         strokeWidth: 1.5,
         strokeLinejoin: "round",
-        transform: "translate(-15, 0)",
       },
     ],
     lines: [
-      { x1: 20, y1: 20, x2: 35, y2: 20, strokeWidth: 0.75 },
-      { x1: 50, y1: 20, x2: 65, y2: 20, strokeWidth: 0.75 },
+      // Cuff bands
+      { x1: 14, y1: 26, x2: 42, y2: 26, strokeWidth: 0.75 },
+      { x1: 58, y1: 26, x2: 86, y2: 26, strokeWidth: 0.75 },
     ],
   },
   pillow: {
@@ -260,32 +262,32 @@ export const SILHOUETTE_CONFIGS: Record<string, SilhouetteConfig> = {
     paths: [
       {
         // Square pillow with rounded corners and puffy edges
-        d: "M15 15 Q10 15, 10 20 L10 80 Q10 85, 15 85 L85 85 Q90 85, 90 80 L90 20 Q90 15, 85 15 Z",
+        d: "M17 12 Q12 12, 12 17 L12 83 Q12 88, 17 88 L83 88 Q88 88, 88 83 L88 17 Q88 12, 83 12 Z",
         fill: true,
         strokeWidth: 1.5,
         strokeLinejoin: "round",
       },
       {
         // Top puffy edge curve
-        d: "M15 15 Q50 8, 85 15",
+        d: "M17 12 Q50 6, 83 12",
         fill: false,
         strokeWidth: 1,
       },
       {
         // Bottom puffy edge curve
-        d: "M15 85 Q50 92, 85 85",
+        d: "M17 88 Q50 94, 83 88",
         fill: false,
         strokeWidth: 1,
       },
       {
         // Left puffy edge curve
-        d: "M10 20 Q4 50, 10 80",
+        d: "M12 17 Q7 50, 12 83",
         fill: false,
         strokeWidth: 1,
       },
       {
         // Right puffy edge curve
-        d: "M90 20 Q96 50, 90 80",
+        d: "M88 17 Q93 50, 88 83",
         fill: false,
         strokeWidth: 1,
       },

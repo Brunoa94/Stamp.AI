@@ -18,7 +18,6 @@ interface CreateProductParams {
   fabricColor: string;
   size: string;
   printPositions?: { position: string; placement: PlacementParamsType }[];
-  scale?: number;
 }
 
 interface UseCustomizationHandlersParams {
@@ -74,16 +73,11 @@ export function useCustomizationHandlers({
     const printPositions = buildPrintPositionsPayload(
       useStampFlowStore.getState().printPositionConfigs,
     );
-    // Get the primary position's scale for idempotency key
-    const primaryScale = printPositions.length > 0
-      ? printPositions[0].placement.scale
-      : undefined;
     await createProduct({
       blueprintId,
       printProviderId,
       fabricColor: selectedColor || "",
       size: effectiveSelectedSize,
-      scale: primaryScale,
       ...(printPositions.length > 0 ? { printPositions } : {}),
     });
   }, [
