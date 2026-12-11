@@ -7,6 +7,7 @@ import type { SafeZone } from "@/lib/printPlacement/types";
 import type { PlacementParamsType } from "../../../lib/types/stampFlowTypes";
 import type { CategoryType, OrientationType } from "../../../lib/config/silhouetteConfig";
 import { getAreaRect, SCALE_MULTIPLIERS } from "../../../lib/config/printAreaConfig";
+import { useStampProductSelection } from "../../../lib/hooks/useStampSelectors";
 import { ProductSilhouette } from "./ProductSilhouette";
 import { DesignOverlay } from "./DesignOverlay";
 
@@ -38,7 +39,16 @@ export function PlacementPreview({
   orientation,
 }: PropsI) {
   const t = useTranslations("stamp.adjust");
-  const area = getAreaRect(productCategory, position);
+  const { blueprintId } = useStampProductSelection();
+
+  // Only canvas/poster frames follow the orientation; everything else is portrait
+  const isCanvasOrPoster = productCategory === "canvas" || productCategory === "poster";
+  const frameOrientation = isCanvasOrPoster ? orientation : undefined;
+
+  const area = getAreaRect(productCategory, position, {
+    blueprintId,
+    orientation: frameOrientation,
+  });
 
   // Apply scale multiplier for categories where preview differs from print
   const scaleMultiplier = SCALE_MULTIPLIERS[productCategory] ?? 1;
@@ -46,10 +56,6 @@ export function PlacementPreview({
     ...placement,
     scale: placement.scale * scaleMultiplier,
   };
-
-  // Only canvas/poster frames follow the orientation; everything else is portrait
-  const isCanvasOrPoster = productCategory === "canvas" || productCategory === "poster";
-  const frameOrientation = isCanvasOrPoster ? orientation : undefined;
 
   return (
     <div
