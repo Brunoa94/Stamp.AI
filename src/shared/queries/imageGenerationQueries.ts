@@ -26,6 +26,9 @@ export function useImageGeneration(options: UseImageGenerationOptionsI = {}) {
       // No need to manually pass the signal
       return await ImageGenerationService.generateImage(data);
     },
+    // Every request spends a coin: a retry after a refunded failure would
+    // charge again and run a second generation the user never sees.
+    retry: false,
     onSuccess: (data) => {
       if (successMessage) {
         handleSuccess(successMessage);
