@@ -4,6 +4,7 @@ import { createServiceClient } from "@/lib/supabase/service";
 import { captureError } from "@/lib/observability/errorCapture";
 import { OpenAIImageService } from "@/shared/services/openaiImageService";
 import { withTimeout } from "@/lib/promiseUtils";
+import { GENERATION_DEADLINE_MS } from "@/shared/constants/imageGeneration";
 import { isRegisteredUser } from "@/shared/helpers/authIdentity";
 import {
   detectImageMimeType,
@@ -12,10 +13,8 @@ import {
 
 export const runtime = "nodejs";
 // Uploading the reference photo and generating on Replicate can take over a minute.
+// Must stay a literal (Next reads it statically) and above the client timeout.
 export const maxDuration = 120;
-
-/** Generation is abandoned (and the coin refunded) after this long. */
-const GENERATION_DEADLINE_MS = 100_000;
 
 class GenerationTimeoutError extends Error {
   constructor() {

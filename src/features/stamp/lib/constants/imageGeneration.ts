@@ -4,12 +4,14 @@
  * Configuration for the Stamp AI image generation flow (Step 3).
  */
 
+import { GENERATION_DEADLINE_MS } from "@/shared/constants/imageGeneration";
+
 /**
- * Hard timeout for a single AI generation request. Must stay above the
- * route's 100 s generation deadline (or a finished, charged design shows as a
- * timeout) and under its 120 s maxDuration.
+ * Hard timeout for a single AI generation request. Above the route's
+ * generation deadline (or a finished, charged design shows as a timeout), so
+ * the client normally gets the route's 504; under its 120 s maxDuration.
  */
-export const IMAGE_GENERATION_TIMEOUT_MS = 110_000; // 110 seconds
+export const IMAGE_GENERATION_TIMEOUT_MS = GENERATION_DEADLINE_MS + 10_000; // 110 seconds
 
 /**
  * Art-style selection was removed from the UI; the generation API still
