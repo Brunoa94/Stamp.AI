@@ -20,6 +20,13 @@ import {
 } from "../helpers/stampLogger";
 import { withTimeout } from "@/lib/promiseUtils";
 import { getProductConfig } from "@/lib/printPlacement/config";
+import { useStampFlowStore } from "../stores/stampFlowStore";
+import { STAMP_TOTAL_STEPS } from "../constants/stampSteps";
+import {
+  createdProductCacheKey,
+  readCreatedProduct,
+  saveCreatedProduct,
+} from "../helpers/createdProductCache";
 import type {
   MockupImageType,
   PlacementParamsType,
@@ -53,8 +60,6 @@ interface CreateProductParamsType {
   size: string;
   /** User-selected print positions with placements (Step 6 adjustment). */
   printPositions?: { position: string; placement: PlacementParamsType }[];
-  /** Scale value for idempotency key (to allow different scales for same product) */
-  scale?: number;
 }
 
 export function useStampProductCreation() {
@@ -84,7 +89,6 @@ export function useStampProductCreation() {
     fabricColor,
     size,
     printPositions,
-    scale,
   }: CreateProductParamsType) => {
     // Idempotency check: Prevent duplicate operations
     if (isCreatingRef.current) {
@@ -96,20 +100,30 @@ export function useStampProductCreation() {
           printProviderId,
           fabricColor,
           size,
-          scale,
         },
       });
       return;
     }
 
-    // Check sessionStorage for completed operations
-    // Include scale in the key to allow different scales for same product
-    const scaleKey = scale !== undefined ? `_scale${scale.toFixed(2)}` : "";
-    const operationKey =
-      `stamp_product_${blueprintId}_${printProviderId}_${fabricColor}_${size}${scaleKey}`;
-    const completedKey = `${operationKey}_completed`;
+    // Validate required data
+    if (!selectedImageUrl) {
+      handleError(new UserFacingError(t("noDesign")));
+      goToStep(2);
+      return;
+    }
 
-    if (sessionStorage.getItem(completedKey) === "true") {
+    // This tab already created a product from this exact design and set of
+    // options: reopen it on review instead of creating a duplicate.
+    const cacheKey = createdProductCacheKey({
+      blueprintId,
+      printProviderId,
+      fabricColor,
+      size,
+      imageUrl: selectedImageUrl,
+      printPositions,
+    });
+    const existingProduct = readCreatedProduct(cacheKey);
+    if (existingProduct) {
       logStampInfo({
         scope: "useStampProductCreation",
         event: "product_creation_already_completed",
@@ -118,17 +132,17 @@ export function useStampProductCreation() {
           printProviderId,
           fabricColor,
           size,
+          createdProductId: existingProduct.productId,
         },
       });
+      setCreatedProductId(existingProduct.productId);
+      setCreatedVariantId(existingProduct.variantId);
+      setMockupImages(existingProduct.mockupImages);
+      setMockupImageUrl(existingProduct.mockupImageUrl);
       toast.info(t("alreadyCreated"));
-      nextStep();
-      return;
-    }
-
-    // Validate required data
-    if (!selectedImageUrl) {
-      handleError(new UserFacingError(t("noDesign")));
-      goToStep(2);
+      // Straight to final review: the production step only advances when a
+      // creation request is in flight.
+      useStampFlowStore.getState().setCurrentStep(STAMP_TOTAL_STEPS);
       return;
     }
 
@@ -220,9 +234,6 @@ export function useStampProductCreation() {
 
       clearInterval(progressInterval);
       setProductionProgress(100);
-
-      // Mark operation as completed for idempotency
-      sessionStorage.setItem(completedKey, "true");
 
       // Store product data
       setCreatedProductId(product.id);
@@ -316,6 +327,14 @@ export function useStampProductCreation() {
         // Set the primary mockup URL (first image in reordered array)
         setMockupImageUrl(reorderedImages[0].src);
       }
+
+      const created = useStampFlowStore.getState();
+      saveCreatedProduct(cacheKey, {
+        productId: product.id,
+        variantId: created.createdVariantId,
+        mockupImageUrl: created.mockupImageUrl,
+        mockupImages: created.mockupImages,
+      });
 
       // Advance to final review after showing production animation
       setTimeout(() => {
