@@ -2,7 +2,8 @@
  * CheckoutPaymentMethods
  *
  * Payment-method radio group: one rounded-xl option card per method with a
- * radio mark, its name and the full-colour logos of the brands it accepts.
+ * radio mark, its name and the full-colour logos of the brands it accepts
+ * (the logos drop under the name when the card is too narrow for both).
  * The selected card gets a chocolate border on cream. Selection state lives
  * in the checkout form context.
  */
@@ -66,19 +67,22 @@ export function CheckoutPaymentMethods({
             >
               {isSelected && <Span unstyled className="h-2.5 w-2.5 rounded-full bg-(--color-stamp-gold)" />}
             </Span>
-            <Span unstyled className="flex min-w-0 flex-1 flex-col gap-0.5">
-              <Span variant="value" className="text-(--color-stamp-chocolate)">
-                {tMethods(`${method.id}.label`)}
+            {/* Text and logos wrap onto two lines when the card is too narrow for both */}
+            <Span unstyled className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+              <Span unstyled className="flex min-w-0 grow basis-40 flex-col gap-0.5">
+                <Span variant="value" className="text-(--color-stamp-chocolate)">
+                  {tMethods(`${method.id}.label`)}
+                </Span>
+                <Span variant="micro" className="text-(--color-stamp-taupe)">
+                  {tMethods(`${method.id}.description`)}
+                </Span>
               </Span>
-              <Span variant="micro" className="text-(--color-stamp-taupe)">
-                {tMethods(`${method.id}.description`)}
+              {/* The description already names the brands for screen readers */}
+              <Span unstyled aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
+                {PAYMENT_METHOD_LOGOS[method.id].map((logoId) => (
+                  <PaymentLogo key={logoId} id={logoId} />
+                ))}
               </Span>
-            </Span>
-            {/* The description already names the brands for screen readers */}
-            <Span unstyled aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
-              {PAYMENT_METHOD_LOGOS[method.id].map((logoId) => (
-                <PaymentLogo key={logoId} id={logoId} />
-              ))}
             </Span>
           </Button>
         );
