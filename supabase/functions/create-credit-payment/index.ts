@@ -8,18 +8,15 @@ import {
   createStripeClient,
   resolveRequestedStripeMode,
 } from "../_shared/stripeConfig.ts"
+import { assertCreditPurchaseEnabled } from "../_shared/creditPurchasePolicy.ts"
+import { CREDIT_CURRENCY, creditPriceCents } from "../_shared/creditPricing.ts"
 import "../_shared/sentry.ts";
 
 // Credit-specific error codes
 const CreditErrors = {
   CREDITS_REQUIRED: () => new FunctionError(400, 'CREDITS_REQUIRED', 'credits amount is required'),
-  INVALID_CREDITS: () => new FunctionError(400, 'INVALID_CREDITS', 'credits must be at least 10'),
   AMOUNT_MISMATCH: () => new FunctionError(400, 'AMOUNT_MISMATCH', 'amount does not match credits price'),
 }
-
-// Server-side price per credit (in cents). The charge is derived from this and
-// the requested credit count — never trusted from a separate client `amount`.
-const CREDIT_PRICE_CENTS = Number(Deno.env.get('CREDIT_PRICE_CENTS') || '10')
 
 interface CreateCreditPaymentRequest {
   amount: number
@@ -83,17 +80,6 @@ async function verifyAuth(authHeader: string | null): Promise<{ userId: string; 
   }
 }
 
-/**
- * Validate credits amount
- */
-function validateCredits(credits?: number): number {
-  if (!credits) throw CreditErrors.CREDITS_REQUIRED()
-  if (!Number.isSafeInteger(credits) || credits < 10) {
-    throw CreditErrors.INVALID_CREDITS()
-  }
-  return credits
-}
-
 serve(async (req) => {
   const corsHeaders = corsHeadersFor(req)
   // Handle CORS preflight requests
@@ -111,10 +97,13 @@ serve(async (req) => {
 
     console.log('Authenticated user for credit purchase:', userId)
 
+    // Rejected before any payment intent exists, so nothing is charged.
+    assertCreditPurchaseEnabled()
+
     const {
       amount,
       credits,
-      currency = 'usd',
+      currency = CREDIT_CURRENCY,
       test_mode = false,
     }: CreateCreditPaymentRequest = await req.json()
 
@@ -122,30 +111,23 @@ serve(async (req) => {
     // fails before any pricing work is done.
     const stripeMode = resolveRequestedStripeMode(test_mode)
     const stripe = createStripeClient(stripeMode, '2023-10-16')
-    const validCredits = validateCredits(credits)
+    if (!credits) throw CreditErrors.CREDITS_REQUIRED()
 
     // Derive the charge amount server-side from the credit count. Never trust
-    // a client-supplied `amount` (that would let a user pay $0.10 for any
+    // a client-supplied `amount` (that would let a user pay €0.10 for any
     // number of credits). If the client sent an amount, it must match.
-    if (!Number.isSafeInteger(CREDIT_PRICE_CENTS) || CREDIT_PRICE_CENTS <= 0) {
-      throw new Error('Invalid credit price configuration')
-    }
-    if (typeof currency !== 'string' || currency.toLowerCase() !== 'usd' || userId === 'service-role') {
+    if (typeof currency !== 'string' || currency.toLowerCase() !== CREDIT_CURRENCY || userId === 'service-role') {
       throw ErrorCodes.INVALID_REQUEST_BODY()
     }
-    const amountCents = validCredits * CREDIT_PRICE_CENTS
-    if (!Number.isSafeInteger(amountCents) || amountCents > 99999999) {
-      throw CreditErrors.INVALID_CREDITS()
-    }
-    const validAmount = amountCents / 100
+    const amountCents = creditPriceCents(credits)
     if (typeof amount === 'number' && Math.round(amount * 100) !== amountCents) {
       throw CreditErrors.AMOUNT_MISMATCH()
     }
 
     // Build payment intent options for credit purchase
     const paymentIntentOptions: Stripe.PaymentIntentCreateParams = {
-      amount: Math.round(validAmount * 100), // Convert to cents
-      currency: currency,
+      amount: amountCents,
+      currency: CREDIT_CURRENCY,
       automatic_payment_methods: {
         enabled: true,
       },
@@ -153,8 +135,8 @@ serve(async (req) => {
         type: 'credit_purchase',
         user_id: userId,
         user_email: userEmail,
-        credits: validCredits.toString(),
-        amount_usd: validAmount.toString(),
+        credits: credits.toString(),
+        amount_cents: amountCents.toString(),
         [STRIPE_MODE_METADATA_KEY]: stripeMode,
       },
     }

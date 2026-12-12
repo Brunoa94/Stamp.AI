@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import {
-  CREDIT_PACKAGES,
-  PRICE_PER_CREDIT,
   MIN_CUSTOM_CREDITS,
   DEFAULT_SELECTED_PACKAGE,
 } from "@/shared/constants/credits";
+import { creditPrice } from "@/shared/helpers/creditPrice";
 
 export type BuyCreditsStep = "select" | "payment";
 
@@ -24,9 +23,7 @@ export function useBuyCredits() {
     ? customCreditsValue
     : (selectedPackage ?? 0);
 
-  const finalPrice = isCustomSelected
-    ? customCreditsValue * PRICE_PER_CREDIT
-    : (CREDIT_PACKAGES.find((p) => p.credits === selectedPackage)?.price ?? 0);
+  const finalPrice = creditPrice(finalCredits);
 
   const canProceed = finalCredits >= MIN_CUSTOM_CREDITS && finalPrice > 0;
 

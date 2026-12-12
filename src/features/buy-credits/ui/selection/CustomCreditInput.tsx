@@ -7,7 +7,8 @@ import { Input } from "@/features/ui/input";
 import { Paragraph } from "@/features/ui/paragraph";
 import { Span } from "@/features/ui/span";
 import { cn } from "@/lib/utils";
-import { MIN_CUSTOM_CREDITS, PRICE_PER_CREDIT } from "@/shared/constants/credits";
+import { MIN_CUSTOM_CREDITS } from "@/shared/constants/credits";
+import { creditPrice } from "@/shared/helpers/creditPrice";
 import { creditOptionCardVariants } from "../../lib/variants/creditOptionVariants";
 import { CustomCreditIcon } from "./CustomCreditIcon";
 
@@ -26,7 +27,7 @@ export function CustomCreditInput({
 }: CustomCreditInputProps) {
   const t = useTranslations("buyCredits.selection");
   const numericValue = parseInt(value) || 0;
-  const price = numericValue * PRICE_PER_CREDIT;
+  const price = creditPrice(numericValue);
   const showPrice = isSelected && numericValue >= MIN_CUSTOM_CREDITS;
   const showError = isSelected && numericValue > 0 && numericValue < MIN_CUSTOM_CREDITS;
 
