@@ -2078,6 +2078,7 @@
     "PRINTIFY_SHOP_ID_MISSING": "Erro de configuração da loja de impressão",
     "STRIPE_SECRET_KEY_MISSING": "Erro de configuração do serviço de pagamento",
     "STRIPE_TEST_MODE_DISABLED": "Erro de configuração do serviço de pagamento",
+    "CREDIT_PURCHASE_DISABLED_TEST_MODE": "A compra de créditos está suspensa enquanto a loja está em modo de teste. Não foram adicionados créditos nem foi cobrado qualquer valor.",
     "STRIPE_WEBHOOK_SECRET_MISSING": "Erro de configuração do webhook",
     "SUPABASE_URL_MISSING": "Erro de configuração da base de dados",
     "SUPABASE_SERVICE_ROLE_KEY_MISSING": "Erro de autenticação da base de dados",

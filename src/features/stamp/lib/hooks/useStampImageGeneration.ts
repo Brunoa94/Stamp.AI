@@ -57,7 +57,7 @@ interface GenerateImageParamsType {
 export function useStampImageGeneration() {
   const t = useTranslations("stamp.errors.imageGeneration");
   const tSynthesis = useTranslations("stamp.synthesis");
-  const { nextStep, goToStep } = useStampNavigation();
+  const { nextStep, advanceFrom, goToStep } = useStampNavigation();
   const { handleError } = useErrorHandler();
   const { uploadedImageUrl } = useStampUpload();
   const {
@@ -139,9 +139,10 @@ export function useStampImageGeneration() {
         setEnhancedPrompt,
       });
 
-      // Auto-advance to results after a short delay
+      // Auto-advance from the generation screen (step 3) to results after a
+      // short delay, unless the user restarted or left meanwhile
       setTimeout(() => {
-        nextStep();
+        advanceFrom(3);
       }, 800);
 
       return result;

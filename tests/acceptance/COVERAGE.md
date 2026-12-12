@@ -2,7 +2,7 @@
 
 Generated with `npm run test:acceptance:coverage`. A reference means one or more assertions exist; it does **not** prove every subcase in the scenario is implemented or passing. See [execution status and remaining work](README.md).
 
-129 scenario IDs; 118 referenced by automated specifications.
+131 scenario IDs; 120 referenced by automated specifications.
 
 | Scenario | Specification references |
 | --- | --- |
@@ -25,6 +25,7 @@ Generated with `npm run test:acceptance:coverage`. A reference means one or more
 | FLOW-01 | [stamp.spec.mjs](../../tests/acceptance/specs/stamp.spec.mjs) |
 | FLOW-02 | [recovery-quality.spec.mjs](../../tests/acceptance/specs/recovery-quality.spec.mjs) |
 | FLOW-03 | [recovery-quality.spec.mjs](../../tests/acceptance/specs/recovery-quality.spec.mjs) |
+| FLOW-04 | [stamp.spec.mjs](../../tests/acceptance/specs/stamp.spec.mjs) |
 | UP-01 | [stamp.spec.mjs](../../tests/acceptance/specs/stamp.spec.mjs) |
 | UP-02 | [stamp.spec.mjs](../../tests/acceptance/specs/stamp.spec.mjs) |
 | UP-03 | [stamp.spec.mjs](../../tests/acceptance/specs/stamp.spec.mjs) |
@@ -65,6 +66,7 @@ Generated with `npm run test:acceptance:coverage`. A reference means one or more
 | CREATE-01 | [customization.spec.mjs](../../tests/acceptance/specs/customization.spec.mjs) |
 | CREATE-02 | [customization.spec.mjs](../../tests/acceptance/specs/customization.spec.mjs) |
 | CREATE-03 | [placement-cart-actions.spec.mjs](../../tests/acceptance/specs/placement-cart-actions.spec.mjs) |
+| CREATE-04 | [customization.spec.mjs](../../tests/acceptance/specs/customization.spec.mjs) |
 | BAG-01 | [customization.spec.mjs](../../tests/acceptance/specs/customization.spec.mjs) |
 | BAG-02 | [customization.spec.mjs](../../tests/acceptance/specs/customization.spec.mjs) |
 | BAG-03 | [placement-cart-actions.spec.mjs](../../tests/acceptance/specs/placement-cart-actions.spec.mjs) |

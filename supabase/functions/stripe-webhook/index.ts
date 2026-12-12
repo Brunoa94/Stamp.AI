@@ -13,6 +13,8 @@ import { supabaseRest } from "../_shared/supabase.ts"
 import { corsHeadersFor } from '../_shared/cors.ts'
 import { claimWebhookEvent, releaseWebhookEvent } from '../_shared/webhookEvents.ts'
 import { settlePaidOrder } from '../_shared/paidOrderSettlement.ts'
+import { grantsPurchasedCredits } from '../_shared/creditPurchasePolicy.ts'
+import { CREDIT_CURRENCY, creditPriceCents } from '../_shared/creditPricing.ts'
 import "../_shared/sentry.ts";
 
 /**
@@ -32,16 +34,19 @@ interface StripePaymentIntentI {
   metadata?: Record<string, string>;
 }
 
-// Server-side price per credit (in cents). Must match create-credit-payment.
-const CREDIT_PRICE_CENTS = Number(Deno.env.get('CREDIT_PRICE_CENTS') || '10')
-
 /**
  * Handle credit purchase - update user credits and create transaction record
  */
 async function handleCreditPurchase(paymentIntent: StripePaymentIntentI) {
   const userId = paymentIntent.metadata?.user_id
-  if (!userId || userId === 'service-role' || !Number.isSafeInteger(CREDIT_PRICE_CENTS) || CREDIT_PRICE_CENTS <= 0) {
-    throw new Error('Invalid credit purchase identity or price')
+  if (!userId || userId === 'service-role') {
+    throw new Error('Invalid credit purchase identity')
+  }
+  // The credit count comes from metadata the server set; the amount Stripe
+  // actually collected must be that count's price, in euros.
+  const credits = Number(paymentIntent.metadata?.credits)
+  if (paymentIntent.currency !== CREDIT_CURRENCY || paymentIntent.amount_received !== creditPriceCents(credits)) {
+    throw new Error('Credit purchase amount does not match its price')
   }
   // Claim the payment, increment the balance, and record payment accounting in
   // one transaction. Errors propagate so Stripe retries instead of losing credits.
@@ -49,7 +54,7 @@ async function handleCreditPurchase(paymentIntent: StripePaymentIntentI) {
     p_payment_intent_id: paymentIntent.id,
     p_user_id: userId,
     p_amount_cents: paymentIntent.amount_received,
-    p_credit_price_cents: CREDIT_PRICE_CENTS,
+    p_credits: credits,
     p_currency: paymentIntent.currency,
     p_customer_id: paymentIntent.customer,
     p_payment_method_type: paymentIntent.payment_method_types?.[0] || 'card',
@@ -119,6 +124,11 @@ serve(async (req) => {
         const isCreditPurchase = paymentIntent.metadata?.type === 'credit_purchase'
 
         if (isCreditPurchase) {
+          // Acknowledged without retry: a test card must never buy credits.
+          if (!grantsPurchasedCredits(stripeMode)) {
+            console.warn(`Ignoring test-mode credit purchase ${paymentIntent.id}: no credits added`)
+            break
+          }
           console.log('Processing credit purchase')
           await handleCreditPurchase(paymentIntent)
           break

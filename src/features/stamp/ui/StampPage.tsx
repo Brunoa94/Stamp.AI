@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { useStampReset } from "../lib/hooks/useStampSelectors";
+import {
+  useStampFlowRun,
+  useStampReset,
+} from "../lib/hooks/useStampSelectors";
 import { StampFormProvider } from "../lib/context/StampFormContext";
 import { StampCanvas } from "./StampCanvas";
 
@@ -14,6 +17,7 @@ import { StampCanvas } from "./StampCanvas";
  */
 export function StampPage() {
   const { reset } = useStampReset();
+  const { flowRunId } = useStampFlowRun();
 
   // Reset store state when page unmounts
   useEffect(() => {
@@ -22,8 +26,10 @@ export function StampPage() {
     };
   }, [reset]);
 
+  // A restart (the header's "Stamp it!" on this page) starts a new run, and
+  // the key remounts every step so form fields and local state start fresh.
   return (
-    <StampFormProvider>
+    <StampFormProvider key={flowRunId}>
       <StampCanvas />
     </StampFormProvider>
   );

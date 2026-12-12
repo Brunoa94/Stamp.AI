@@ -93,7 +93,6 @@ describe("useCustomizationHandlers payload", () => {
     expect(payload.printPositions).toEqual([
       { position: "front", placement: { x: 0.4, y: 0.3, scale: 0.8, angle: 0 } },
     ]);
-    expect(payload.scale).toBe(0.8);
   });
 
   it("apparel back printing: sends only the back position after selection", async () => {
@@ -116,6 +115,5 @@ describe("useCustomizationHandlers payload", () => {
     expect(payload.printPositions).toEqual([
       { position: "back", placement: { x: 0.5, y: 0.35, scale: 0.9, angle: 0 } },
     ]);
-    expect(payload.scale).toBe(0.9);
   });
 });

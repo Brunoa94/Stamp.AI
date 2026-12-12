@@ -166,6 +166,10 @@ export interface StampFlowStateType {
 
   // Reset
   reset: () => void;
+  /** Counts restarts; the stamp page keys on it so a restart remounts every step fresh. */
+  flowRunId: number;
+  /** Start the flow over from the beginning, as if the page had just opened. */
+  restart: () => void;
   /** Reset product state while keeping the selected image for creating another product */
   resetForNewProduct: () => void;
 }

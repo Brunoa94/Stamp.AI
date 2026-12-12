@@ -1,7 +1,10 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { useStampFlowRun } from "@/features/stamp/lib/hooks/useStampSelectors";
 import { ImagePlus } from "lucide-react";
 import { Span } from "@/features/ui/span";
 import { cn } from "@/lib/utils";
@@ -21,13 +24,25 @@ interface PropsI {
  * A search-style field in the header that opens the design studio. Where a
  * marketplace puts its search field, Stamp puts the start of a new design:
  * an upload tile, the "describe an idea" placeholder and "Stamp it!".
+ * On the studio itself, where a link to the same page does nothing, it
+ * starts the flow over instead.
  */
 export function StampHeaderPromptBar({ className }: PropsI) {
   const t = useTranslations("stamp.header");
+  const pathname = usePathname();
+  const { restart } = useStampFlowRun();
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/stamp") return;
+    event.preventDefault();
+    restart();
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <Link
       href="/stamp"
+      onClick={handleClick}
       aria-label={t("stampAria")}
       className={cn(stampNavPromptBarVariants(), className)}
     >

@@ -194,6 +194,17 @@ export const useStampReset = () => {
 };
 
 /**
+ * Flow run selector
+ *
+ * The current run of the flow and the action that starts a new one.
+ */
+export const useStampFlowRun = () => {
+  const flowRunId = useStampFlowStore((state) => state.flowRunId);
+  const restart = useStampFlowStore((state) => state.restart);
+  return { flowRunId, restart };
+};
+
+/**
  * Step accessibility selector
  *
  * Determines which steps are accessible based on completion state.

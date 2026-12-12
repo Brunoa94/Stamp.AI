@@ -38,3 +38,20 @@ test('CREATE-02 failed product creation keeps a recoverable design', async ({ pa
   await expect(page.getByRole('button', { name: /^create product$/i }).filter({ visible: true })).toBeEnabled();
   expect(unwrap(await account.db.from('products').select('id').eq('user_id', account.id), 'No falsely created product')).toEqual([]);
 });
+test('CREATE-04 creating an unchanged product again goes straight to review without a second product', async ({ page, account, env }) => {
+  test.setTimeout(240000);
+  await customize(page, env);
+  await createProduct(page);
+  const requests = [];
+  page.on('request', request => { if (request.url().includes('/create-custom-product') && request.method() === 'POST') requests.push(request); });
+  await page.getByRole('button', { name: /^go back to /i }).filter({ visible: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText(/^06/);
+  const preview = page.getByRole('button', { name: /^continue to preview$/i }).filter({ visible: true });
+  if (await preview.count()) await preview.click();
+  await page.getByRole('button', { name: /^create product$/i }).filter({ visible: true }).click();
+  await expect(page.locator('[aria-current="step"]')).toContainText(/final/i, { timeout: 15000 });
+  await expect(page.getByRole('button', { name: /^bag it · /i }).filter({ visible: true })).toBeEnabled();
+  expect(requests).toHaveLength(0);
+  const products = unwrap(await account.db.from('products').select('id').eq('user_id', account.id), 'Read created products');
+  expect(products).toHaveLength(1);
+});
