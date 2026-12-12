@@ -2082,6 +2082,7 @@
     "PRINTIFY_SHOP_ID_MISSING": "Print shop configuration error",
     "STRIPE_SECRET_KEY_MISSING": "Payment service configuration error",
     "STRIPE_TEST_MODE_DISABLED": "Payment service configuration error",
+    "CREDIT_PURCHASE_DISABLED_TEST_MODE": "Buying credits is paused while the shop is in test mode. No credits were added and you were not charged.",
     "STRIPE_WEBHOOK_SECRET_MISSING": "Webhook configuration error",
     "SUPABASE_URL_MISSING": "Database configuration error",
     "SUPABASE_SERVICE_ROLE_KEY_MISSING": "Database authentication error",
